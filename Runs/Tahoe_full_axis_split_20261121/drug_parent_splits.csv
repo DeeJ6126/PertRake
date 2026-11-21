@@ -1,0 +1,354 @@
+parent_group,labels,n_labels,cells,entity_type,split
+AAKJLRGGTJKAMG-UHFFFAOYSA-N,Erlotinib,1,248401,single,train
+ACRHBAYQBXXRTO-OAQYLSRUSA-N,Ivabradine (hydrochloride),1,212631,single,train
+ACWZRVQXLIRSDF-UHFFFAOYSA-N,Binimetinib,1,547044,single,validation
+ADGGYDAFIHSYFI-UHFFFAOYSA-N,Bimiralisib,1,197262,single,test
+AGBQKNBQESQNJD-SSDOTTSWSA-N,Lipoic acid,1,326881,single,validation
+AHJRHEGDXFFMBM-UHFFFAOYSA-N,palbociclib,1,164168,single,train
+AHLBNYSZXLDEJQ-FWEHEUNISA-N,Orlistat,1,173964,single,train
+AJCDZIDKYKCOMZ-AATRIKPKSA-N,ML264,1,212732,single,train
+ALJIEVIJBAJISI-NCELDCMTSA-N,IQ 1,1,140456,single,train
+AOJJSUZBOXZQNB-TZSSRYMLSA-N,Doxorubicin (hydrochloride),1,141004,single,train
+AOJJSUZBOXZQNB-VTZDEGQISA-N,Epirubicin (hydrochloride),1,148057,single,train
+AOMXMOCNKJTRQP-UHFFFAOYSA-N,Relugolix,1,335332,single,test
+AOUZPXZGMZUQQS-YPAWHYETSA-N,DTP3,1,262233,single,train
+AQNDDEOPVVGCPG-UHFFFAOYSA-N,Esmolol (hydrochloride),1,339652,single,train
+AQOKCDNYWBIDND-FTOWTWDKSA-N,Bimatoprost,1,230685,single,train
+ATALOFNDEOCMKK-OITMNORJSA-N,Aprepitant,1,247708,single,train
+ATKCERYALDNMPL-UHFFFAOYSA-N,ERK5-IN-2,1,184227,single,train
+AUJRCFUBUPVWSZ-UHFFFAOYSA-M,Auranofin,1,191165,single,train
+AXRYRYVKAWYZBR-GASGPIRDSA-N,Atazanavir (sulfate),1,241774,single,train
+AZSNMRSAGSSBNP-XPNPUAGNSA-N,Ivermectin,1,228724,single,validation
+BCEHBSKCWLPMDN-MGPLVRAMSA-N,Voriconazole,1,257263,single,test
+BCFGMOOMADDAQU-UHFFFAOYSA-N,Lapatinib ditosylate,1,231897,single,train
+BCSBXWKRZUPFHW-UHFFFAOYSA-N,HI-TOPK-032,1,136198,single,train
+BFSMGDJOXZAERB-UHFFFAOYSA-N,Dabrafenib,1,256767,single,train
+BJCJYEYYYGBROF-UHFFFAOYSA-N,Flumatinib (mesylate),1,511973,single,test
+BJDCWCLMFKKGEE-ISOSDAIHSA-N,Dihydroartemisinin,1,190554,single,train
+BJRNKVDFDLYUGJ-RMPHRYRLSA-N,Arbutin,1,183928,single,train
+BLCLNMBMMGCOAS-URPVMXJPSA-N,Goserelin (acetate),1,352948,single,train
+BLIJXOOIHRSQRB-PXYINDEMSA-N,Darolutamide,1,287459,single,test
+BNRNXUUZRGQAQC-UHFFFAOYSA-N,Sildenafil,1,230796,single,train
+BPQMGSKTAYIVFO-UHFFFAOYSA-N,Vismodegib,1,178225,single,train
+BSMCAPRUBJMWDF-KRWDZBQOSA-N,Cobimetinib,1,117254,single,train
+BSYNRYMUTXBXSQ-UHFFFAOYSA-N,Aspirin,1,243439,single,train
+BTGNGJJLZOIYID-UHFFFAOYSA-N,Sivelestat (sodium tetrahydrate),1,261009,single,train
+BYPFEZZEUUWMEJ-UHFFFAOYSA-N,Pentoxifylline,1,275579,single,validation
+BZKPWHYZMXOIDC-UHFFFAOYSA-N,Acetazolamide,1,212061,single,train
+CBGUOGMQLZIXBE-XGQKBEPLSA-N,Clobetasol propionate,1,198378,single,train
+CBPNZQVSJQDFBE-FUXHJELOSA-N,Temsirolimus,1,249874,single,train
+CFCUWKMKBJTWLW-BKHRDMLASA-N,Plicamycin,1,259699,single,test
+CIWBQSYVNNPZIQ-XYWKZLDCSA-N,Betamethasone dipropionate,1,155210,single,train
+CJOFXWAVKWHTFT-XSFVSMFZSA-N,Fluvoxamine | Fluvoxamine (maleate),2,418320,single,train
+CMWTZPSULFXXJA-VIFPVBQESA-N,Naproxen,1,482965,single,train
+COMBO:Sacubitril+Valsartan,Sacubitril/Valsartan,1,246121,fixed_combination,train
+COVZYZSDYWQREU-UHFFFAOYSA-N,Busulfan,1,243783,single,validation
+CSWHYHPUEDNIQY-UHFFFAOYSA-N,Tubulin inhibitor 6,1,211241,single,train
+CUHVIMMYOGQXCV-NSHDSACASA-N,Dexmedetomidine,1,215444,single,train
+CXOFVDLJLONNDW-UHFFFAOYSA-N,Phenytoin (sodium),1,166400,single,validation
+DAFYYTQWSAWIGS-DEOSSOPVSA-N,Vilanterol,1,205702,single,train
+DBEPLOCGEIEOCV-WSBQPABSSA-N,Finasteride,1,160189,single,test
+DEVSOMFAQLZNKR-RJRFIUFISA-N,Selinexor,1,255546,single,train
+DFOCUWZXJBAUSQ-URLMMPGGSA-N,Berbamine | Berbamine (dihydrochloride),2,942406,single,test
+DGMKFQYCZXERLX-UHFFFAOYSA-N,Proglumide,1,207854,single,validation
+DHMTURDWPRKSOA-RUZDIDTESA-N,Lonafarnib,1,136704,single,validation
+DOAKLVKFURWEDJ-QCMAZARJSA-N,Daptomycin,1,218675,single,validation
+DOEOECWDNSEFDN-UHFFFAOYSA-N,Almonertinib (hydrochloride) | Almonertinib (mesylate),2,789352,single,train
+DOUYETYNHWVLEO-UHFFFAOYSA-N,Imiquimod (hydrochloride) | Imiquimod (maleate),2,313376,single,train
+DRMCATBEKSVAPL-UHFFFAOYSA-N,Oxaliplatin,1,251741,single,train
+DRTQHJPVMGBUCF-XVFCMESISA-N,Uridine,1,411422,single,test
+DUPWHXBITIZIKZ-UHFFFAOYSA-N,Radotinib,1,226761,single,train
+DUYJMQONPNNFPI-UHFFFAOYSA-N,Osimertinib (mesylate),1,216680,single,train
+FAKRSMQSSFJEIM-RQJHMYQMSA-N,Captopril,1,304041,single,test
+FARXPFGGGGLENU-UHFFFAOYSA-N,9-ING-41,1,209337,single,test
+FBOZXECLQNJBKD-ZDUSSCGKSA-N,Methotrexate,1,251995,single,train
+FBQPGGIHOFZRGH-UHFFFAOYSA-N,Lucanthone,1,272033,single,train
+FDLYAMZZIXQODN-UHFFFAOYSA-N,olaparib,1,243723,single,test
+FFGPTBGBLSHEPO-UHFFFAOYSA-N,Carbamazepine,1,177928,single,train
+FHCSBLWRGCOVPT-UHFFFAOYSA-N,AZD2858,1,83809,single,validation
+FHWSAZXFPUMKFL-UHFFFAOYSA-N,EX229,1,156730,single,train
+FIHJKUPKCHIPAT-AHIGJZGOSA-N,Artesunate,1,365077,single,train
+FIKQZQDYGXAUHC-UHFFFAOYSA-N,MK-3903,1,127250,single,train
+FINHMKGKINIASC-UHFFFAOYSA-N,Ligustrazine,1,192078,single,test
+FNHKPVJBJVTLMP-UHFFFAOYSA-N,Regorafenib,1,478945,single,test
+FODTZLFLDFKIQH-FSVGXZBPSA-N,γ-Oryzanol,1,261282,single,train
+FPOHNWQLNRZRFC-ZHACJKMWSA-N,Panobinostat,1,251788,single,train
+FTALBRSUTCGOEG-UHFFFAOYSA-N,Riluzole hydrochloride,1,303645,single,train
+FVICRBSEYSHKFY-JYQNNKODSA-N,RMC-6236,1,273371,single,validation
+FWRFPHJSGLYXTD-UHFFFAOYSA-N,ETC-206,1,220197,single,train
+FYXRSVDHGLUMHB-UHFFFAOYSA-N,LY-2584702 (tosylate salt),1,73607,single,train
+GBLBJPZSROAGMF-SIYOEGHHSA-N,Pralsetinib,1,236372,single,train
+GFFGJBXGBJISGV-UHFFFAOYSA-N,Adenine,1,308408,single,train
+GFNANZIMVAIWHM-OBYCQNJPSA-N,Triamcinolone,1,244087,single,train
+GHASVSINZRGABV-UHFFFAOYSA-N,5-Fluorouracil,1,248341,single,train
+GHXZTYHSJHQHIJ-UHFFFAOYSA-N,Chlorhexidine (diacetate),1,410298,single,train
+GIJXKZJWITVLHI-UHFFFAOYSA-N,Benztropine (mesylate),1,259144,single,train
+GJPICJJJRGTNOD-UHFFFAOYSA-N,Bosentan (hydrate),1,168514,single,train
+GJSURZIOUXUGAL-UHFFFAOYSA-N,Clonidine (hydrochloride),1,418405,single,train
+GKDRMWXFWHEQQT-UHFFFAOYSA-N,Fostamatinib (disodium hexahydrate),1,252925,single,train
+GKHIVNAUVKXIIY-UHFFFAOYSA-N,Belumosudil | Belumosudil (mesylate),2,700540,single,train
+GKTWGGQPFAXNFI-HNNXBMFYSA-N,Clopidogrel,1,314188,single,train
+GOTYRUGSSMKFNF-UHFFFAOYSA-N,Lenalidomide (hemihydrate),1,205033,single,train
+GPXBXXGIAQBQNI-UHFFFAOYSA-N,Vemurafenib,1,318856,single,train
+GRZXWCHAXNAUHY-NSISKUIASA-N,Ipatasertib,1,173087,single,train
+GUGOEEXESWIERI-UHFFFAOYSA-N,Terfenadine,1,308552,single,train
+GUXHBMASAHGULD-SEYHBJAFSA-N,Demeclocycline,1,250457,single,train
+GXJABQQUPOEUTA-RDJZCZTQSA-N,Bortezomib,1,117366,single,train
+GYLDXIAOMVERTK-UHFFFAOYSA-N,Sapanisertib,1,239794,single,train
+HAVJATCHLFRDHY-KSZYUSJVSA-N,Harringtonine,1,238209,single,train
+HAYYBYPASCDWEQ-UHFFFAOYSA-N,Entrectinib,1,249591,single,train
+HCDMJFOHIXMBOV-UHFFFAOYSA-N,Pemigatinib,1,12588,single,train
+HEAUOKZIVMZVQL-VWLOTQADSA-N,Elagolix sodium,1,229699,single,train
+HEMJJKBWTPKOJG-UHFFFAOYSA-N,Gemfibrozil,1,312127,single,train
+HGVDHZBSSITLCT-JLJPHGGASA-N,Edoxaban (tosylate monohydrate),1,290226,single,train
+HJBWBFZLDZWPHF-UHFFFAOYSA-N,Apalutamide,1,212595,single,test
+HKTBYUWLRDZAJK-UHFFFAOYSA-N,Tomivosertib,1,205170,single,train
+HKVAMNSJSFKALM-GKUWKFKPSA-N,Everolimus,1,351444,single,train
+HMABYWSNWIZPAG-UHFFFAOYSA-N,Rucaparib (phosphate),1,292950,single,train
+HOIIHACBCFLJET-SFTDATJTSA-N,Lumateperone (tosylate),1,307072,single,train
+HRJWTAWVFDCTGO-UHFFFAOYSA-N,LY2090314,1,213506,single,train
+HWGBHCRJGXAGEU-UHFFFAOYSA-N,Methylthiouracil,1,440785,single,train
+HYAFETHFCAUJAY-UHFFFAOYSA-N,Pioglitazone,1,253435,single,train
+HYFHYPWGAURHIV-JFIAXGOJSA-N,Homoharringtonine,1,213402,single,train
+HYWYRSMBCFDLJT-UHFFFAOYSA-N,Nimesulide,1,174118,single,train
+IAVUPMFITXYVAF-XPUUQOCRSA-N,Dorzolamide (hydrochloride),1,191468,single,train
+IECPWNUMDGFDKC-MZJAQBGESA-N,Fusidic acid,1,321506,single,train
+IKGXIBQEEMLURG-NVPNHPEKSA-N,Rutin (trihydrate),1,246082,single,validation
+IKIIZLYTISPENI-ZFORQUDYSA-N,Baicalin,1,326569,single,train
+IMBXEJJVJRTNOW-XYMSELFBSA-N,Methylprednisolone succinate,1,162115,single,train
+INYYVPJSBIVGPH-QHRIQVFBSA-N,Sinomenine,1,261611,single,train
+IPOKCKJONYRRHP-UHFFFAOYSA-N,Balsalazide (sodium hydrate),1,312352,single,train
+IPVQLZZIHOAWMC-QXKUPLGCSA-N,Perindopril (erbumine),1,386442,single,train
+IPWKIXLWTCNBKN-UHFFFAOYSA-N,Ornidazole,1,293620,single,train
+IVTVGDXNLFLDRM-HNNXBMFYSA-N,Raltitrexed,1,299994,single,train
+JBGYKRAZYDNCNV-UHFFFAOYSA-N,BAY1125976,1,206668,single,train
+JDUBGYFRJFOXQC-KRWDZBQOSA-N,Capivasertib,1,199403,single,train
+JGCMEBMXRHSZKX-UHFFFAOYSA-N,Macitentan,1,198882,single,validation
+JGDXFQORBMPJGR-UHFFFAOYSA-N,Darinaparsin,1,233422,single,test
+JGWRKYUXBBNENE-UHFFFAOYSA-N,Pexidartinib (hydrochloride),1,245464,single,train
+JKKFKPJIXZFSSB-CBZIJGRNSA-N,Estrone sulfate (potassium),1,224756,single,test
+JNPRPMBJODOFEC-UHFFFAOYSA-N,Temuterkib,1,171225,single,train
+JOOXLOJCABQBSG-UHFFFAOYSA-N,Fedratinib (hydrochloride hydrate),1,253825,single,validation
+JTUQXGZRVLWBCR-UHFFFAOYSA-N,Benproperine (phosphate),1,196701,single,train
+JUKPWJGBANNWMW-VWBFHTRKSA-N,Eplerenone,1,215754,single,train
+JUQMLSGOTNKJKI-UHFFFAOYSA-N,LB-100,1,218971,single,train
+JVHXJTBJCFBINQ-ADAARDCZSA-N,"Dapagliflozin | Dapagliflozin ((2S)-1,2-propanediol, hydrate)",2,492869,single,train
+JVTAAEKCZFNVCJ-UHFFFAOYSA-N,Lactate (calcium),1,229142,single,test
+JWNPDZNEKVCWMY-VQHVLOKHSA-N,Neratinib | Neratinib (maleate),2,521132,single,train
+JXLYSJRDGCGARV-CFWMRBGOSA-N,Vinblastine (sulfate),1,232161,single,train
+JZCPYUJPEARBJL-UHFFFAOYSA-N,Rimonabant | Rimonabant (Hydrochloride),2,542394,single,train
+KCAJXIDMCNPGHZ-UHFFFAOYSA-N,PH-797804,1,155223,single,validation
+KEIPNCCJPRMIAX-HNNXBMFYSA-N,Futibatinib,1,180924,single,train
+KFRKRECSIYXARE-HYARGMPZSA-N,4EGI-1,1,201651,single,train
+KHPCIHZXOGHCLY-UHFFFAOYSA-N,PF-06260933,1,201408,single,train
+KJHKTHWMRKYKJE-SUGCFTRWSA-N,Lopinavir,1,236974,single,train
+KKGQTZUTZRNORY-UHFFFAOYSA-N,Fingolimod (hydrochloride),1,227476,single,train
+KKZJGLLVHKMTCM-UHFFFAOYSA-N,Mitoxantrone (dihydrochloride),1,191304,single,train
+KPQQGHGDBBJGFA-QNGWXLTQSA-N,MK-8353,1,181004,single,validation
+KSEBMYQBYZTDHS-HWKANZROSA-N,Ferulic acid,1,136839,single,train
+KTEIFNKAUNYNJU-GFCCVEGCSA-N,Crizotinib (hydrochloride) | crizotinib,2,454144,single,train
+KTEIFNKAUNYNJU-LBPRGKRZSA-N,(S)-Crizotinib,1,237272,single,train
+KVLFRAWTRWDEDF-IRXDYDNUSA-N,AZD-8055,1,236912,single,train
+KVWDHTXUZHCGIO-UHFFFAOYSA-N,Olanzapine,1,279982,single,train
+KYLIZBIRMBGUOP-UHFFFAOYSA-N,Anethole trithione,1,318193,single,train
+KYQZWONCHDNPDP-QNDFHXLGSA-N,Daidzin,1,492674,single,train
+LDCRTTXIJACKKU-ONEGZZNKSA-N,Dimethyl fumarate,1,287389,single,validation
+LEBVLXFERQHONN-INIZCTEOSA-N,Levobupivacaine (hydrochloride),1,204834,single,train
+LEZWWPYKPKIXLL-UHFFFAOYSA-N,Econazole,1,279858,single,train
+LIOLIMKSCNQPLV-UHFFFAOYSA-N,Capmatinib,1,184046,single,train
+LIRYPHYGHXZJBZ-UHFFFAOYSA-N,Trametinib | Trametinib (DMSO_TF solvate),2,743839,single,train
+LKJPYSCBVHEWIU-UHFFFAOYSA-N,Bicalutamide,1,310888,single,train
+LNPDTQAFDNKSHK-UHFFFAOYSA-N,Valdecoxib,1,176990,single,train
+LNTHITQWFMADLM-UHFFFAOYSA-N,Gallic acid | Gallic acid (hydrate),2,571755,single,validation
+LOMMPXLFBTZENJ-ZACQAIPSSA-N,Belzutifan,1,9257,single,train
+LOUPRKONTZGTKE-LHHVKLHASA-N,Quinidine (15% dihydroquinidine),1,224675,single,validation
+LPLVUJXQOOQHMX-QWBHMCJMSA-N,Diammonium Glycyrrhizinate | Glycyrrhizic acid,2,417122,single,train
+LPMXVESGRSUGHW-HBYQJFLCSA-N,Ouabain (Octahydrate),1,262079,single,train
+LQBVNQSMGBZMKD-UHFFFAOYSA-N,venetoclax,1,210883,single,train
+LQOLIRLGBULYKD-JKIFEVAISA-N,Cloxacillin (sodium),1,335163,single,train
+LUKBXSAWLPMMSZ-OWOJBTEDSA-N,Resveratrol,1,252751,single,train
+LXNHXLLTXMVWPM-UHFFFAOYSA-N,Pyridoxine | Pyridoxine (hydrochloride),2,540529,single,train
+MBOMYENWWXQSNW-AWEZNQCLSA-N,Ixazomib citrate,1,187361,single,train
+MCJGNVYPOGVAJF-UHFFFAOYSA-N,8-Hydroxyquinoline,1,289525,single,train
+MDLAAYDRRZXJIF-UHFFFAOYSA-N,Penfluridol,1,129079,single,validation
+MEFKEPWMEQBLKI-AIRLBKTGSA-O,S-Adenosyl-L-methionine (disulfate tosylate),1,310849,single,train
+METQSPRSQINEEU-HXCATZOESA-N,Drospirenone,1,275836,single,train
+MFAQYJIYDMLAIM-UHFFFAOYSA-N,Torkinib,1,184032,single,train
+MGSRCZKZVOBKFT-UHFFFAOYSA-N,Thymol,1,181257,single,train
+MIQPIUSUKVNLNT-UHFFFAOYSA-N,Tolcapone,1,343462,single,validation
+MIX:Verteporfin,Verteporfin,1,157823,regioisomer_mixture,test
+MJVAVZPDRWSRRC-UHFFFAOYSA-N,Menadione,1,116905,single,test
+MKXKFYHWDHIYRV-UHFFFAOYSA-N,Flutamide,1,223362,single,train
+MPDGHEJMBKOTSU-YKLVYJNSSA-N,18β-Glycyrrhetinic acid,1,198279,single,test
+MQQNFDZXWVTQEH-UHFFFAOYSA-N,Nafamostat (mesylate),1,241560,single,train
+MQTOSJVFKKJCRP-BICOPXKESA-N,Azithromycin (hydrate),1,220395,single,validation
+MWLSOWXNZPKENC-UHFFFAOYSA-N,Zileuton,1,255940,single,validation
+MXAYKZJJDUDWDS-LBPRGKRZSA-N,Ixazomib,1,172992,single,train
+NAVMQTYZDKMPEU-UHFFFAOYSA-N,Bexarotene,1,263888,single,train
+NCDNCNXCDXHOMX-XGKFQTDJSA-N,Ritonavir,1,232363,single,train
+NCNRHFGMJRPRSK-MDZDMXLPSA-N,Belinostat,1,199931,single,train
+NEYNJQRKHLUJRU-DZUOILHNSA-N,Pentagastrin,1,295621,single,train
+NHUHCSRWZMLRLA-UHFFFAOYSA-N,Sulfisoxazole,1,300069,single,test
+NIRXBXIPHUTNNI-UHFFFAOYSA-N,APTO-253,1,217170,single,validation
+NMUSYJAQQFHJEW-KVTDHHQDSA-N,5-Azacytidine,1,196398,single,train
+NNJVILVZKWQKPM-UHFFFAOYSA-N,Lidocaine (hydrochloride),1,155917,single,test
+NNKXVWNQZVYIDG-UHFFFAOYSA-N,Talc,1,216509,single,test
+NOYPYLRCIDNJJB-UHFFFAOYSA-N,Trimetrexate,1,248571,single,test
+NQDJXKOVJZTUJA-UHFFFAOYSA-N,Nevirapine,1,201564,single,train
+NVVPMZUGELHVMH-UHFFFAOYSA-N,Pimitespib,1,153395,single,train
+NWXMGUDVXFXRIG-WESIUVDSSA-N,Tetracycline (hydrochloride),1,259580,single,train
+NYNZQNWKBKUAII-KBXCAEBGSA-N,Larotrectinib | Larotrectinib sulfate,2,457806,single,train
+NZCRJKRKKOLAOJ-XRCRFVBUSA-N,Rifaximin,1,194522,single,train
+NZHGWWWHIYHZNX-CSKARUKUSA-N,Tranilast,1,212742,single,train
+ODZBBRURCPAEIQ-PIXDULNESA-N,Brivudine,1,219431,single,train
+OETLNMOJNONWOY-LBPRGKRZSA-N,OTS514,1,154450,single,validation
+OFCNXPDARWKPPY-UHFFFAOYSA-N,Allopurinol,1,344530,single,train
+OFPXSFXSNFPTHF-UHFFFAOYSA-N,Oxaprozin,1,180721,single,test
+OGQICQVSFDPSEI-UHFFFAOYSA-N,Tazarotene,1,234410,single,train
+OGWKCGZFUXNPDA-XQKSVPLYSA-N,vincristine,1,105866,single,train
+OIRDTQYFTABQOQ-KQYNXXCUSA-N,Adenosine,1,276813,single,validation
+ONIQOQHATWINJY-UHFFFAOYSA-N,Cabozantinib (S-malate),1,226627,single,test
+OOUGLTULBSNHNF-UHFFFAOYSA-N,Ataluren,1,342690,single,train
+OPXLLQIJSORQAM-UHFFFAOYSA-N,Mebendazole,1,250360,single,train
+OVBPIULPVIDEAO-LBPRGKRZSA-N,Folic acid,1,321686,single,train
+OVPNQJVDAFNBDN-UHFFFAOYSA-N,AT7519,1,234252,single,train
+OXWUWXCJDBRCCG-UHFFFAOYSA-N,Simotinib,1,124974,single,train
+PEMUGDMSUDYLHU-ZEQRLZLVSA-N,Adagrasib,1,1429935,single,train
+PFZRXJIYAFANHP-IBGZPJMESA-N,ULK-101,1,120526,single,validation
+PHXJVRSECIGDHY-UHFFFAOYSA-N,Ponatinib,1,320357,single,train
+PIMQWRZWLQKKBJ-SFHVURJKSA-N,Dinaciclib,1,41328,single,train
+PMATZTZNYRCHOR-CGLBZJNRSA-N,Cyclosporin A,1,275050,single,train
+PNCPYILNMDWPEY-QGZVFWFLSA-N,Silodosin,1,148269,single,train
+POJWUDADGALRAB-UHFFFAOYSA-N,Allantoin,1,259900,single,train
+PSGAAPLEWMOORI-PEINSRQWSA-N,Medroxyprogesterone acetate,1,235596,single,validation
+PSWFFKRAVBDQEG-YGQNSOCVSA-N,Thymopentin,1,180352,single,train
+PWZUUYSISTUNDW-VAFBSOEGSA-N,Quinestrol,1,373194,single,test
+QADPYRIHXKWUSV-UHFFFAOYSA-N,Infigratinib,1,214497,single,validation
+QDGZDCVAUDNJFG-FXQIFTODSA-N,Entecavir (monohydrate),1,327629,single,validation
+QDITZBLZQQZVEE-YBEGLDIGSA-N,GSK1059615,1,180107,single,train
+QELDJEKNFOQJOY-ZDUSSCGKSA-N,Isocorydine,1,254302,single,train
+QFJCIRLUMZQUOT-HPLJOQBZSA-N,Rapamycin,1,238802,single,train
+QFRLDZGQEZCCJZ-UHFFFAOYSA-N,BI-78D3,1,171755,single,validation
+QUCQEUCGKKTEBI-UHFFFAOYSA-N,Palmatine (chloride),1,260215,single,train
+QUQPHWDTPGMPEX-QJBIFVCTSA-N,Hesperidin,1,178430,single,train
+QVCMHGGNRFRMAD-XFGHUUIASA-N,Monocrotaline,1,178416,single,validation
+QWAXKHKRTORLEM-UGJKXSETSA-N,Saquinavir,1,160359,single,train
+QYSPLQLAKJAUJT-UHFFFAOYSA-N,Piroxicam,1,301297,single,train
+QZZUEBNBZAPZLX-QFIPXVFZSA-N,Indacaterol (maleate),1,266324,single,train
+RAGOYPUPXAKGKH-XAKZXMRKSA-N,Posaconazole,1,243336,single,train
+RCINICONZNJXQF-MZXODVADSA-N,Paclitaxel,1,329647,single,train
+RCLQNICOARASSR-SECBINFHSA-N,TAK-733,1,145803,single,train
+RDOIQAHITMMDAJ-UHFFFAOYSA-N,Loperamide (hydrochloride),1,258207,single,train
+REQCZEXYDRLIBE-UHFFFAOYSA-N,Procainamide (hydrochloride),1,146660,single,train
+RGTAEYDIDMGJLX-UHFFFAOYSA-N,CP21R7,1,135208,single,train
+RHXHGRAEPCAFML-UHFFFAOYSA-N,Ribociclib,1,273551,single,train
+RIJLVEAXPNLDTC-UHFFFAOYSA-N,Filgotinib,1,315083,single,train
+RJMUSRYZPJIFPJ-UHFFFAOYSA-N,Niclosamide (olamine),1,234708,single,train
+RRGUKTPIGVIEKM-UHFFFAOYSA-N,Cilostazol,1,227583,single,test
+RYWSYCQQUDFMAU-UHFFFAOYSA-N,Vitamin K4,1,240273,single,train
+RZEKVGVHFLEQIL-UHFFFAOYSA-N,Celecoxib,1,121715,single,train
+SCKYRAXSEDYPSA-UHFFFAOYSA-N,Ciclopirox,1,240127,single,test
+SDEAXTCZPQIFQM-UHFFFAOYSA-N,Tucatinib,1,241370,single,train
+SDUQYLNIPVEERB-QPPQHZFASA-N,Gemcitabine,1,371036,single,train
+SEJLPXCPMNSRAM-GOSISDBHSA-N,Tirabrutinib | Tirabrutinib (hydrochloride),2,601155,single,train
+SFLSHLFXELFNJZ-QMMMGPOBSA-N,Norepinephrine (hydrochloride),1,277204,single,train
+SFNSLLSYNZWZQG-VQIMIIECSA-N,Glasdegib,1,279696,single,train
+SGKRLCUYIXIAHR-AKNGSSGZSA-N,Doxycycline (monohydrate),1,142039,single,train
+SGTNSNPWRIOYBX-HHHXNRCGSA-N,(R)-Verapamil (hydrochloride),1,294427,single,validation
+SGTNSNPWRIOYBX-UHFFFAOYSA-N,Verapamil,1,212614,single,train
+SHGAZHPCJJPHSC-YCNIQYBTSA-N,Retinoic acid,1,302791,single,validation
+SMPGEBOIKULBCT-UHFFFAOYSA-N,NG25,1,143781,single,train
+SONNWYBIRXJNDC-VIFPVBQESA-N,Phenylephrine (hydrochloride),1,269081,single,test
+STUWGJZDJHPWGZ-LBPRGKRZSA-N,Alpelisib,1,164826,single,train
+SUBDBMMJDZJVOS-UHFFFAOYSA-N,Omeprazole | Omeprazole (sodium),2,609690,single,train
+SXNJFOWDRLKDSF-XKHVUIRMSA-N,Volasertib,1,166494,single,train
+SXYIRMFQILZOAM-HVNFFKDJSA-N,Artemether,1,306469,single,train
+SZMJVTADHFNAIS-BJMVGYQFSA-N,Tucidinostat,1,274711,single,train
+TTZSNFLLYPYKIL-UHFFFAOYSA-N,Sulfatinib,1,206580,single,test
+TUZYXOIXSAXUGO-PZAWKZKUSA-N,Pravastatin (sodium),1,524670,single,train
+TZFNLOMSOLWIDK-UHFFFAOYSA-N,Carbidopa (monohydrate),1,316991,single,train
+UCFGDBYHRUNTLO-QHCPKHFHSA-N,Topotecan (hydrochloride),1,453007,single,validation
+UFULAYFCSOUIOV-UHFFFAOYSA-N,Cysteamine (hydrochloride),1,271702,single,validation
+UHDGCWIWMRVCDJ-CCXZUQQUSA-N,Cytarabine | Cytarabine (hydrochloride),2,755050,single,train
+UHTHHESEBZOYNR-UHFFFAOYSA-N,Vandetanib,1,220690,single,train
+UJLAWZDWDVHWOW-YPMHNXCESA-N,Tofacitinib | Tofacitinib (citrate),2,477152,single,test
+ULGZDMOVFRHVEP-RWJQBGPGSA-N,Erythromycin,1,188673,single,train
+ULXXDDBFHOBEHA-CWDCEQMOSA-N,Afatinib,1,694983,single,train
+UPSPUYADGBWSHF-UHFFFAOYSA-N,Tolmetin,1,247554,single,validation
+UREBDLICKHMUKA-CXSFZGCWSA-N,Dexamethasone,1,230852,single,train
+UUBHZHZSIKRVIV-KCXSXWJSSA-N,Peretinoin,1,178570,single,train
+UUVWYPNAQBNQJQ-UHFFFAOYSA-N,Altretamine,1,181175,single,test
+UVIQSJCZCSLXRZ-UBUQANBQSA-N,Abiraterone acetate,1,292856,single,train
+UWKQSNNFCGGAFS-XIFFEERXSA-N,Irinotecan | Irinotecan (hydrochloride),2,689225,single,train
+UXOWGYHJODZGMF-QORCZRPOSA-N,Aliskiren,1,297892,single,test
+UZWDCWONPYILKI-UHFFFAOYSA-N,Abemaciclib,1,228808,single,validation
+VDHAWDNDOKGFTD-MRXNPFEDSA-N,Cinacalcet,1,247978,single,train
+VGGGPCQERPFHOB-RDBSUJKOSA-N,Bestatin | Bestatin (hydrochloride),2,509299,single,train
+VGYFMXBACGZSIL-MCBHFWOFSA-N,Pitavastatin (Calcium),1,102109,single,train
+VGZSUPCWNCWDAN-UHFFFAOYSA-N,Acetohexamide,1,221900,single,train
+VHYCDWMUTMEGQY-UHFFFAOYSA-N,Bisoprolol (hemifumarate),1,152800,single,train
+VKHAHZOOUSRJNA-GCNJZUOMSA-N,Mifepristone,1,195009,single,validation
+VLCYCQAOQCDTCN-ZCFIWIBFSA-N,L-Eflornithine (monohydrochloride),1,235003,single,train
+VMMKGHQPQIEGSQ-UHFFFAOYSA-N,Minodronic acid,1,252288,single,train
+VMZMNAABQBOLAK-DBILLSOUSA-N,Pasireotide (acetate),1,289694,single,train
+VNFPBHJOKIVQEB-UHFFFAOYSA-N,Clotrimazole,1,240992,single,test
+VOVIALXJUBGFJZ-KWVAZRHASA-N,Budesonide,1,211363,single,validation
+VOVZXURTCKPRDQ-CQSZACIVSA-N,Asciminib,1,243389,single,train
+VQSZIPCGAGVRRP-UHFFFAOYSA-N,AZD1390,1,167967,single,train
+VSNHCAURESNICA-UHFFFAOYSA-N,Hydroxyurea,1,137051,single,train
+VSQQQLOSPVPRAZ-RRKCRQDMSA-N,Trifluridine,1,254825,single,validation
+VWUXBMIQPBEWFH-WCCTWKNTSA-N,Fulvestrant,1,312818,single,validation
+VXIMPSPISRVBPZ-NWUMPJBXSA-N,Megestrol,1,261910,single,train
+VZCYOOQTPOCHFL-OWOJBTEDSA-N,Fumaric acid,1,548528,single,train
+VZUKTQVJGAPOKJ-UHFFFAOYSA-N,XRK3F2,1,156074,single,train
+VZZJRYRQSPEMTK-CALCHBBNSA-N,Sonidegib,1,156126,single,train
+WBXPDJSOTKVWSJ-ZDUSSCGKSA-N,Pemetrexed,1,139287,single,train
+WDDPHFBMKLOVOX-AYQXTPAHSA-N,Clofarabine,1,130804,single,test
+WDJUZGPOPHTGOT-XUDUSOBPSA-N,Digitoxin,1,156674,single,train
+WFJIVOKAWHGMBH-UHFFFAOYSA-N,Hexylresorcinol,1,337232,single,train
+WGKGADVPRVLHHZ-ZHRMCQFGSA-N,DT-061,1,185588,single,train
+WINHZLLDWRZWRT-ATVHPVEESA-N,Sunitinib,1,165827,single,train
+WKDACQVEJIVHMZ-UHFFFAOYSA-N,TAK-901,1,143267,single,test
+WOXKDUGGOYFFRN-IIBYNOLFSA-N,Tadalafil,1,210130,single,train
+WRNXUQJJCIZICJ-UHFFFAOYSA-N,Mozavaptan,1,147775,single,test
+WSEQXVZVJXJVFP-UHFFFAOYSA-N,Citalopram (hydrobromide),1,279324,single,test
+WWOXKWLDMLMYQY-UHFFFAOYSA-N,c-Kit-IN-1,1,213063,single,train
+XAUDJQYHKZQPEU-KVQBGUIXSA-N,Decitabine,1,155041,single,train
+XCPGHVQEEXUHNC-UHFFFAOYSA-N,Amsacrine,1,271503,single,validation
+XCPPIJCBCWUBNT-UHFFFAOYSA-N,Bentamapimod,1,178413,single,train
+XDAOLTSRNUSPPH-XMMPIXPASA-N,Delamanid,1,266345,single,train
+XDRYMKDFEDOLFX-UHFFFAOYSA-N,Pentamidine (isethionate),1,305965,single,train
+XDXDZDZNSLXDNA-TZNDIEGXSA-N,Idarubicin (hydrochloride),1,209949,single,train
+XEFQLINVKFYRCS-UHFFFAOYSA-N,Triclosan,1,283759,single,validation
+XGALLCVXEZPNRQ-UHFFFAOYSA-N,Gefitinib,1,374209,single,train
+XISVSTPEXYIKJL-UHFFFAOYSA-N,AZD-7648,1,131961,single,train
+XKLMZUWKNUAPSZ-UHFFFAOYSA-N,Ranolazine,1,243334,single,train
+XPPBBJCBDOEXDN-UHFFFAOYSA-N,Ralimetinib dimesylate,1,184737,single,train
+XQFRJNBWHJMXHO-RRKCRQDMSA-N,Idoxuridine,1,251468,single,test
+XTNGUQKDFGDXSJ-ZXGKGEBGSA-N,Canagliflozin | Canagliflozin (hemihydrate),2,465704,single,train
+XUIIKFGFIJCVMT-LBPRGKRZSA-N,L-Thyroxine (sodium salt pentahydrate),1,188780,single,train
+XVFDNRYZXDHTHT-PXAZEXFGSA-N,BI-3406,1,251952,single,train
+XYLJNLCSTIOKRM-UHFFFAOYSA-N,Brimonidine,1,313147,single,train
+YASAKCUCGLMORW-UHFFFAOYSA-N,Rosiglitazone,1,195740,single,train
+YBBLVLTVTVSKRW-UHFFFAOYSA-N,Anastrozole,1,288092,single,train
+YBHILYKTIRIUTE-UHFFFAOYSA-N,Berberine (chloride hydrate),1,336954,single,test
+YBXRSCXGRPSTMW-CYBMUJFWSA-N,Elimusertib hydrochloride,1,163097,single,train
+YGSDEFSMJLZEOE-UHFFFAOYSA-N,Salicylic acid | Sodium Salicylate,2,550313,single,train
+YMTINGFKWWXKFG-UHFFFAOYSA-N,Fenofibrate,1,213204,single,train
+YOZBGTLTNGAVFU-UHFFFAOYSA-N,Roxadustat,1,173624,single,test
+YPIQVCUJEKAZCP-UHFFFAOYSA-N,Malotilate,1,314533,single,train
+YQNWZWMKLDQSAC-UHFFFAOYSA-N,Vortioxetine,1,216536,single,train
+YTKUWDBFDASYHO-UHFFFAOYSA-N,Bendamustine,1,156710,single,test
+YUUAYBAIHCDHHD-UHFFFAOYSA-N,Methyl aminolevulinate (hydrochloride),1,307633,single,train
+YUYJEQHNWKQNBT-UHFFFAOYSA-N,LJI308,1,121132,single,train
+YVPXVXANRNDGTA-WDYNHAJCSA-N,Cepharanthine,1,208452,single,train
+YVUQSNJEYSNKRX-UHFFFAOYSA-N,Pimozide,1,169452,single,train
+YWJXCIXBAKGUKZ-HJJNZUOJSA-N,Bergenin,1,282479,single,train
+ZAVGJDAFCZAWSZ-UHFFFAOYSA-N,Hydroxyfasudil,1,199344,single,train
+ZCCPLJOKGAACRT-UHFFFAOYSA-N,NVP-BHG712,1,155578,single,train
+ZDZOTLJHXYCWBA-VCVYQWHSSA-N,Docetaxel | Docetaxel (Trihydrate),2,377652,single,train
+ZKMNUMMKYBVTFN-HNNXBMFYSA-N,Ropivacaine (hydrochloride monohydrate),1,232118,single,train
+ZQPPMHVWECSIRJ-KTKRTIGZSA-N,Oleic acid,1,202502,single,train
+ZRVUJXDFFKFLMG-UHFFFAOYSA-N,Meloxicam,1,206263,single,train
+ZZUFCTLCJUWOSV-UHFFFAOYSA-N,Furosemide,1,237924,single,train
+ZZVUWRFHKOJYTH-UHFFFAOYSA-N,Diphenhydramine,1,261098,single,train

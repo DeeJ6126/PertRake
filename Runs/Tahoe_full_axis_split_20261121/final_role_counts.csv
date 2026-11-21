@@ -1,0 +1,12 @@
+role,label_line_pairs,cells
+supplement_test_drug_validation_line,276,1231221
+supplement_validation_drug_test_line,267,1563377
+test_combo,386,1935371
+test_double_new,276,1674484
+test_new_drug,1559,8720462
+test_new_line,1691,9958991
+train,8719,48325263
+validation_combo,383,2081863
+validation_double_new,264,1181295
+validation_new_drug,1486,8256281
+validation_new_line,1691,7410030

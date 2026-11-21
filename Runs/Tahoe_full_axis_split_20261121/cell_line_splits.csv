@@ -1,0 +1,49 @@
+line,labels,parents,organ,split
+A-172,374,351,CNS/Brain,train
+A-427,369,346,Lung,train
+A498,374,351,Kidney,train
+A549,374,351,Lung,train
+AN3 CA,354,332,Uterus,train
+AsPC-1,373,350,Pancreas,train
+BT-474,372,349,Breast,train
+C-33 A,372,349,Cervix,train
+C32,373,350,Skin,train
+CFPAC-1,374,351,Pancreas,train
+CHP-212,330,310,Peripheral Nervous System,train
+COLO 205,371,348,Bowel,train
+H4,366,343,CNS/Brain,test
+HCT15,368,345,Bowel,train
+HEC-1-A,373,350,Uterus,test
+HOP62,374,351,Lung,train
+HS-578T,373,350,Breast,validation
+HT-29,373,350,Bowel,train
+HepG2/C3A,371,348,Liver,validation
+Hs 766T,372,349,Pancreas,train
+J82,374,351,Bladder/Urinary Tract,train
+KATO III,373,350,Esophagus/Stomach,train
+LOX-IMVI,374,351,Skin,test
+LS 180,373,350,Bowel,train
+LoVo,376,353,Bowel,train
+MIA PaCa-2,373,350,Pancreas,train
+NCI-H1573,373,350,Lung,train
+NCI-H1792,373,350,Lung,test
+NCI-H2030,374,351,Lung,train
+NCI-H23,373,350,Lung,validation
+NCI-H2347,374,351,Lung,train
+NCI-H460,375,352,Lung,train
+NCI-H661,43,41,Lung,train
+PANC-1,374,351,Pancreas,test
+Panc 03.27,372,349,Pancreas,train
+RKO,372,349,Bowel,validation
+RPMI-7951,371,348,Skin,train
+SHP-77,372,349,Lung,train
+SK-MEL-2,370,347,Skin,validation
+SNU-1,368,345,Esophagus/Stomach,train
+SNU-423,374,351,Liver,train
+SW 1088,76,75,CNS/Brain,train
+SW 1271,176,170,Lung,train
+SW 900,373,350,Lung,train
+SW1417,374,351,Bowel,test
+SW48,370,347,Bowel,train
+SW480,376,353,Bowel,train
+hTERT-HPNE,372,349,Pancreas,validation

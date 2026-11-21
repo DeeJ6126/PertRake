@@ -1,0 +1,584 @@
+stratum,line,plate,ls,dmso
+0,A-172,plate1,train,4780
+1,A-172,plate10,train,3730
+2,A-172,plate11,train,3356
+3,A-172,plate12,train,3106
+4,A-172,plate13,train,1945
+5,A-172,plate14,train,3012
+6,A-172,plate2,train,7359
+7,A-172,plate3,train,3254
+8,A-172,plate4,train,4876
+9,A-172,plate5,train,6487
+10,A-172,plate6,train,6853
+11,A-172,plate7,train,1489
+12,A-172,plate8,train,3938
+13,A-172,plate9,train,2262
+14,A-427,plate1,train,2641
+15,A-427,plate10,train,2601
+16,A-427,plate11,train,1794
+17,A-427,plate12,train,2700
+18,A-427,plate13,train,2033
+19,A-427,plate14,train,1394
+20,A-427,plate2,train,3530
+21,A-427,plate3,train,1718
+22,A-427,plate4,train,2679
+23,A-427,plate5,train,3812
+24,A-427,plate6,train,3809
+25,A-427,plate7,train,1524
+26,A-427,plate8,train,3218
+27,A-427,plate9,train,1962
+28,A498,plate1,train,3761
+29,A498,plate10,train,6931
+30,A498,plate11,train,6157
+31,A498,plate12,train,4450
+32,A498,plate13,train,2774
+33,A498,plate14,train,2710
+34,A498,plate2,train,6793
+35,A498,plate3,train,2773
+36,A498,plate4,train,4614
+37,A498,plate5,train,5743
+38,A498,plate6,train,5753
+39,A498,plate7,train,2769
+40,A498,plate8,train,5111
+41,A498,plate9,train,4078
+42,A549,plate1,train,4862
+43,A549,plate10,train,4967
+44,A549,plate11,train,4846
+45,A549,plate12,train,4023
+46,A549,plate13,train,2627
+47,A549,plate14,train,2687
+48,A549,plate2,train,7080
+49,A549,plate3,train,2138
+50,A549,plate4,train,5033
+51,A549,plate5,train,5418
+52,A549,plate6,train,6420
+53,A549,plate7,train,2360
+54,A549,plate8,train,4528
+55,A549,plate9,train,3146
+56,AN3 CA,plate1,train,1044
+57,AN3 CA,plate10,train,857
+58,AN3 CA,plate11,train,643
+59,AN3 CA,plate12,train,1235
+60,AN3 CA,plate13,train,630
+61,AN3 CA,plate14,train,531
+62,AN3 CA,plate2,train,1746
+63,AN3 CA,plate3,train,342
+64,AN3 CA,plate4,train,1115
+65,AN3 CA,plate5,train,1508
+66,AN3 CA,plate6,train,2019
+67,AN3 CA,plate7,train,451
+68,AN3 CA,plate8,train,1218
+69,AN3 CA,plate9,train,439
+70,AsPC-1,plate1,train,5244
+71,AsPC-1,plate10,train,3494
+72,AsPC-1,plate11,train,3334
+73,AsPC-1,plate12,train,3590
+74,AsPC-1,plate13,train,2200
+75,AsPC-1,plate14,train,2474
+76,AsPC-1,plate2,train,6830
+77,AsPC-1,plate3,train,1422
+78,AsPC-1,plate4,train,4321
+79,AsPC-1,plate5,train,5175
+80,AsPC-1,plate6,train,6192
+81,AsPC-1,plate7,train,1434
+82,AsPC-1,plate8,train,3749
+83,AsPC-1,plate9,train,1948
+84,BT-474,plate1,train,2937
+85,BT-474,plate10,train,2135
+86,BT-474,plate11,train,1591
+87,BT-474,plate12,train,2257
+88,BT-474,plate13,train,1413
+89,BT-474,plate14,train,1545
+90,BT-474,plate2,train,3905
+91,BT-474,plate3,train,1387
+92,BT-474,plate4,train,2454
+93,BT-474,plate5,train,3111
+94,BT-474,plate6,train,3735
+95,BT-474,plate7,train,880
+96,BT-474,plate8,train,2433
+97,BT-474,plate9,train,1226
+98,C-33 A,plate1,train,2476
+99,C-33 A,plate10,train,2774
+100,C-33 A,plate11,train,2064
+101,C-33 A,plate12,train,3571
+102,C-33 A,plate13,train,1904
+103,C-33 A,plate14,train,1306
+104,C-33 A,plate2,train,3593
+105,C-33 A,plate3,train,986
+106,C-33 A,plate4,train,2796
+107,C-33 A,plate5,train,3066
+108,C-33 A,plate6,train,3815
+109,C-33 A,plate7,train,1307
+110,C-33 A,plate8,train,3710
+111,C-33 A,plate9,train,1317
+112,C32,plate1,train,4243
+113,C32,plate10,train,4167
+114,C32,plate11,train,3513
+115,C32,plate12,train,3704
+116,C32,plate13,train,1808
+117,C32,plate14,train,2601
+118,C32,plate2,train,6833
+119,C32,plate3,train,1407
+120,C32,plate4,train,3885
+121,C32,plate5,train,4750
+122,C32,plate6,train,5462
+123,C32,plate7,train,1350
+124,C32,plate8,train,3576
+125,C32,plate9,train,1820
+126,CFPAC-1,plate1,train,3713
+127,CFPAC-1,plate10,train,4090
+128,CFPAC-1,plate11,train,4124
+129,CFPAC-1,plate12,train,4459
+130,CFPAC-1,plate13,train,3514
+131,CFPAC-1,plate14,train,1900
+132,CFPAC-1,plate2,train,4803
+133,CFPAC-1,plate3,train,2195
+134,CFPAC-1,plate4,train,3250
+135,CFPAC-1,plate5,train,3723
+136,CFPAC-1,plate6,train,4201
+137,CFPAC-1,plate7,train,2818
+138,CFPAC-1,plate8,train,5114
+139,CFPAC-1,plate9,train,3274
+140,CHP-212,plate1,train,560
+141,CHP-212,plate10,train,991
+142,CHP-212,plate11,train,1094
+143,CHP-212,plate12,train,1464
+144,CHP-212,plate13,train,812
+145,CHP-212,plate14,train,390
+146,CHP-212,plate2,train,917
+147,CHP-212,plate3,train,150
+148,CHP-212,plate4,train,539
+149,CHP-212,plate5,train,639
+150,CHP-212,plate6,train,832
+151,CHP-212,plate7,train,578
+152,CHP-212,plate8,train,1632
+153,CHP-212,plate9,train,621
+154,COLO 205,plate1,train,3255
+155,COLO 205,plate10,train,2714
+156,COLO 205,plate11,train,2694
+157,COLO 205,plate12,train,2926
+158,COLO 205,plate13,train,1857
+159,COLO 205,plate14,train,1405
+160,COLO 205,plate2,train,3767
+161,COLO 205,plate3,train,644
+162,COLO 205,plate4,train,2264
+163,COLO 205,plate5,train,2344
+164,COLO 205,plate6,train,2689
+165,COLO 205,plate7,train,1170
+166,COLO 205,plate8,train,3076
+167,COLO 205,plate9,train,1548
+168,HCT15,plate1,train,2594
+169,HCT15,plate10,train,3113
+170,HCT15,plate11,train,2736
+171,HCT15,plate12,train,3367
+172,HCT15,plate13,train,2035
+173,HCT15,plate14,train,1389
+174,HCT15,plate2,train,3958
+175,HCT15,plate3,train,586
+176,HCT15,plate4,train,2226
+177,HCT15,plate5,train,2340
+178,HCT15,plate6,train,3410
+179,HCT15,plate7,train,1132
+180,HCT15,plate8,train,3623
+181,HCT15,plate9,train,1544
+182,HOP62,plate1,train,4707
+183,HOP62,plate10,train,7323
+184,HOP62,plate11,train,6882
+185,HOP62,plate12,train,5498
+186,HOP62,plate13,train,3784
+187,HOP62,plate14,train,3263
+188,HOP62,plate2,train,8616
+189,HOP62,plate3,train,2489
+190,HOP62,plate4,train,4950
+191,HOP62,plate5,train,6811
+192,HOP62,plate6,train,7119
+193,HOP62,plate7,train,3312
+194,HOP62,plate8,train,6202
+195,HOP62,plate9,train,4475
+196,HT-29,plate1,train,5142
+197,HT-29,plate10,train,4272
+198,HT-29,plate11,train,3868
+199,HT-29,plate12,train,3703
+200,HT-29,plate13,train,2578
+201,HT-29,plate14,train,2387
+202,HT-29,plate2,train,5453
+203,HT-29,plate3,train,1926
+204,HT-29,plate4,train,3754
+205,HT-29,plate5,train,4411
+206,HT-29,plate6,train,4715
+207,HT-29,plate7,train,1766
+208,HT-29,plate8,train,4047
+209,HT-29,plate9,train,2530
+210,Hs 766T,plate1,train,2137
+211,Hs 766T,plate10,train,8234
+212,Hs 766T,plate11,train,7493
+213,Hs 766T,plate12,train,6850
+214,Hs 766T,plate13,train,4308
+215,Hs 766T,plate14,train,1104
+216,Hs 766T,plate2,train,2735
+217,Hs 766T,plate3,train,705
+218,Hs 766T,plate4,train,1889
+219,Hs 766T,plate5,train,2152
+220,Hs 766T,plate6,train,2725
+221,Hs 766T,plate7,train,2934
+222,Hs 766T,plate8,train,7681
+223,Hs 766T,plate9,train,4255
+224,J82,plate1,train,3787
+225,J82,plate10,train,4858
+226,J82,plate11,train,3710
+227,J82,plate12,train,4026
+228,J82,plate13,train,2416
+229,J82,plate14,train,2417
+230,J82,plate2,train,6387
+231,J82,plate3,train,2674
+232,J82,plate4,train,4230
+233,J82,plate5,train,6005
+234,J82,plate6,train,6002
+235,J82,plate7,train,2601
+236,J82,plate8,train,4445
+237,J82,plate9,train,2881
+238,KATO III,plate1,train,4864
+239,KATO III,plate10,train,4392
+240,KATO III,plate11,train,3918
+241,KATO III,plate12,train,3729
+242,KATO III,plate13,train,2585
+243,KATO III,plate14,train,2514
+244,KATO III,plate2,train,5886
+245,KATO III,plate3,train,2057
+246,KATO III,plate4,train,3878
+247,KATO III,plate5,train,4399
+248,KATO III,plate6,train,5080
+249,KATO III,plate7,train,1764
+250,KATO III,plate8,train,4345
+251,KATO III,plate9,train,2538
+252,LS 180,plate1,train,4248
+253,LS 180,plate10,train,3629
+254,LS 180,plate11,train,3638
+255,LS 180,plate12,train,3031
+256,LS 180,plate13,train,1977
+257,LS 180,plate14,train,2221
+258,LS 180,plate2,train,5204
+259,LS 180,plate3,train,1530
+260,LS 180,plate4,train,2775
+261,LS 180,plate5,train,3175
+262,LS 180,plate6,train,3292
+263,LS 180,plate7,train,1332
+264,LS 180,plate8,train,3342
+265,LS 180,plate9,train,2220
+266,LoVo,plate1,train,7271
+267,LoVo,plate10,train,4829
+268,LoVo,plate11,train,4280
+269,LoVo,plate12,train,4512
+270,LoVo,plate13,train,3231
+271,LoVo,plate14,train,3510
+272,LoVo,plate2,train,9330
+273,LoVo,plate3,train,2592
+274,LoVo,plate4,train,5109
+275,LoVo,plate5,train,5951
+276,LoVo,plate6,train,6923
+277,LoVo,plate7,train,2201
+278,LoVo,plate8,train,5092
+279,LoVo,plate9,train,3002
+280,MIA PaCa-2,plate1,train,1857
+281,MIA PaCa-2,plate10,train,6941
+282,MIA PaCa-2,plate11,train,5721
+283,MIA PaCa-2,plate12,train,6924
+284,MIA PaCa-2,plate13,train,4488
+285,MIA PaCa-2,plate14,train,1096
+286,MIA PaCa-2,plate2,train,2972
+287,MIA PaCa-2,plate3,train,1354
+288,MIA PaCa-2,plate4,train,2437
+289,MIA PaCa-2,plate5,train,3078
+290,MIA PaCa-2,plate6,train,3208
+291,MIA PaCa-2,plate7,train,3665
+292,MIA PaCa-2,plate8,train,7909
+293,MIA PaCa-2,plate9,train,4733
+294,NCI-H1573,plate1,train,4446
+295,NCI-H1573,plate10,train,3547
+296,NCI-H1573,plate11,train,2887
+297,NCI-H1573,plate12,train,3781
+298,NCI-H1573,plate13,train,2312
+299,NCI-H1573,plate14,train,2302
+300,NCI-H1573,plate2,train,6367
+301,NCI-H1573,plate3,train,1647
+302,NCI-H1573,plate4,train,3397
+303,NCI-H1573,plate5,train,4186
+304,NCI-H1573,plate6,train,4747
+305,NCI-H1573,plate7,train,1420
+306,NCI-H1573,plate8,train,3837
+307,NCI-H1573,plate9,train,1991
+308,NCI-H2030,plate1,train,5288
+309,NCI-H2030,plate10,train,3195
+310,NCI-H2030,plate11,train,3103
+311,NCI-H2030,plate12,train,1744
+312,NCI-H2030,plate13,train,1182
+313,NCI-H2030,plate14,train,2911
+314,NCI-H2030,plate2,train,6743
+315,NCI-H2030,plate3,train,2934
+316,NCI-H2030,plate4,train,4186
+317,NCI-H2030,plate5,train,4925
+318,NCI-H2030,plate6,train,5082
+319,NCI-H2030,plate7,train,1090
+320,NCI-H2030,plate8,train,2013
+321,NCI-H2030,plate9,train,2076
+322,NCI-H2347,plate1,train,4078
+323,NCI-H2347,plate10,train,3540
+324,NCI-H2347,plate11,train,3624
+325,NCI-H2347,plate12,train,3435
+326,NCI-H2347,plate13,train,2707
+327,NCI-H2347,plate14,train,1860
+328,NCI-H2347,plate2,train,5342
+329,NCI-H2347,plate3,train,3106
+330,NCI-H2347,plate4,train,3621
+331,NCI-H2347,plate5,train,3984
+332,NCI-H2347,plate6,train,4272
+333,NCI-H2347,plate7,train,2333
+334,NCI-H2347,plate8,train,4158
+335,NCI-H2347,plate9,train,2785
+336,NCI-H460,plate1,train,9469
+337,NCI-H460,plate10,train,14575
+338,NCI-H460,plate11,train,15253
+339,NCI-H460,plate12,train,8930
+340,NCI-H460,plate13,train,6139
+341,NCI-H460,plate14,train,5715
+342,NCI-H460,plate2,train,14583
+343,NCI-H460,plate3,train,2222
+344,NCI-H460,plate4,train,8342
+345,NCI-H460,plate5,train,7556
+346,NCI-H460,plate6,train,9518
+347,NCI-H460,plate7,train,5214
+348,NCI-H460,plate8,train,10638
+349,NCI-H460,plate9,train,8191
+350,NCI-H661,plate1,train,231
+351,NCI-H661,plate10,train,252
+352,NCI-H661,plate11,train,172
+353,NCI-H661,plate12,train,262
+354,NCI-H661,plate13,train,217
+355,NCI-H661,plate14,train,114
+356,NCI-H661,plate2,train,325
+357,NCI-H661,plate3,train,161
+358,NCI-H661,plate4,train,215
+359,NCI-H661,plate5,train,307
+360,NCI-H661,plate6,train,288
+361,NCI-H661,plate7,train,159
+362,NCI-H661,plate8,train,301
+363,NCI-H661,plate9,train,202
+364,Panc 03.27,plate1,train,3133
+365,Panc 03.27,plate10,train,3372
+366,Panc 03.27,plate11,train,3109
+367,Panc 03.27,plate12,train,2945
+368,Panc 03.27,plate13,train,2174
+369,Panc 03.27,plate14,train,1497
+370,Panc 03.27,plate2,train,3915
+371,Panc 03.27,plate3,train,1575
+372,Panc 03.27,plate4,train,2588
+373,Panc 03.27,plate5,train,2773
+374,Panc 03.27,plate6,train,3012
+375,Panc 03.27,plate7,train,1682
+376,Panc 03.27,plate8,train,3475
+377,Panc 03.27,plate9,train,2237
+378,RPMI-7951,plate1,train,2901
+379,RPMI-7951,plate10,train,3377
+380,RPMI-7951,plate11,train,3275
+381,RPMI-7951,plate12,train,3271
+382,RPMI-7951,plate13,train,1827
+383,RPMI-7951,plate14,train,1385
+384,RPMI-7951,plate2,train,4216
+385,RPMI-7951,plate3,train,804
+386,RPMI-7951,plate4,train,2477
+387,RPMI-7951,plate5,train,2811
+388,RPMI-7951,plate6,train,3377
+389,RPMI-7951,plate7,train,1498
+390,RPMI-7951,plate8,train,3456
+391,RPMI-7951,plate9,train,1937
+392,SHP-77,plate1,train,1805
+393,SHP-77,plate10,train,6228
+394,SHP-77,plate11,train,4084
+395,SHP-77,plate12,train,7610
+396,SHP-77,plate13,train,4071
+397,SHP-77,plate14,train,1038
+398,SHP-77,plate2,train,3256
+399,SHP-77,plate3,train,558
+400,SHP-77,plate4,train,1948
+401,SHP-77,plate5,train,2422
+402,SHP-77,plate6,train,3463
+403,SHP-77,plate7,train,3259
+404,SHP-77,plate8,train,7750
+405,SHP-77,plate9,train,2852
+406,SNU-1,plate1,train,1601
+407,SNU-1,plate10,train,3264
+408,SNU-1,plate11,train,2423
+409,SNU-1,plate12,train,4016
+410,SNU-1,plate13,train,2078
+411,SNU-1,plate14,train,803
+412,SNU-1,plate2,train,2100
+413,SNU-1,plate3,train,455
+414,SNU-1,plate4,train,1453
+415,SNU-1,plate5,train,1856
+416,SNU-1,plate6,train,2357
+417,SNU-1,plate7,train,1405
+418,SNU-1,plate8,train,4021
+419,SNU-1,plate9,train,1582
+420,SNU-423,plate1,train,2922
+421,SNU-423,plate10,train,3175
+422,SNU-423,plate11,train,2734
+423,SNU-423,plate12,train,1987
+424,SNU-423,plate13,train,1152
+425,SNU-423,plate14,train,2080
+426,SNU-423,plate2,train,5016
+427,SNU-423,plate3,train,2029
+428,SNU-423,plate4,train,2802
+429,SNU-423,plate5,train,3900
+430,SNU-423,plate6,train,3823
+431,SNU-423,plate7,train,1173
+432,SNU-423,plate8,train,2333
+433,SNU-423,plate9,train,1677
+434,SW 1088,plate1,train,389
+435,SW 1088,plate10,train,220
+436,SW 1088,plate12,train,102
+437,SW 1088,plate14,train,254
+438,SW 1088,plate2,train,626
+439,SW 1088,plate3,train,156
+440,SW 1088,plate4,train,300
+441,SW 1088,plate5,train,321
+442,SW 1088,plate6,train,315
+443,SW 1271,plate1,train,390
+444,SW 1271,plate10,train,392
+445,SW 1271,plate11,train,310
+446,SW 1271,plate12,train,345
+447,SW 1271,plate13,train,208
+448,SW 1271,plate14,train,261
+449,SW 1271,plate2,train,753
+450,SW 1271,plate3,train,102
+451,SW 1271,plate4,train,420
+452,SW 1271,plate5,train,458
+453,SW 1271,plate6,train,542
+454,SW 1271,plate7,train,164
+455,SW 1271,plate8,train,396
+456,SW 1271,plate9,train,199
+457,SW 900,plate1,train,2863
+458,SW 900,plate10,train,4086
+459,SW 900,plate11,train,3669
+460,SW 900,plate12,train,2929
+461,SW 900,plate13,train,1828
+462,SW 900,plate14,train,1675
+463,SW 900,plate2,train,4210
+464,SW 900,plate3,train,1068
+465,SW 900,plate4,train,2590
+466,SW 900,plate5,train,2766
+467,SW 900,plate6,train,3431
+468,SW 900,plate7,train,1612
+469,SW 900,plate8,train,3230
+470,SW 900,plate9,train,2204
+471,SW48,plate1,train,2050
+472,SW48,plate10,train,1875
+473,SW48,plate11,train,1413
+474,SW48,plate12,train,1673
+475,SW48,plate13,train,984
+476,SW48,plate14,train,1342
+477,SW48,plate2,train,3022
+478,SW48,plate3,train,622
+479,SW48,plate4,train,1855
+480,SW48,plate5,train,1812
+481,SW48,plate6,train,2483
+482,SW48,plate7,train,564
+483,SW48,plate8,train,1888
+484,SW48,plate9,train,861
+485,SW480,plate1,train,10609
+486,SW480,plate10,train,13066
+487,SW480,plate11,train,11802
+488,SW480,plate12,train,12994
+489,SW480,plate13,train,7700
+490,SW480,plate14,train,5913
+491,SW480,plate2,train,14701
+492,SW480,plate3,train,3059
+493,SW480,plate4,train,9876
+494,SW480,plate5,train,9956
+495,SW480,plate6,train,13159
+496,SW480,plate7,train,5302
+497,SW480,plate8,train,13988
+498,SW480,plate9,train,7099
+499,HS-578T,plate1,validation,2569
+500,HS-578T,plate10,validation,4484
+501,HS-578T,plate11,validation,4032
+502,HS-578T,plate12,validation,2811
+503,HS-578T,plate13,validation,1735
+504,HS-578T,plate14,validation,1511
+505,HS-578T,plate2,validation,3831
+506,HS-578T,plate3,validation,1694
+507,HS-578T,plate4,validation,2654
+508,HS-578T,plate5,validation,3404
+509,HS-578T,plate6,validation,3429
+510,HS-578T,plate7,validation,1757
+511,HS-578T,plate8,validation,3198
+512,HS-578T,plate9,validation,2745
+513,HepG2/C3A,plate1,validation,3161
+514,HepG2/C3A,plate10,validation,1715
+515,HepG2/C3A,plate11,validation,1372
+516,HepG2/C3A,plate12,validation,1665
+517,HepG2/C3A,plate13,validation,943
+518,HepG2/C3A,plate14,validation,2014
+519,HepG2/C3A,plate2,validation,4655
+520,HepG2/C3A,plate3,validation,648
+521,HepG2/C3A,plate4,validation,2599
+522,HepG2/C3A,plate5,validation,2995
+523,HepG2/C3A,plate6,validation,4043
+524,HepG2/C3A,plate7,validation,687
+525,HepG2/C3A,plate8,validation,1691
+526,HepG2/C3A,plate9,validation,858
+527,NCI-H23,plate1,validation,3486
+528,NCI-H23,plate10,validation,3499
+529,NCI-H23,plate11,validation,3092
+530,NCI-H23,plate12,validation,2813
+531,NCI-H23,plate13,validation,1597
+532,NCI-H23,plate14,validation,2204
+533,NCI-H23,plate2,validation,5251
+534,NCI-H23,plate3,validation,1787
+535,NCI-H23,plate4,validation,3833
+536,NCI-H23,plate5,validation,4179
+537,NCI-H23,plate6,validation,4641
+538,NCI-H23,plate7,validation,1644
+539,NCI-H23,plate8,validation,3288
+540,NCI-H23,plate9,validation,2243
+541,RKO,plate1,validation,4362
+542,RKO,plate10,validation,4468
+543,RKO,plate11,validation,3845
+544,RKO,plate12,validation,4434
+545,RKO,plate13,validation,2312
+546,RKO,plate14,validation,2163
+547,RKO,plate2,validation,5984
+548,RKO,plate3,validation,1430
+549,RKO,plate4,validation,4583
+550,RKO,plate5,validation,5222
+551,RKO,plate6,validation,6303
+552,RKO,plate7,validation,1939
+553,RKO,plate8,validation,4913
+554,RKO,plate9,validation,2428
+555,SK-MEL-2,plate1,validation,2211
+556,SK-MEL-2,plate10,validation,3277
+557,SK-MEL-2,plate11,validation,2359
+558,SK-MEL-2,plate12,validation,3500
+559,SK-MEL-2,plate13,validation,2166
+560,SK-MEL-2,plate14,validation,1252
+561,SK-MEL-2,plate2,validation,3523
+562,SK-MEL-2,plate3,validation,957
+563,SK-MEL-2,plate4,validation,2268
+564,SK-MEL-2,plate5,validation,3124
+565,SK-MEL-2,plate6,validation,3619
+566,SK-MEL-2,plate7,validation,1739
+567,SK-MEL-2,plate8,validation,3913
+568,SK-MEL-2,plate9,validation,1935
+569,hTERT-HPNE,plate1,validation,3674
+570,hTERT-HPNE,plate10,validation,3204
+571,hTERT-HPNE,plate11,validation,3099
+572,hTERT-HPNE,plate12,validation,2206
+573,hTERT-HPNE,plate13,validation,1199
+574,hTERT-HPNE,plate14,validation,2154
+575,hTERT-HPNE,plate2,validation,6013
+576,hTERT-HPNE,plate3,validation,808
+577,hTERT-HPNE,plate4,validation,2917
+578,hTERT-HPNE,plate5,validation,3634
+579,hTERT-HPNE,plate6,validation,4619
+580,hTERT-HPNE,plate7,validation,1084
+581,hTERT-HPNE,plate8,validation,2264
+582,hTERT-HPNE,plate9,validation,1545

@@ -1,0 +1,10 @@
+drug_split,line_split,cells,label_line_pairs
+test,test,1674484,276
+test,train,8720462,1559
+test,validation,1231221,276
+train,test,9958991,1691
+train,train,52342497,9488
+train,validation,7410030,1691
+validation,test,1563377,267
+validation,train,8256281,1486
+validation,validation,1181295,264

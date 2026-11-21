@@ -1,0 +1,23 @@
+{
+  "stage": "vae_inputs",
+  "status": "complete",
+  "genes": 14000,
+  "cells": {
+    "train": 1650465,
+    "validation": 241106
+  },
+  "arms": {
+    "A": [
+      512,
+      512
+    ],
+    "B": [
+      768,
+      256
+    ]
+  },
+  "shards": {
+    "train": 212,
+    "validation": 212
+  }
+}
