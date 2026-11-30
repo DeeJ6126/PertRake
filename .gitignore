@@ -1,18 +1,38 @@
-# This workspace also stores local experiments. Publish only the project source and named manifests.
+# Whitelist-only publish policy: local experiment outputs, raw/processed datasets,
+# and historical archives stay ignored unless explicitly whitelisted below.
 *
 !*/
+
+# Root project metadata & documentation
 !/.gitignore
+!/LICENSE
 !/README.md
-!/文档索引.md
+!/pyproject.toml
+
+# Unified CellDrifting Python package
+!/celldrifting/**
+celldrifting/**/__pycache__/
+celldrifting/**/*.py[cod]
+celldrifting/**/*.so
+
+# Portable CLI & evaluation scripts
+!/scripts/**
+
+# Unified unit & anti-leakage test suite
+!/tests/**
+tests/**/__pycache__/
+tests/**/*.py[cod]
+
+# Rebranded documentation & interactive HTML guides
+!/docs/**
+
+# Frozen Full-Tahoe benchmark manifests & dataset READMEs
 !/RawData/README.md
 !/ProcessedData/README.md
-!/training/README.md
-!/training/download_tahoe_full.sh
-!/training/build_tahoe_full_parents.py
-!/training/split_tahoe_axes.py
-!/training/split_tahoe_combinations.py
-!/training/tahoe_full_features/*.py
-!/training/tahoe_full_features/*.cpp
+!/ProcessedData/tahoe_full_vae/README.md
+!/ProcessedData/tahoe_full_vae/complete.json
+!/ProcessedData/tahoe_full_vae/shards.csv
+!/ProcessedData/tahoe_full_vae/strata.csv
 !/Runs/Tahoe_full_axis_split_20261121/*.csv
 !/Runs/Tahoe_full_axis_split_20261121/*.md
 !/Runs/Tahoe_full_drug_identity_20261121/*.csv
@@ -20,7 +40,3 @@
 !/Runs/Tahoe_full_features_20261121/*.md
 !/Runs/Tahoe_full_features_20261121/gene_axis_14000.csv
 !/Runs/Tahoe_full_features_20261121/pathway_rank.csv
-!/ProcessedData/tahoe_full_vae/*.md
-!/ProcessedData/tahoe_full_vae/complete.json
-!/ProcessedData/tahoe_full_vae/shards.csv
-!/ProcessedData/tahoe_full_vae/strata.csv

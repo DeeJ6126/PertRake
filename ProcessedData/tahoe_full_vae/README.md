@@ -1,5 +1,5 @@
 # VAE 数据包
-服务器目录为 /home/shy/CellDee/ProcessedData/tahoe_full_vae。训练与验证的表达分片各存放在 train/ 和 validation/。划分单位是细胞系。测试细胞系在最终推理时编码。
+服务器目录为 `<DATA_ROOT>/ProcessedData/tahoe_full_vae/`，包含 1,650,465 个训练 DMSO 和 241,106 个验证 DMSO，各 212 个分片。划分单位是细胞系。312,689 个测试 DMSO 在同级的 `tahoe_full_vae_test/test/`，共 212 个分片，与训练包使用相同的基因轴及分片格式。
 
 | 文件 | 用途 |
 |---|---|
@@ -20,7 +20,7 @@ with np.load("train/000.npz") as shard:
     shape = (len(shard["indptr"]) - 1, 14000)
     x = csr_matrix((shard["log1p_cp10k"], shard["indices"], shard["indptr"]), shape=shape)
     counts = csr_matrix((shard["counts"], shard["indices"], shard["indptr"]), shape=shape)
-mask = load_npz("P512/mask.npz")
+mask = load_npz("P768/mask.npz")
 ```
 
-VAE A 为 512 通路＋512 残差，B 为 768 通路＋256 残差。两组使用相同分片、种子、更新预算和早停规则；对验证细胞系的重建损失等权平均，选择 checkpoint 并比较结构。
+初始 VAE 消融 A 为 512 通路＋512 残差，B 为 768 通路＋256 残差。两款定版候选均用 P768 掩码，后验均值为 768 通路＋256 残差。测试 DMSO 已用于两款定版模型的重建评分，结果见 [VAE 定版](../../docs/vae_specification.md)。服务器测试包的 `shards.csv`、`strata.csv` 和 `complete.json` 记录测试分片和角色。

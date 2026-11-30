@@ -1,3 +1,11 @@
 # Tahoe 原始数据
-全库 3,388 个表达分片已下载到服务器 CellDee/RawData/Tahoe/full_expression/。逐细胞 metadata 位于 CellDee/RawData/Tahoe/metadata/obs_metadata.parquet。
-[下载脚本](../training/download_tahoe_full.sh) · [数据划分协议](../Runs/Tahoe_full_axis_split_20261121/划分与评分协议.md) · [VAE 数据包](../ProcessedData/tahoe_full_vae/README.md)
+
+表达来源为 Hugging Face 的 `tahoebio/Tahoe-100M`，固定版本为 `2dc57900b7981cfcf5e211527169a0b006546a95`。
+
+| 位置 | 数据 |
+|---|---|
+| 服务器 `<DATA_ROOT>/RawData/Tahoe/full_expression/` | 已下载 3,388 个 Parquet，从 `train-00000-of-03388.parquet` 到 `train-03387-of-03388.parquet` |
+| 服务器 `<DATA_ROOT>/RawData/Tahoe/metadata/` | 逐细胞 `obs_metadata.parquet` |
+| 本机 `RawData/Tahoe/metadata/` | 供查阅的样本、药物、细胞系和基因元数据及下载记录 |
+
+[下载脚本](../scripts/download_tahoe_full.sh) · [纳入与数据流程](../docs/handover/data_and_preprocessing.md) · [VAE 数据包](../ProcessedData/tahoe_full_vae/README.md)
