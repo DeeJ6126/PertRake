@@ -1,0 +1,467 @@
+{
+  "celldrifting_ensemble": {
+    "overall_score": 64.0544439967869,
+    "tasks": {
+      "combo": {
+        "score": 73.7034454736483,
+        "metrics": {
+          "population_log1p_mae": 0.030712918129662512,
+          "swd": 0.11944559651243396,
+          "deg_log1p_rmse": 0.16831496548210126,
+          "dose_delta_log1p_rmse": 0.06783413151361928,
+          "deg_sign_acc": 0.995960994879264,
+          "drug_spec_pearson": 0.6842278701391091,
+          "line_spec_pearson": 0.6193492006780189,
+          "drug_pds": 0.9846905006858709
+        }
+      },
+      "new_line": {
+        "score": 69.55635310090015,
+        "metrics": {
+          "population_log1p_mae": 0.029834079368126598,
+          "swd": 0.12162829263066699,
+          "deg_log1p_rmse": 0.19994453832292058,
+          "dose_delta_log1p_rmse": 0.05926742134401853,
+          "deg_sign_acc": 0.9882882647800274,
+          "drug_spec_pearson": 0.7181535374700904,
+          "line_spec_pearson": 0.3841350044129232,
+          "drug_pds": 0.9756758990553865
+        }
+      },
+      "new_drug": {
+        "score": 56.793974569474564,
+        "metrics": {
+          "population_log1p_mae": 0.03754950166969332,
+          "swd": 0.15321618623252253,
+          "deg_log1p_rmse": 0.33293839652851265,
+          "dose_delta_log1p_rmse": 0.07695665110526813,
+          "deg_sign_acc": 0.9188367742681894,
+          "drug_spec_pearson": 0.02741218538637144,
+          "line_spec_pearson": 0.5292791339481956,
+          "drug_pds": 0.5132184823349947
+        }
+      },
+      "double_new": {
+        "score": 56.16400284312461,
+        "metrics": {
+          "population_log1p_mae": 0.03562656210357655,
+          "swd": 0.15204322779776838,
+          "deg_log1p_rmse": 0.34828287364556737,
+          "dose_delta_log1p_rmse": 0.06919557022782925,
+          "deg_sign_acc": 0.8823337542087542,
+          "drug_spec_pearson": 0.02566772975925896,
+          "line_spec_pearson": 0.26669063252740305,
+          "drug_pds": 0.5197284127208369
+        }
+      }
+    }
+  },
+  "celldrifting_single": {
+    "overall_score": 63.28025050005507,
+    "tasks": {
+      "combo": {
+        "score": 73.1404061486457,
+        "metrics": {
+          "population_log1p_mae": 0.0317665696971818,
+          "swd": 0.11942625519460466,
+          "deg_log1p_rmse": 0.17166689338731267,
+          "dose_delta_log1p_rmse": 0.06930935940059964,
+          "deg_sign_acc": 0.9948697887017172,
+          "drug_spec_pearson": 0.6706986420228015,
+          "line_spec_pearson": 0.5968856818402394,
+          "drug_pds": 0.9852229080932785
+        }
+      },
+      "new_line": {
+        "score": 68.1153578935805,
+        "metrics": {
+          "population_log1p_mae": 0.03120923259574511,
+          "swd": 0.1240551479085918,
+          "deg_log1p_rmse": 0.2181493303257462,
+          "dose_delta_log1p_rmse": 0.06210162345788064,
+          "deg_sign_acc": 0.9818304998561361,
+          "drug_spec_pearson": 0.6954160544263739,
+          "line_spec_pearson": 0.335104275437704,
+          "drug_pds": 0.9717707227750355
+        }
+      },
+      "new_drug": {
+        "score": 56.496319792883476,
+        "metrics": {
+          "population_log1p_mae": 0.03811658190299482,
+          "swd": 0.15302632364553168,
+          "deg_log1p_rmse": 0.32936407046292077,
+          "dose_delta_log1p_rmse": 0.07732379986031204,
+          "deg_sign_acc": 0.913105086261147,
+          "drug_spec_pearson": 0.018285727519532762,
+          "line_spec_pearson": 0.5131680125364938,
+          "drug_pds": 0.5076860830447041
+        }
+      },
+      "double_new": {
+        "score": 55.3689181651106,
+        "metrics": {
+          "population_log1p_mae": 0.036309544522601545,
+          "swd": 0.15274268358258247,
+          "deg_log1p_rmse": 0.3527984406778139,
+          "dose_delta_log1p_rmse": 0.07038617747708932,
+          "deg_sign_acc": 0.867131734006734,
+          "drug_spec_pearson": 0.0128803691111591,
+          "line_spec_pearson": 0.22741585889920546,
+          "drug_pds": 0.5121334631277813
+        }
+      }
+    }
+  },
+  "fingerprint_nn": {
+    "overall_score": 52.792142719454205,
+    "tasks": {
+      "combo": {
+        "score": 57.73914638587772,
+        "metrics": {
+          "population_log1p_mae": 0.0531153360543225,
+          "swd": 0.1415951099003043,
+          "deg_log1p_rmse": 0.32475838521119343,
+          "dose_delta_log1p_rmse": 0.11590534926719459,
+          "deg_sign_acc": 0.8936167686219902,
+          "drug_spec_pearson": 0.2868026245264969,
+          "line_spec_pearson": 0.03609384270923475,
+          "drug_pds": 0.9466112254229536
+        }
+      },
+      "new_line": {
+        "score": 57.41321445393569,
+        "metrics": {
+          "population_log1p_mae": 0.04850191883196328,
+          "swd": 0.12949737319528182,
+          "deg_log1p_rmse": 0.2899739237562382,
+          "dose_delta_log1p_rmse": 0.10311905746158066,
+          "deg_sign_acc": 0.9142868827529306,
+          "drug_spec_pearson": 0.32843005807492254,
+          "line_spec_pearson": 0.04018846241599757,
+          "drug_pds": 0.9090019186486784
+        }
+      },
+      "new_drug": {
+        "score": 48.00427926439015,
+        "metrics": {
+          "population_log1p_mae": 0.06199265874277419,
+          "swd": 0.20471469627552175,
+          "deg_log1p_rmse": 0.44701028028738315,
+          "dose_delta_log1p_rmse": 0.132796240036838,
+          "deg_sign_acc": 0.6911336897698502,
+          "drug_spec_pearson": 0.001968237867263643,
+          "line_spec_pearson": 0.10391502842449951,
+          "drug_pds": 0.5004377869241786
+        }
+      },
+      "double_new": {
+        "score": 48.01193077361327,
+        "metrics": {
+          "population_log1p_mae": 0.05528536411631165,
+          "swd": 0.18871392780603524,
+          "deg_log1p_rmse": 0.4320574042176914,
+          "dose_delta_log1p_rmse": 0.11537098743149117,
+          "deg_sign_acc": 0.6666479610924055,
+          "drug_spec_pearson": 0.0012198183883116297,
+          "line_spec_pearson": 0.02425453496199728,
+          "drug_pds": 0.5042760754724138
+        }
+      }
+    }
+  },
+  "protocol_baseline": {
+    "overall_score": 52.412824688509595,
+    "tasks": {
+      "combo": {
+        "score": 55.25125071798861,
+        "metrics": {
+          "population_log1p_mae": 0.04280211563105061,
+          "swd": 0.1833257014418658,
+          "deg_log1p_rmse": 0.43960977448240596,
+          "dose_delta_log1p_rmse": 0.09186293971583347,
+          "deg_sign_acc": 0.8539676941075639,
+          "drug_spec_pearson": 0.0,
+          "line_spec_pearson": 0.3481412247450797,
+          "drug_pds": 0.5
+        }
+      },
+      "new_line": {
+        "score": 50.24845518859283,
+        "metrics": {
+          "population_log1p_mae": 0.04180386415759526,
+          "swd": 0.18284001271046837,
+          "deg_log1p_rmse": 0.4629629027955413,
+          "dose_delta_log1p_rmse": 0.07870592399972609,
+          "deg_sign_acc": 0.8415793717740973,
+          "drug_spec_pearson": 0.0,
+          "line_spec_pearson": -0.09729611135184428,
+          "drug_pds": 0.5
+        }
+      },
+      "new_drug": {
+        "score": 53.405425249098215,
+        "metrics": {
+          "population_log1p_mae": 0.04113916973252065,
+          "swd": 0.1707758938377806,
+          "deg_log1p_rmse": 0.4094805558807872,
+          "dose_delta_log1p_rmse": 0.08622655455448064,
+          "deg_sign_acc": 0.8467432547996255,
+          "drug_spec_pearson": 0.0,
+          "line_spec_pearson": 0.33434179502001743,
+          "drug_pds": 0.5
+        }
+      },
+      "double_new": {
+        "score": 50.74616759835872,
+        "metrics": {
+          "population_log1p_mae": 0.0391627566971623,
+          "swd": 0.16528163955974087,
+          "deg_log1p_rmse": 0.41255584626877334,
+          "dose_delta_log1p_rmse": 0.0741342303724231,
+          "deg_sign_acc": 0.8250673400673402,
+          "drug_spec_pearson": 0.0,
+          "line_spec_pearson": -0.0879169101977984,
+          "drug_pds": 0.5
+        }
+      }
+    }
+  },
+  "perturbnet_morgan": {
+    "overall_score": null,
+    "tasks": {
+      "combo": {
+        "score": 56.32899130605787,
+        "metrics": {
+          "population_log1p_mae": 0.058102742951147125,
+          "swd": 0.17076228945209568,
+          "deg_log1p_rmse": 0.3478241666954934,
+          "dose_delta_log1p_rmse": 0.12678814695684257,
+          "deg_sign_acc": 0.8884716535384004,
+          "drug_spec_pearson": 0.10349182321231677,
+          "line_spec_pearson": 0.3234812306019879,
+          "drug_pds": 0.7448256744398719
+        }
+      },
+      "new_line": null,
+      "new_drug": {
+        "score": 49.55237829566905,
+        "metrics": {
+          "population_log1p_mae": 0.06611133091789681,
+          "swd": 0.22101301855106517,
+          "deg_log1p_rmse": 0.3848746017528297,
+          "dose_delta_log1p_rmse": 0.12530195592122528,
+          "deg_sign_acc": 0.8039809540429156,
+          "drug_spec_pearson": 0.0031381869064755646,
+          "line_spec_pearson": 0.26312690422362867,
+          "drug_pds": 0.5052474267234719
+        }
+      },
+      "double_new": null
+    }
+  },
+  "prnet": {
+    "overall_score": 48.88861458326301,
+    "tasks": {
+      "combo": {
+        "score": 53.50990100607978,
+        "metrics": {
+          "population_log1p_mae": 0.06600341852158864,
+          "swd": 0.3746277713421248,
+          "deg_log1p_rmse": 0.41894650401982697,
+          "dose_delta_log1p_rmse": 0.10390626444845347,
+          "deg_sign_acc": 0.8125224374238128,
+          "drug_spec_pearson": 0.15529439931404884,
+          "line_spec_pearson": 0.3085024536382652,
+          "drug_pds": 0.757605738454504
+        }
+      },
+      "new_line": {
+        "score": 49.4044650014544,
+        "metrics": {
+          "population_log1p_mae": 0.11568418734770138,
+          "swd": 0.4638212942008932,
+          "deg_log1p_rmse": 0.6091192748506429,
+          "dose_delta_log1p_rmse": 0.09347977571249139,
+          "deg_sign_acc": 0.7575001597480101,
+          "drug_spec_pearson": 0.18922093635328083,
+          "line_spec_pearson": 0.2109225024192151,
+          "drug_pds": 0.6873197340539469
+        }
+      },
+      "new_drug": {
+        "score": 47.65368236387549,
+        "metrics": {
+          "population_log1p_mae": 0.06888729460022275,
+          "swd": 0.3898897922753572,
+          "deg_log1p_rmse": 0.4432530900335594,
+          "dose_delta_log1p_rmse": 0.101106102082823,
+          "deg_sign_acc": 0.748578018343391,
+          "drug_spec_pearson": -0.0037957170473319063,
+          "line_spec_pearson": 0.30207317217106827,
+          "drug_pds": 0.488630554772004
+        }
+      },
+      "double_new": {
+        "score": 44.986409961642394,
+        "metrics": {
+          "population_log1p_mae": 0.11804713296830438,
+          "swd": 0.48071772416848685,
+          "deg_log1p_rmse": 0.6227152717769932,
+          "dose_delta_log1p_rmse": 0.09195342090159174,
+          "deg_sign_acc": 0.7001648428731763,
+          "drug_spec_pearson": -0.003286640766185858,
+          "line_spec_pearson": 0.20574965051726588,
+          "drug_pds": 0.49033723828547054
+        }
+      }
+    }
+  },
+  "chemcpa_v2": {
+    "overall_score": null,
+    "tasks": {
+      "combo": {
+        "score": 50.515548400842505,
+        "metrics": {
+          "population_log1p_mae": 0.06991967851743953,
+          "swd": 0.37290182114183706,
+          "deg_log1p_rmse": 0.46195956248325326,
+          "dose_delta_log1p_rmse": 0.10833925565270931,
+          "deg_sign_acc": 0.7493744662553841,
+          "drug_spec_pearson": 0.03522886194505506,
+          "line_spec_pearson": 0.29598086693673836,
+          "drug_pds": 0.5913610730071636
+        }
+      },
+      "new_line": null,
+      "new_drug": {
+        "score": 47.725991464440725,
+        "metrics": {
+          "population_log1p_mae": 0.06896889446587279,
+          "swd": 0.37165415589983386,
+          "deg_log1p_rmse": 0.44276641967565883,
+          "dose_delta_log1p_rmse": 0.10433259912864844,
+          "deg_sign_acc": 0.744706669761997,
+          "drug_spec_pearson": -3.8016513515219025e-05,
+          "line_spec_pearson": 0.2894810408366824,
+          "drug_pds": 0.500948837877441
+        }
+      },
+      "double_new": null
+    }
+  },
+  "state_st_6k": {
+    "overall_score": 44.17470532519649,
+    "tasks": {
+      "combo": {
+        "score": 45.66602752041637,
+        "metrics": {
+          "population_log1p_mae": 0.15828676309628345,
+          "swd": 0.3258774904886157,
+          "deg_log1p_rmse": 0.709217561734175,
+          "dose_delta_log1p_rmse": 0.13127518119485662,
+          "deg_sign_acc": 0.6042920849940997,
+          "drug_spec_pearson": 0.03639823468588401,
+          "line_spec_pearson": 0.16356077845337327,
+          "drug_pds": 0.6228395061728396
+        }
+      },
+      "new_line": {
+        "score": 44.84545028943281,
+        "metrics": {
+          "population_log1p_mae": 0.17362926313332006,
+          "swd": 0.38954163446445395,
+          "deg_log1p_rmse": 0.8313260522955624,
+          "dose_delta_log1p_rmse": 0.13040425431767907,
+          "deg_sign_acc": 0.6069748538686918,
+          "drug_spec_pearson": 0.0475197593396813,
+          "line_spec_pearson": 0.1838670923884351,
+          "drug_pds": 0.5720428522931947
+        }
+      },
+      "new_drug": {
+        "score": 43.452747103218925,
+        "metrics": {
+          "population_log1p_mae": 0.1572289040701509,
+          "swd": 0.32429437679807754,
+          "deg_log1p_rmse": 0.6883640511148693,
+          "dose_delta_log1p_rmse": 0.12733408349126815,
+          "deg_sign_acc": 0.605078952335745,
+          "drug_spec_pearson": 0.003141094250880367,
+          "line_spec_pearson": 0.15910459182954387,
+          "drug_pds": 0.5100658478999178
+        }
+      },
+      "double_new": {
+        "score": 42.734596387717865,
+        "metrics": {
+          "population_log1p_mae": 0.17288666285745394,
+          "swd": 0.38608209884971334,
+          "deg_log1p_rmse": 0.800182410466928,
+          "dose_delta_log1p_rmse": 0.12779597462742334,
+          "deg_sign_acc": 0.6113372147399926,
+          "drug_spec_pearson": 0.004690576812275365,
+          "line_spec_pearson": 0.18001698548588116,
+          "drug_pds": 0.5157319438885096
+        }
+      }
+    }
+  },
+  "state_st_96k": {
+    "overall_score": 39.58793110838937,
+    "tasks": {
+      "combo": {
+        "score": 42.432112220265424,
+        "metrics": {
+          "population_log1p_mae": 0.23698349168210883,
+          "swd": 0.45455337458936634,
+          "deg_log1p_rmse": 0.9378924388553614,
+          "dose_delta_log1p_rmse": 0.2713648153178907,
+          "deg_sign_acc": 0.5475280767249008,
+          "drug_spec_pearson": 0.09281710145784333,
+          "line_spec_pearson": 0.16126354129431122,
+          "drug_pds": 0.8655802278616065
+        }
+      },
+      "new_line": {
+        "score": 40.21265199971167,
+        "metrics": {
+          "population_log1p_mae": 0.27007670888393176,
+          "swd": 0.5476501253461956,
+          "deg_log1p_rmse": 1.1905800312015742,
+          "dose_delta_log1p_rmse": 0.2870548272624119,
+          "deg_sign_acc": 0.5339285942450589,
+          "drug_spec_pearson": 0.08058332910088249,
+          "line_spec_pearson": 0.16349049009611102,
+          "drug_pds": 0.7130604651251321
+        }
+      },
+      "new_drug": {
+        "score": 38.37259982401554,
+        "metrics": {
+          "population_log1p_mae": 0.23604594541422882,
+          "swd": 0.4626593998010307,
+          "deg_log1p_rmse": 0.9475763459445825,
+          "dose_delta_log1p_rmse": 0.26672313463349595,
+          "deg_sign_acc": 0.5475236131552531,
+          "drug_spec_pearson": 0.0037198246394737552,
+          "line_spec_pearson": 0.15098837294770764,
+          "drug_pds": 0.5228136365672023
+        }
+      },
+      "double_new": {
+        "score": 37.33436038956486,
+        "metrics": {
+          "population_log1p_mae": 0.26917007450097463,
+          "swd": 0.5535298172255226,
+          "deg_log1p_rmse": 1.1900424471684459,
+          "dose_delta_log1p_rmse": 0.285997181193977,
+          "deg_sign_acc": 0.542777076318743,
+          "drug_spec_pearson": 0.003127167175159489,
+          "line_spec_pearson": 0.1590338897736321,
+          "drug_pds": 0.5235130376544518
+        }
+      }
+    }
+  }
+}

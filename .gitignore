@@ -5,6 +5,7 @@
 
 # Root project metadata & documentation
 !/.gitignore
+!/.gitattributes
 !/LICENSE
 !/README.md
 !/pyproject.toml
@@ -25,6 +26,13 @@ tests/**/*.py[cod]
 
 # Rebranded documentation & interactive HTML guides
 !/docs/**
+
+# Manuscript plan & figure status markdown (heavy .pptx/.png binaries stay local)
+!/figures/*.md
+
+# Legacy v1 CellDrifting archive README & verified benchmark score tables (heavy v1 figures stay local)
+!/archive_v1_celldrifting_drifting_7view/ARCHIVE_README.md
+!/archive_v1_celldrifting_drifting_7view/scores/**
 
 # Frozen Full-Tahoe benchmark manifests & dataset READMEs
 !/RawData/README.md

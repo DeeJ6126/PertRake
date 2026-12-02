@@ -20,10 +20,10 @@ from celldrifting.evaluation.metrics import condition_errors, condition_tables, 
 from celldrifting.evaluation.protocol import METRIC_NAMES, SWD_SEEDS, TASKS, TASK_WEIGHTS
 from tests.test_evaluator import _fixture, _raises
 from celldrifting.model import DOSE_LEVELS, compute_effect_cp10k, encode_dose_features, ipf_balance
-from celldrifting.model.drifting_net import AnchoredDriftingNet, multi_temp_drift
+from celldrifting.model.ablations.drifting_net import AnchoredDriftingNet, multi_temp_drift
+from celldrifting.model.ablations.train_drifting import train as train_drifting
 from celldrifting.model.infer import READOUT_MODES, CellDriftingPredictor, main as infer, _load_drifting
 from celldrifting.model.pop_head import StructuredPopResponseNet, _load_population, _PopulationInputs
-from celldrifting.model.train_drifting import train as train_drifting
 from celldrifting.model.train_pop import FastPopulationValidation, TripletBatchSampler, _dose_pairs, train as train_pop
 
 

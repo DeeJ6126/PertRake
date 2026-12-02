@@ -1,4 +1,11 @@
-"""Train the CellDrifting population head with paired Tahoe condition batches."""
+"""Train the Basal-Gated Population Anchor with paired Tahoe condition batches.
+
+Defaults to the frozen simplified architecture: pure RDKit ``ecfp4_count`` (2,048-d),
+``StructuredPopResponseNet`` (``route_a``) with ``AsymmetricBasalGate`` enabled,
+and zero external pretrained chemical language models. Ablated ``route_b`` and
+``route_c`` architectures are lazy-loaded from ``celldrifting.model.ablations`` only
+when explicitly requested.
+"""
 
 import argparse
 import math
@@ -18,8 +25,6 @@ from ..evaluation.protocol import (DOSES, METRIC_NAMES, METRIC_WEIGHTS, REFERENC
                                    TASK_WEIGHTS, metric_to_score)
 from . import _autocast, _save_checkpoint
 from .pop_head import DEFAULT_VIEWS, StructuredPopResponseNet, _PopulationInputs
-from .route_b_pop import KernelHybridPopNet
-from .route_c_pop import UnifiedCellDriftingPopNet
 
 POP_METRICS = tuple(name for name in METRIC_NAMES if name != 'swd')
 DEFAULT_LOSS_WEIGHTS = dict(cp10k=0.1, log1p=2.0, log1p_l1=1.0, dose_delta=0.5,
@@ -482,16 +487,25 @@ def _cell_mixup(features, true, dz, conditions, rng, probability, exclude_rows=N
 def train(root=DEFAULT_ROOT, *, out_dir=None, views=DEFAULT_VIEWS, device='cuda', epochs=40,
           max_steps=None, batch_size=None, n_contexts=8, n_drugs=8, val_batch_size=256,
           lr=3e-4, weight_decay=1e-2, warmup_steps=100, grad_clip=1.0, loss_weights=None,
-          seed=42, model_config=None, eval_official=False, vae_ckpt=None, vae_dir=None, vae=None,
+          seed=42, model_config=None, eval_official=False, require_val=False, vae_ckpt=None, vae_dir=None, vae=None,
           normalize_drug_views=None, drug_only_rank=None, interaction_dropout=None,
           drug_weight_decay=None, drug_mixup_prob=0.0, model_type='route_a', kernel_prior=None, p_lopo=0.5,
           basal_gating=None, basal_cell_dim=128, deg_weight_scale=0.0, cell_mixup_prob=0.0,
           cell_weight_decay=None, ema_decay=0.0, lambda_drug_pds=None):
-    """Fit all population heads and select a checkpoint by the validation means."""
+    """Fit the population anchor and select a checkpoint by validation means."""
     root = Path(root)
     directory = root / GEN_DIR
-    model_classes = dict(route_a=StructuredPopResponseNet, route_b=KernelHybridPopNet, route_c=UnifiedCellDriftingPopNet)
-    if model_type not in model_classes:
+    if model_type == 'route_a':
+        model_class = StructuredPopResponseNet
+    elif model_type == 'route_b':
+        from .ablations.route_b_pop import KernelHybridPopNet
+
+        model_class = KernelHybridPopNet
+    elif model_type == 'route_c':
+        from .ablations.route_c_pop import UnifiedCellDriftingPopNet
+
+        model_class = UnifiedCellDriftingPopNet
+    else:
         raise ValueError(f'Unknown population model type {model_type!r}')
     if not all(0 <= p <= 1 for p in (p_lopo, drug_mixup_prob, cell_mixup_prob)):
         raise ValueError('LOPO and mixup probabilities must be between 0 and 1')
@@ -499,7 +513,7 @@ def train(root=DEFAULT_ROOT, *, out_dir=None, views=DEFAULT_VIEWS, device='cuda'
         raise ValueError('EMA decay must be between 0 and 1')
     route_b = model_type == 'route_b'
     route_c = model_type == 'route_c'
-    run = 'CellDrifting_Route' + model_type[-1].upper()
+    run = 'Simplified_PopAnchor' if model_type == 'route_a' else ('CellDrifting_Route' + model_type[-1].upper())
     out_dir = Path(out_dir) if out_dir is not None else root / 'Runs' / run / 'pop'
     if min(epochs, n_contexts, n_drugs, val_batch_size) < 1 or (
             max_steps is not None and max_steps < 1) or (batch_size is not None and batch_size < 1):
@@ -515,12 +529,12 @@ def train(root=DEFAULT_ROOT, *, out_dir=None, views=DEFAULT_VIEWS, device='cuda'
     elif route_c and kernel_prior is not None:
         prior_path = Path(kernel_prior).resolve()
     overrides = dict(model_config or {})
-    options = dict(normalize_drug_views=route_c if normalize_drug_views is None else normalize_drug_views,
-                   interaction_dropout=(0.35 if route_c else 0.0) if interaction_dropout is None
+    options = dict(normalize_drug_views=(not route_b) if normalize_drug_views is None else normalize_drug_views,
+                   interaction_dropout=(0.35 if not route_b else 0.0) if interaction_dropout is None
                    else interaction_dropout)
     if not route_b:
-        options.update(drug_only_rank=(64 if route_c else 0) if drug_only_rank is None else drug_only_rank,
-                       use_basal_gating=route_c if basal_gating is None else basal_gating)
+        options.update(drug_only_rank=64 if drug_only_rank is None else drug_only_rank,
+                       use_basal_gating=True if basal_gating is None else basal_gating)
     if route_c:
         options.update(basal_cell_dim=basal_cell_dim, use_cell_quantiles=True)
     options.update(overrides)
@@ -536,7 +550,7 @@ def train(root=DEFAULT_ROOT, *, out_dir=None, views=DEFAULT_VIEWS, device='cuda'
                   pca_dim=inputs.pool['dmso_pca64'].shape[1])
     if route_b or route_c:
         config['kernel_prior_path'] = prior_path
-    model = model_classes[model_type](**(options | config)).to(device)
+    model = model_class(**(options | config)).to(device)
     params = model.parameters()
     if drug_weight_decay is not None or cell_weight_decay is not None:
         drug_params, cell_params, other_params = [], [], []
@@ -563,7 +577,7 @@ def train(root=DEFAULT_ROOT, *, out_dir=None, views=DEFAULT_VIEWS, device='cuda'
     warmup = min(warmup_steps, total // 5)
     ref = directory / 'eval_reference/validation'
     validation = FastPopulationValidation(ref, inputs) if (ref / REFERENCE_COMPLETE).is_file() else None
-    if eval_official and validation is None:
+    if (eval_official or require_val) and validation is None:
         raise FileNotFoundError(ref / REFERENCE_COMPLETE)
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -621,7 +635,8 @@ def train(root=DEFAULT_ROOT, *, out_dir=None, views=DEFAULT_VIEWS, device='cuda'
                       used_ema=used_ema, raw_val_score=raw_score, ema_val_score=ema_score)
         history.append(record)
         state = dict(model=model.state_dict(), config=model.config, model_type=model_type,
-                     epoch=epoch, fast_val_score=fast_score)
+                     epoch=epoch, fast_val_score=fast_score,
+                     selection_metric='fast_val_score' if fast_score is not None else 'neg_train_loss')
         selection = -means[0] if fast_score is None else fast_score
         if selection > best:
             best = selection
@@ -640,8 +655,9 @@ def train(root=DEFAULT_ROOT, *, out_dir=None, views=DEFAULT_VIEWS, device='cuda'
         from .infer import run_official
 
         del state, optimizer, model, validation
-        run_official(root=root, pop_ckpt=out_dir / 'best.pt', dmso_shape_only=True, device=device,
-                     vae_ckpt=vae_ckpt, vae_dir=vae_dir, vae=vae, out=out_dir / 'official_val_score.json')
+        run_official(root=root, pop_ckpt=out_dir / 'best.pt', device=device,
+                     vae_ckpt=vae_ckpt, vae_dir=vae_dir, vae=vae, readout_mode='poisson_ipf',
+                     out=out_dir / 'official_val_score.json')
     return history
 
 
@@ -649,7 +665,8 @@ def main(argv=None, *, vae=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=DEFAULT_ROOT)
     parser.add_argument('--out-dir', type=Path)
-    parser.add_argument('--views', nargs='+', default=DEFAULT_VIEWS)
+    parser.add_argument('--views', nargs='+', default=DEFAULT_VIEWS,
+                        help='Drug feature views (default: pure RDKit ecfp4_count)')
     parser.add_argument('--device', default='cuda')
     parser.add_argument('--epochs', type=int, default=40)
     parser.add_argument('--max-steps', type=int)
@@ -666,12 +683,15 @@ def main(argv=None, *, vae=None):
     parser.add_argument('--drug-mixup-prob', type=float, default=0.0)
     parser.add_argument('--cell-weight-decay', type=float)
     parser.add_argument('--cell-mixup-prob', type=float, default=0.0)
-    parser.add_argument('--basal-gating', action=argparse.BooleanOptionalAction, default=None)
+    parser.add_argument('--basal-gating', action=argparse.BooleanOptionalAction, default=None,
+                        help='Enable 3-scalar AsymmetricBasalGate (default: enabled for simplified route_a)')
     parser.add_argument('--basal-cell-dim', type=int, default=128)
     parser.add_argument('--deg-weight-scale', type=float, default=0.0)
     parser.add_argument('--ema-decay', type=float, default=0.0)
-    parser.add_argument('--model-type', choices=('route_a', 'route_b', 'route_c'), default='route_a')
-    parser.add_argument('--kernel-prior', type=Path)
+    parser.add_argument('--model-type', choices=('route_a', 'route_b', 'route_c'), default='route_a',
+                        help='Core default: route_a; ablated/legacy variants: route_b, route_c')
+    parser.add_argument('--kernel-prior', type=Path,
+                        help='[ABLATED/LEGACY] Optional molecular kernel prior (.npz) for route_b/route_c')
     parser.add_argument('--p-lopo', type=float, default=0.5)
     parser.add_argument('--warmup-steps', type=int, default=100)
     parser.add_argument('--grad-clip', type=float, default=1.0)
@@ -679,6 +699,8 @@ def main(argv=None, *, vae=None):
     for name, weight in DEFAULT_LOSS_WEIGHTS.items():
         parser.add_argument('--lambda-' + name.replace('_', '-'), type=float, default=weight)
     parser.add_argument('--eval-official', action='store_true')
+    parser.add_argument('--require-val', action='store_true',
+                        help='Require validation reference before training so best.pt never falls back to train loss')
     parser.add_argument('--vae-ckpt', type=Path)
     parser.add_argument('--vae-dir', type=Path)
     opts = vars(parser.parse_args(argv))

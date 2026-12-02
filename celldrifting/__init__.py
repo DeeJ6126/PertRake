@@ -1,4 +1,12 @@
-"""CellDrifting: single-cell perturbation generation and Full Tahoe evaluation."""
+"""PertRake: population-anchored single-cell perturbation prediction on Full Tahoe-100M.
+
+Note: The framework is officially named PertRake (Perturbation + Raking) after
+retiring Stage 2 Drifting in the 2026-12-02 architecture freeze. The Python
+import package name ``celldrifting`` is temporarily preserved for checkpoint
+and test compatibility. Active core modules live in ``celldrifting.vae`` and
+``celldrifting.model`` (``pop_head``, ``train_pop``, ``infer``); ablated/legacy
+v1 modules are isolated in ``celldrifting.model.ablations``.
+"""
 
 import json
 import os

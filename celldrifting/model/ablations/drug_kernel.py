@@ -1,4 +1,8 @@
-"""Fit a multi-view molecular kernel prior on matched training conditions."""
+"""[ABLATED / LEGACY v1] Fit a multi-view molecular kernel prior on matched training conditions.
+
+Retired from the frozen simplified architecture (which uses pure RDKit ECFP4-count
+with no kernel prior); retained for Route B/C ablation reproducibility.
+"""
 
 import argparse
 import json
@@ -10,11 +14,11 @@ from scipy.linalg import cho_factor, cho_solve
 from sklearn.model_selection import KFold
 from threadpoolctl import threadpool_limits
 
-from .. import DEFAULT_ROOT, GEN_DIR, atomic_path
-from ..data.drug_features import load_drug_feature_views
-from ..evaluation.protocol import DOSES
-from .pop_head import ALL_PURE_VIEWS
-from .train_pop import _training_conditions
+from ... import DEFAULT_ROOT, GEN_DIR, atomic_path
+from ...data.drug_features import load_drug_feature_views
+from ...evaluation.protocol import DOSES
+from ..pop_head import ALL_PURE_VIEWS
+from ..train_pop import _training_conditions
 
 DEFAULT_ALPHAS = (0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0)
 PER_DOSE_ALPHAS = (1.0, 3.0, 10.0, 30.0, 100.0)

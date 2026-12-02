@@ -18,13 +18,13 @@ from celldrifting.data import drug_features, latent_store
 from celldrifting.evaluation.protocol import DOSES, SWD_SEEDS
 from tests.test_evaluator import _raises
 from celldrifting.model import encode_dose_features
-from celldrifting.model.drifting_net import AnchoredDriftingNet, TRANSPORT_TEMPERATURES
-from celldrifting.model.drug_kernel import PER_DOSE_ALPHAS, _ParentCV, _positive_kernels, build_drug_kernel_prior
+from celldrifting.model.ablations.drifting_net import AnchoredDriftingNet, TRANSPORT_TEMPERATURES
+from celldrifting.model.ablations.drug_kernel import PER_DOSE_ALPHAS, _ParentCV, _positive_kernels, build_drug_kernel_prior
+from celldrifting.model.ablations.route_c_pop import UnifiedCellDriftingPopNet
+from celldrifting.model.ablations.train_drifting import _drifting_loss, main as drift_main, train as train_drifting
 from celldrifting.model.infer import CellDriftingPredictor, _load_drifting, _load_population_ensemble, main as infer
 from celldrifting.model.pop_head import AsymmetricBasalGate, StructuredPopResponseNet, _PopulationInputs, _load_population
 from celldrifting.model.pop_head import population_input_kwargs
-from celldrifting.model.route_c_pop import UnifiedCellDriftingPopNet
-from celldrifting.model.train_drifting import _drifting_loss, main as drift_main, train as train_drifting
 from celldrifting.model.train_pop import FastPopulationValidation, _cell_mixup, _drug_mixup, population_losses, train as train_pop
 from tests.test_celldrifting import _MockVAE, _check_fast_validation, _check_report, _prepare_fixture
 

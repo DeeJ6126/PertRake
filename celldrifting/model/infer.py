@@ -1,4 +1,12 @@
-"""Stream CellDrifting predictions into the Full Tahoe three-seed evaluator."""
+"""Stream calibrated single-cell perturbation predictions into the Full Tahoe evaluator.
+
+Default active pipeline (frozen simplified architecture — zero Stage 2 transport):
+  Pathway-VAE DMSO decoding -> Basal-Gated Population Anchor -> Calibrated Poisson-IPF readout.
+
+Optional ``--drifting-ckpt`` lazy-loads the ablated Stage 2 ``AnchoredDriftingNet``
+from ``celldrifting.model.ablations.drifting_net`` solely for Fig. 4 ablation
+reproducibility and legacy v1 evaluation.
+"""
 
 import argparse
 import json
@@ -16,7 +24,6 @@ from ..data.latent_store import STORE_NAME, LatentStore
 from ..evaluation.evaluate import evaluate_predictions
 from ..evaluation.protocol import N_PRED_CELLS, SPLIT_ROLES
 from . import _autocast, ipf_balance, load_frozen_vae
-from .drifting_net import AnchoredDriftingNet
 from .pop_head import _PopulationInputs, _load_population, population_input_kwargs
 
 CONTROL_CELLS = 64
@@ -76,6 +83,8 @@ def _evaluation_vae(root, device, *, vae=None, vae_ckpt=None, vae_dir=None):
 
 
 def _load_drifting(path, device):
+    from .ablations.drifting_net import AnchoredDriftingNet
+
     checkpoint = torch.load(path, map_location='cpu', weights_only=True)
     model = AnchoredDriftingNet(**checkpoint['config']).to(device)
     model.load_state_dict(checkpoint['model'])
@@ -105,14 +114,16 @@ class CellDriftingPredictor:
 
     def __init__(self, directory, manifest, population, vae, *, device, split='validation',
                  drifting=None, calibrate_mean=True, decode_batch_size=256, population_batch_size=256,
-                 readout_mode='smooth_ipf'):
+                 readout_mode='poisson_ipf'):
         _validate_readout_mode(readout_mode)
         if split not in SPLIT_ROLES:
             raise ValueError(f'Unknown evaluation split {split!r}')
         self.device = torch.device(device)
         self.store = LatentStore(directory / STORE_NAME)
         self.vae, self.drifting = vae.eval(), drifting
-        self.calibrate = calibrate_mean or drifting is None
+        if drifting is None and not calibrate_mean:
+            raise ValueError('Disabling mean calibration (--no-calibrate-mean / --raw-decode) requires a Stage 2 drifting checkpoint')
+        self.calibrate = bool(calibrate_mean)
         self.readout_mode = readout_mode
         self.negative_binomial = readout_mode in ('nb', 'nb_ipf')
         self.decode_batch_size = decode_batch_size
@@ -163,13 +174,18 @@ class CellDriftingPredictor:
             with _autocast(self.device):
                 for model, weight, rows in members:
                     if self.calibrate:
-                        out = model(**rows.batch(span))
-                        targets[span] += weight * (out['pred_cp10k'].float().cpu() / 10000)
-                        dz = out['delta_z']
+                        if anchors is None and hasattr(model, 'predict_mean'):
+                            pred_cp10k = model.predict_mean(**rows.batch(span))
+                            targets[span] += weight * (pred_cp10k.float().cpu() / 10000)
+                        else:
+                            out = model(**rows.batch(span))
+                            targets[span] += weight * (out['pred_cp10k'].float().cpu() / 10000)
+                            if anchors is not None:
+                                anchors[span] += weight * out['delta_z'].float()
                     else:
                         dz = model.predict_latent(**rows.batch(span, latent_only=True))
-                    if anchors is not None:
-                        anchors[span] += weight * dz.float()
+                        if anchors is not None:
+                            anchors[span] += weight * dz.float()
             if anchors is not None:
                 anchors[span] += self.inputs.pert_baseline(span)
         return targets, anchors
@@ -319,23 +335,27 @@ class CellDriftingPredictor:
 
 def run_official(root=DEFAULT_ROOT, *, pop_ckpt, drifting_ckpt=None, dmso_shape_only=False, split='validation',
                  batch_size=32, decode_batch_size=256, calibrate_mean=True, device='cuda', out=None,
-                 vae_ckpt=None, vae_dir=None, vae=None, readout_mode='smooth_ipf', ensemble_weights=None):
-    """Load a CellDrifting predictor and write its official report when requested."""
+                 vae_ckpt=None, vae_dir=None, vae=None, readout_mode='poisson_ipf', ensemble_weights=None):
+    """Load the perturbation predictor and write its official report when requested.
+
+    Defaults to the frozen simplified pipeline (Pathway-VAE DMSO decoding +
+    Basal-Gated Population Anchor + Calibrated ``poisson_ipf`` readout) with no
+    Stage 2 Drifting checkpoint required. Passing ``drifting_ckpt`` (without
+    ``dmso_shape_only=True``) activates the ablated Stage 2 transport module.
+    """
     if min(batch_size, decode_batch_size) < 1 or split not in SPLIT_ROLES:
         raise ValueError('Expected positive batch sizes and a supported reference split')
     _validate_readout_mode(readout_mode)
-    if drifting_ckpt is None and not dmso_shape_only:
-        raise ValueError('Full inference requires a Drifting checkpoint')
     root, device = Path(root), torch.device(device)
     directory = root / GEN_DIR
     ref = directory / 'eval_reference' / split
     manifest = pd.read_parquet(ref / 'public_manifest.parquet').sort_values('local_idx')
     population = _load_population_ensemble(pop_ckpt, device, ensemble_weights)
-    drifting = None if dmso_shape_only else _load_drifting(drifting_ckpt, device)
+    drifting = None if (dmso_shape_only or drifting_ckpt is None) else _load_drifting(drifting_ckpt, device)
     vae = _evaluation_vae(root, device, vae=vae, vae_ckpt=vae_ckpt, vae_dir=vae_dir)
     predictor = CellDriftingPredictor(directory, manifest, population, vae, device=device, split=split,
-                                 drifting=drifting, calibrate_mean=calibrate_mean,
-                                 decode_batch_size=decode_batch_size, readout_mode=readout_mode)
+                                      drifting=drifting, calibrate_mean=calibrate_mean,
+                                      decode_batch_size=decode_batch_size, readout_mode=readout_mode)
     del population
     report = evaluate_predictions(ref, predictor, scale='cp10k', batch_size=batch_size)
     if out is not None:
@@ -351,11 +371,13 @@ def main(argv=None, *, vae=None):
     parser.add_argument('--split', choices=SPLIT_ROLES, default='validation')
     parser.add_argument('--pop-ckpt', nargs='+', type=Path, required=True)
     parser.add_argument('--ensemble-weights', nargs='+', type=float)
-    parser.add_argument('--drifting-ckpt', type=Path)
-    parser.add_argument('--dmso-shape-only', action='store_true')
+    parser.add_argument('--drifting-ckpt', type=Path,
+                        help='[ABLATED/LEGACY] Optional Stage 2 Drifting checkpoint; omit for frozen simplified pipeline')
+    parser.add_argument('--dmso-shape-only', action='store_true',
+                        help='Explicitly disable Stage 2 Drifting (default when --drifting-ckpt is omitted)')
     parser.add_argument('--batch-size', type=int, default=32)
     parser.add_argument('--decode-batch-size', type=int, default=256)
-    parser.add_argument('--readout-mode', choices=READOUT_MODES, default='smooth_ipf')
+    parser.add_argument('--readout-mode', choices=READOUT_MODES, default='poisson_ipf')
     calibration = parser.add_mutually_exclusive_group()
     calibration.add_argument('--calibrate-mean', action=argparse.BooleanOptionalAction, default=True)
     calibration.add_argument('--raw-decode', action='store_false', dest='calibrate_mean')
@@ -364,12 +386,13 @@ def main(argv=None, *, vae=None):
     parser.add_argument('--vae-dir', type=Path)
     parser.add_argument('--out', type=Path)
     args = parser.parse_args(argv)
-    if not args.dmso_shape_only and args.drifting_ckpt is None:
-        parser.error('--drifting-ckpt is required for full inference')
     report = run_official(**vars(args), vae=vae)
     if args.out is None:
         print(json.dumps(report, indent=2, allow_nan=False))
     return report
+
+
+PertRakePredictor = CellDriftingPredictor
 
 
 if __name__ == '__main__':

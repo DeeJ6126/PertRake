@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "celldrifting"
 version = "0.1.0"
-description = "CellDrifting: single-cell chemical perturbation generation and Full Tahoe-100M evaluation suite"
+description = "PertRake: population-anchored prediction of single-cell perturbation responses (Pathway-VAE + Basal-Gated Population Anchor + Calibrated Poisson-IPF) and Full Tahoe-100M evaluation suite"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

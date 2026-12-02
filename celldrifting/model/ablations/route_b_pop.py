@@ -1,4 +1,8 @@
-"""Cell-state modulation of a molecular kernel prior with a neural residual."""
+"""[ABLATED / LEGACY v1] Cell-state modulation of a molecular kernel prior with a neural residual.
+
+Superseded by the simplified Basal-Gated Population Anchor (StructuredPopResponseNet
+with AsymmetricBasalGate on pure RDKit ecfp4_count); retained for ablation & checkpoint loading.
+"""
 
 import math
 
@@ -6,9 +10,9 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from ..evaluation.protocol import N_PCA
-from . import LATENT_DIM, N_GENES, compute_effect_cp10k
-from .pop_head import DrugViewEncoder, ResidualMLP, _dose_mlp, _PopulationResponseBase
+from ...evaluation.protocol import N_PCA
+from .. import LATENT_DIM, N_GENES, compute_effect_cp10k
+from ..pop_head import DrugViewEncoder, ResidualMLP, _dose_mlp, _PopulationResponseBase
 
 
 class KernelHybridPopNet(_PopulationResponseBase):

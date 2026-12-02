@@ -1,0 +1,33 @@
+Loaded 223 unique combo conditions (0.3s)
+Done p_full (58.3s)
+Done p_nodrift (111.0s)
+Done p_pure (172.3s)
+Done arr_xctrl (191.3s)
+
+Computed all metrics (222.0s)
+
+=== Low tertile (n=60) (DMSO: SWD=0.13737 | MeanL2=1.161 | Centered=0.06599 | Cov=3.660 | PCstd=0.04446) ===
+  No-VAE/No-Drift (Raw X_ctrl+IPF)   | SWD=0.10895 | MeanL2=0.800 | Centered=0.06813 | Cov=3.746 | PCstd=0.04529
+  VAE + Drift OFF + Poisson-IPF      | SWD=0.10825 | MeanL2=0.809 | Centered=0.06761 | Cov=3.847 | PCstd=0.04800
+  VAE + Drift ON  + Poisson-IPF      | SWD=0.10819 | MeanL2=0.809 | Centered=0.06703 | Cov=3.839 | PCstd=0.04765
+  VAE + Drift ON  (No Gene Anchor)   | SWD=0.12033 | MeanL2=0.937 | Centered=0.06728 | Cov=3.854 | PCstd=0.04823
+    -> Drift ON < OFF win rates: SWD=50.0%, Centered=60.0%, Cov=51.7%, PCstd=51.7%
+=== Mid tertile (n=60) (DMSO: SWD=0.16625 | MeanL2=1.499 | Centered=0.06426 | Cov=3.598 | PCstd=0.04313) ===
+  No-VAE/No-Drift (Raw X_ctrl+IPF)   | SWD=0.11855 | MeanL2=0.944 | Centered=0.06506 | Cov=3.616 | PCstd=0.04337
+  VAE + Drift OFF + Poisson-IPF      | SWD=0.10714 | MeanL2=0.793 | Centered=0.06600 | Cov=3.729 | PCstd=0.04772
+  VAE + Drift ON  + Poisson-IPF      | SWD=0.10715 | MeanL2=0.795 | Centered=0.06542 | Cov=3.680 | PCstd=0.04684
+  VAE + Drift ON  (No Gene Anchor)   | SWD=0.12427 | MeanL2=0.990 | Centered=0.06530 | Cov=3.689 | PCstd=0.04716
+    -> Drift ON < OFF win rates: SWD=43.3%, Centered=65.0%, Cov=61.7%, PCstd=56.7%
+=== High tertile (n=60) (DMSO: SWD=0.24580 | MeanL2=2.274 | Centered=0.07417 | Cov=4.463 | PCstd=0.05695) ===
+  No-VAE/No-Drift (Raw X_ctrl+IPF)   | SWD=0.17424 | MeanL2=1.505 | Centered=0.07423 | Cov=4.391 | PCstd=0.05580
+  VAE + Drift OFF + Poisson-IPF      | SWD=0.13851 | MeanL2=1.105 | Centered=0.07273 | Cov=4.259 | PCstd=0.05651
+  VAE + Drift ON  + Poisson-IPF      | SWD=0.13650 | MeanL2=1.090 | Centered=0.07196 | Cov=4.179 | PCstd=0.05548
+  VAE + Drift ON  (No Gene Anchor)   | SWD=0.16310 | MeanL2=1.382 | Centered=0.07277 | Cov=4.252 | PCstd=0.05674
+    -> Drift ON < OFF win rates: SWD=66.7%, Centered=53.3%, Cov=58.3%, PCstd=51.7%
+=== Top-50 strongest (DMSO: SWD=0.39671 | MeanL2=3.829 | Centered=0.09229 | Cov=6.161 | PCstd=0.08330) ===
+  No-VAE/No-Drift (Raw X_ctrl+IPF)   | SWD=0.26111 | MeanL2=2.439 | Centered=0.08550 | Cov=5.627 | PCstd=0.07192
+  VAE + Drift OFF + Poisson-IPF      | SWD=0.18925 | MeanL2=1.668 | Centered=0.08348 | Cov=5.303 | PCstd=0.07266
+  VAE + Drift ON  + Poisson-IPF      | SWD=0.18680 | MeanL2=1.655 | Centered=0.08058 | Cov=5.162 | PCstd=0.06949
+  VAE + Drift ON  (No Gene Anchor)   | SWD=0.23234 | MeanL2=2.108 | Centered=0.08447 | Cov=5.406 | PCstd=0.07508
+    -> Drift ON < OFF win rates: SWD=68.0%, Centered=72.0%, Cov=64.0%, PCstd=60.0%
+ALL DONE

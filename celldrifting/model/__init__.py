@@ -1,4 +1,15 @@
-"""CellDrifting core generative model on the Full Tahoe evaluation protocol."""
+"""Active core model components for PertRake (frozen simplified architecture).
+
+PertRake (Pure RDKit ECFP4-count Option 0; zero external pretrained chemical LMs):
+  1. Pathway-Structured VAE (``celldrifting.vae``, frozen DMSO-only 40.24M prior)
+  2. Basal-Gated Population Anchor (``pop_head.StructuredPopResponseNet`` +
+     ``AsymmetricBasalGate``, 13.35M inference / 14.96M training, pure RDKit ``ecfp4_count``)
+  3. Calibrated ``Poisson-IPF`` Raking Readout (``infer.py`` + ``ipf_balance``, 0 learnable params)
+
+Ablated and superseded v1 modules (Stage 2 Drifting, Pathway-FiLM, Route B/C kernel
+priors) are cleanly isolated in ``celldrifting.model.ablations`` for Fig. 4
+reproducibility and backward-compatible checkpoint loading.
+"""
 
 from pathlib import Path
 

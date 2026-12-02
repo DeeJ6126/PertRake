@@ -1,4 +1,10 @@
-"""Dose-decomposed population and latent responses from matched controls."""
+"""Active core: Basal-Gated Structured Population Anchor (pure RDKit ECFP4-count).
+
+Note: ``StructuredPopResponseNet`` retains a training-time auxiliary ``delta_z``
+head (unused at inference in the frozen simplified Option 0 architecture) so the
+13.35M inference-active gene anchor matches the audited training objective.
+Superseded Route B / Route C variants are isolated in ``celldrifting.model.ablations``.
+"""
 
 import math
 from pathlib import Path
@@ -13,8 +19,16 @@ from ..data.drug_features import MODELS, RDKIT_VIEWS, load_drug_feature_views
 from ..evaluation.protocol import DOSES, N_PCA
 from . import LATENT_DIM, N_GENES, compute_effect_cp10k, encode_dose_features
 
-DEFAULT_VIEWS = RDKIT_VIEWS
+SIMPLIFIED_VIEWS = ('ecfp4_count',)
+DEFAULT_VIEWS = SIMPLIFIED_VIEWS
+RDKIT_ALL_VIEWS = RDKIT_VIEWS
 ALL_PURE_VIEWS = RDKIT_VIEWS + tuple(MODELS)
+FROZEN_SIMPLIFIED_MODEL_CONFIG = dict(
+    normalize_drug_views=True,
+    drug_only_rank=64,
+    interaction_dropout=0.35,
+    use_basal_gating=True,
+)
 
 
 class ResidualMLP(nn.Module):
@@ -199,6 +213,16 @@ class StructuredPopResponseNet(_PopulationResponseBase):
         _, joint, gate = self._dose_context(h_cd, dose_feats, dose_idx)
         return self._neural_delta_z(h_cd, joint, dose_idx, gate)
 
+    def predict_mean(self, dmso_z_mean, dmso_z_std, dmso_pca64, drug_feats, dose_feats, dose_idx, dmso_cp10k):
+        """Predict perturbed CP10K population mean without invoking the auxiliary delta_z head."""
+        h_c, h_d, h_cd, _ = self._context(dmso_z_mean, dmso_z_std, dmso_pca64, drug_feats)
+        h_rho, joint, gate = self._dose_context(h_cd, dose_feats, dose_idx)
+        cell_dose = torch.cat((h_c, h_rho), dim=-1)
+        delta = self._neural_delta(h_d, h_cd, h_rho, joint, dose_idx, gate, cell_dose)
+        if self.basal_gate is not None:
+            delta = self.basal_gate(delta, dmso_cp10k)
+        return compute_effect_cp10k(dmso_cp10k, delta)
+
     def forward(self, dmso_z_mean, dmso_z_std, dmso_pca64, drug_feats, dose_feats, dose_idx, dmso_cp10k):
         h_c, h_d, h_cd, weights = self._context(dmso_z_mean, dmso_z_std, dmso_pca64, drug_feats)
         h_rho, joint, gate = self._dose_context(h_cd, dose_feats, dose_idx)
@@ -315,11 +339,11 @@ def _load_population(path, device):
     model_class = StructuredPopResponseNet
     model_type = state.get('model_type', 'route_a')
     if model_type == 'route_b':
-        from .route_b_pop import KernelHybridPopNet
+        from .ablations.route_b_pop import KernelHybridPopNet
 
         model_class = KernelHybridPopNet
     elif model_type == 'route_c':
-        from .route_c_pop import UnifiedCellDriftingPopNet
+        from .ablations.route_c_pop import UnifiedCellDriftingPopNet
 
         model_class = UnifiedCellDriftingPopNet
     model = model_class(**state['config']).to(device)

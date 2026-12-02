@@ -1,4 +1,8 @@
-"""Fit CellDrifting single-cell Drifting with a frozen population anchor."""
+"""[ABLATED / LEGACY v1] Fit single-cell Drifting with a frozen population anchor.
+
+Retired from the frozen simplified architecture; retained for Fig. 4 ablation
+reproducibility and regression tests.
+"""
 
 import argparse
 import math
@@ -9,18 +13,18 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from .. import DEFAULT_ROOT, GEN_DIR
-from ..data.latent_store import STORE_NAME, LatentStore
-from ..evaluation.evaluate import _Reference
-from ..evaluation.metrics import pca_project, swd
-from ..evaluation.protocol import REFERENCE_COMPLETE, SWD_SEEDS
-from . import _autocast, _save_checkpoint
+from ... import DEFAULT_ROOT, GEN_DIR
+from ...data.latent_store import STORE_NAME, LatentStore
+from ...evaluation.evaluate import _Reference
+from ...evaluation.metrics import pca_project, swd
+from ...evaluation.protocol import REFERENCE_COMPLETE, SWD_SEEDS
+from .. import _autocast, _save_checkpoint
 from .drifting_net import TEMPERATURES, TRANSPORT_TEMPERATURES, AnchoredDriftingNet, multi_temp_drift
-from .infer import (CONTROL_CELLS, READOUT_MODES, CellDriftingPredictor, _evaluation_vae,
-                            _load_standardized_slices, _pert_standardization, _validate_readout_mode, run_official)
-from .pop_head import _PopulationInputs, _load_population, population_input_kwargs
+from ..infer import (CONTROL_CELLS, READOUT_MODES, CellDriftingPredictor, _evaluation_vae,
+                     _load_standardized_slices, _pert_standardization, _validate_readout_mode, run_official)
+from ..pop_head import _PopulationInputs, _load_population, population_input_kwargs
 from .route_c_pop import UnifiedCellDriftingPopNet
-from .train_pop import _ModelEMA, _training_conditions
+from ..train_pop import _ModelEMA, _training_conditions
 
 GROUPS = 16
 CELLS = 64

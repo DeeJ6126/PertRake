@@ -1,12 +1,17 @@
-"""Unified population response with basal expression and molecular priors."""
+"""[ABLATED / LEGACY v1] Unified population response with basal expression and molecular priors.
+
+Superseded by the simplified Basal-Gated Population Anchor (StructuredPopResponseNet
+with AsymmetricBasalGate on pure RDKit ecfp4_count); retained for v1 ablation and
+legacy checkpoint loading.
+"""
 
 import torch
 from torch import nn
 from torch.nn import functional as F
 
-from ..evaluation.protocol import N_PCA
-from . import LATENT_DIM, N_GENES, compute_effect_cp10k
-from .pop_head import AsymmetricBasalGate, _dose_mlp, _PopulationResponseBase
+from ...evaluation.protocol import N_PCA
+from .. import LATENT_DIM, N_GENES, compute_effect_cp10k
+from ..pop_head import AsymmetricBasalGate, _dose_mlp, _PopulationResponseBase
 
 
 class UnifiedCellDriftingPopNet(_PopulationResponseBase):

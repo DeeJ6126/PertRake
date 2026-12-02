@@ -1,12 +1,17 @@
-"""Single-step Drifting around a frozen population latent anchor."""
+"""[ABLATED / LEGACY v1] Single-step Drifting around a frozen population latent anchor.
+
+Retired from the frozen simplified architecture (3-seed test_locked delta vs Option 0:
++0.007 overall; 7/8 mean metrics identical to 5 decimals; 8.13M parameters). Retained
+solely for Fig. 4 ablation reproducibility and loading legacy v1 checkpoints.
+"""
 
 import math
 
 import torch
 from torch import nn
 
-from . import LATENT_DIM
-from .pop_head import DrugViewEncoder
+from .. import LATENT_DIM
+from ..pop_head import DrugViewEncoder
 
 TEMPERATURES = (0.02, 0.05, 0.2)
 TRANSPORT_TEMPERATURES = (0.1, 0.3, 0.8)

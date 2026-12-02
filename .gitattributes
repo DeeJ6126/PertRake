@@ -1,0 +1,2 @@
+# Preserve LF line endings for shell scripts even on Windows (core.autocrlf=true)
+*.sh text eol=lf
