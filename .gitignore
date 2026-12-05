@@ -30,6 +30,30 @@ tests/**/*.py[cod]
 # Manuscript plan & figure status markdown (heavy .pptx/.png binaries stay local)
 !/figures/*.md
 
+# Manuscript seed revision: source, compact plotting inputs and supplementary tables.
+!/figures/reproduction/**
+!/figures/source_data/**
+!/figures/supplementary/*.csv
+!/figures/supplementary/fig5e_model_comparison.html
+!/figures/scripts/seed_core/*.py
+!/figures/scripts/seed_core/configs.json
+!/figures/scripts/figure_data_paths.py
+!/figures/scripts/reproduce_seed_suite.sh
+!/figures/scripts/seed_revision_*.py
+!/figures/scripts/aggregate_seed_revision.py
+!/figures/scripts/seed_publication.py
+!/figures/scripts/stage_figure_sources.py
+!/figures/scripts/render_seed_figures.py
+!/figures/scripts/build_fig2_pertrake_pptx.py
+!/figures/scripts/build_fig3_pertrake_pptx.py
+!/figures/scripts/build_fig4_pertrake_v10_pptx.py
+!/figures/scripts/build_fig5_raking_v5_pptx.py
+!/figures/scripts/build_fig5e_supplement.py
+!/figures/scripts/build_fig6_bio_v12_pptx.py
+!/figures/scripts/build_fig6_pertrake_pptx.py
+figures/**/__pycache__/
+figures/**/*.pyc
+
 # Legacy v1 CellDrifting archive README & verified benchmark score tables (heavy v1 figures stay local)
 !/archive_v1_celldrifting_drifting_7view/ARCHIVE_README.md
 !/archive_v1_celldrifting_drifting_7view/scores/**

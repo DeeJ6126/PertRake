@@ -1,0 +1,6 @@
+method	repository	commit	workspace_directory
+chemCPA	https://github.com/theislab/chemCPA.git	43e830eb0958c54e4aa64442c17ec0fed19b3f15	baselines/upstream/chemCPA
+PRnet	https://github.com/Perturbation-Response-Prediction/PRnet.git	f19174bde3ed2633f54c7831799cc38c4ffc7a0d	baselines/upstream/PRnet
+PerturbNet	https://github.com/welch-lab/PerturbNet.git	e1375b2ca71c87d5b7277c45648ed06fe335a38d	baselines/upstream/PerturbNet
+STATE	https://github.com/ArcInstitute/state.git	9bbfe78a434a55205e4de834e1ea99f85f7a3add	baselines/upstream/STATE
+CellFlow	https://github.com/theislab/CellFlow.git	03bff12e71326742ad53a0909a4a8fee36958794	installed in separate JAX environment

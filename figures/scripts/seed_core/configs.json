@@ -1,0 +1,168 @@
+{
+  "A_gene_w512": {
+    "pca_dim": 0,
+    "hidden_dims": [
+      512,
+      512
+    ],
+    "decoder_dims": [
+      512,
+      512
+    ],
+    "condition_dims": [
+      512,
+      256
+    ],
+    "condition_embedding_dim": 128,
+    "lr": 0.0003
+  },
+  "B_gene_w1024": {
+    "pca_dim": 0,
+    "hidden_dims": [
+      1024,
+      1024,
+      1024
+    ],
+    "decoder_dims": [
+      1024,
+      1024,
+      1024
+    ],
+    "condition_dims": [
+      512,
+      256
+    ],
+    "condition_embedding_dim": 128,
+    "lr": 0.0003
+  },
+  "C_pca128_w1024": {
+    "pca_dim": 128,
+    "hidden_dims": [
+      1024,
+      1024,
+      1024
+    ],
+    "decoder_dims": [
+      1024,
+      1024,
+      1024
+    ],
+    "condition_dims": [
+      512,
+      256
+    ],
+    "condition_embedding_dim": 128,
+    "lr": 0.0003
+  },
+  "D_pca256_w1024": {
+    "pca_dim": 256,
+    "hidden_dims": [
+      1024,
+      1024,
+      1024
+    ],
+    "decoder_dims": [
+      1024,
+      1024,
+      1024
+    ],
+    "condition_dims": [
+      512,
+      256
+    ],
+    "condition_embedding_dim": 128,
+    "lr": 0.0003
+  },
+  "E_gene_w1024_ema": {
+    "pca_dim": 0,
+    "hidden_dims": [
+      1024,
+      1024,
+      1024
+    ],
+    "decoder_dims": [
+      1024,
+      1024,
+      1024
+    ],
+    "condition_dims": [
+      512,
+      256
+    ],
+    "condition_embedding_dim": 128,
+    "lr": 0.0003,
+    "schedule": "cosine",
+    "weight_decay": 0.0001,
+    "grad_clip": 1,
+    "ema": 0.005
+  },
+  "F_gene_w1024_lr1e3_ema": {
+    "pca_dim": 0,
+    "hidden_dims": [
+      1024,
+      1024,
+      1024
+    ],
+    "decoder_dims": [
+      1024,
+      1024,
+      1024
+    ],
+    "condition_dims": [
+      512,
+      256
+    ],
+    "condition_embedding_dim": 128,
+    "lr": 0.001,
+    "schedule": "cosine",
+    "weight_decay": 0.0001,
+    "grad_clip": 1,
+    "ema": 0.005
+  },
+  "G_pca128_w1024_ema": {
+    "pca_dim": 128,
+    "hidden_dims": [
+      1024,
+      1024,
+      1024
+    ],
+    "decoder_dims": [
+      1024,
+      1024,
+      1024
+    ],
+    "condition_dims": [
+      512,
+      256
+    ],
+    "condition_embedding_dim": 128,
+    "lr": 0.0003,
+    "schedule": "cosine",
+    "weight_decay": 0.0001,
+    "grad_clip": 1,
+    "ema": 0.005
+  },
+  "H_pca256_w1024_ema": {
+    "pca_dim": 256,
+    "hidden_dims": [
+      1024,
+      1024,
+      1024
+    ],
+    "decoder_dims": [
+      1024,
+      1024,
+      1024
+    ],
+    "condition_dims": [
+      512,
+      256
+    ],
+    "condition_embedding_dim": 128,
+    "lr": 0.0003,
+    "schedule": "cosine",
+    "weight_decay": 0.0001,
+    "grad_clip": 1,
+    "ema": 0.005
+  }
+}

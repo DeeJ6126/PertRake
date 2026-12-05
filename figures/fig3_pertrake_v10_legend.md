@@ -1,0 +1,18 @@
+# Figure 3 legend
+
+**Fig. 3 | Generalization across cell lines, doses, response magnitudes and unseen drugs.**
+
+**a**, Differential-expression RMSE and single-cell 64D SWD for each of the six held-out cell lines. Known-drug and unseen-drug panels use the same matched controls. Learned models are summarized across checkpoints 42, 43 and 44, each evaluated with sampling seeds 71042–71044.
+
+**b**, Relative error reduction of PertRake over Protocol Baseline (100 × (Protocol Baseline − PertRake) / Protocol Baseline, %, computed as a ratio of hierarchical bin means and therefore not additive across bins) stratified by pooled drug novelty (Seen drug: combo + new_line; Unseen drug: new_drug + double_new; note that pooling combines seen and unseen cell lines, L = 39–42 lines per bin), dose (0.05, 0.5, 5.0 µM), and post-hoc observed perturbation-magnitude tertile (Low, Mid, High; n = 664–877 total conditions and n_deg = 663–877 valid DEG conditions per bin). Tertiles are defined within each regime × dose using split-half cross-validated observed effect magnitude (e_cv_all) computed from real held-out cells without model input (outcome-dependent post-hoc stratification). Within each bin, DEG RMSE and SWD are hierarchically averaged ((line, parent_group, drug) → (line, parent_group) → line) with 2,000-draw two-way (line, parent_group) cluster bootstrap 95% CIs. On Seen drug, PertRake reduces DEG RMSE by +57.3% to +61.7% across all nine bins (all CIs > 0) and increases SWD reduction monotonically with effect tertile from +19.3–23.8% (Low) to +29.6–34.0% (Mid) and +37.7–42.9% (High). On Unseen drug, DEG RMSE reductions remain positive across all nine bins (+7.3% to +30.3%, all CIs > 0), whereas SWD reductions are heterogeneous at low effect sizes and strengthen with effect magnitude: at 0.05 µM all three tertiles are positive (Low +8.0% [+4.4, +11.4], Mid +12.1%, High +11.6%), at 0.5 µM SWD reduction is negative at Low (−4.6% [−8.6, −0.8]), crosses zero at Mid (+4.3% [−0.3, +8.9]), and is positive at High (+14.5% [+8.4, +19.5]), and at 5.0 µM SWD reduction crosses zero at Low (−1.0% [−7.1, +4.4]) and is positive at Mid (+10.4% [+6.2, +14.6]) and High (+15.6% [+11.5, +20.2]).
+
+**c**, Correlation between predicted and measured perturbation responses across 14,000 genes. For each learned model and condition, we average predicted CP10K pseudobulks over evaluation draws within a checkpoint, subtract the matched DMSO log1p profile from the log1p prediction, and calculate Pearson correlation across genes. We average these correlations across checkpoints before calculating distribution summaries across conditions. Residual correlations subtract the same training-only line-by-dose center from prediction and observation, using the pooled dose center for unseen lines. The illustrative scatter in each task shows the grand-mean predicted expression for a median-selected PertRake condition; its correlation describes the plotted vectors. Task medians of the per-condition all-gene correlations are listed below.
+
+| Task | PertRake | CellFlow | PRnet | STATE-ST |
+|---|---:|---:|---:|---:|
+| combo | 0.796 | 0.419 | 0.383 | 0.110 |
+| new_line | 0.722 | 0.418 | 0.246 | 0.126 |
+| new_drug | 0.568 | 0.201 | 0.326 | 0.098 |
+| double_new | 0.449 | 0.190 | 0.206 | 0.111 |
+
+**d**, Empirical distributions across 44 held-out drug parents, for DEG RMSE gain relative to Protocol Baseline and drug discrimination. Scores use all eligible conditions and are reduced within parent before comparing drugs. Conditions without a valid DEG set contribute to drug discrimination wherever defined.

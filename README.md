@@ -168,6 +168,8 @@ Full v1 archive (including 3-member ensemble `64.05`, all 3-seed knockouts, vali
 
 ## Documentation
 
+The matched-seed figure workflow includes checkpoint locations, upstream versions, statistical reductions and commands to redraw the manuscript panels. [Figure reproduction guide](figures/reproduction/README.md).
+
 - [Documentation Index](docs/index.md)
 - [Project Overview](docs/handover/project_overview.md) & [Modeling & Evaluation](docs/handover/modeling_and_evaluation.md)
 - [Ablated Modules Guide (`celldrifting/model/ablations/`)](celldrifting/model/ablations/README.md)
