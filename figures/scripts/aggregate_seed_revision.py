@@ -54,10 +54,11 @@ def fig4():
     )
 
 
-def metrics(df, parent_weights, subsets):
+def metrics(df, weights_by_subset, subsets, *, score_correlation=True):
     # Each row of parent_weights gives one common, paired parent-cluster draw.
     result = {}
     for key, mask in subsets.items():
+        parent_weights = weights_by_subset[key]
         a = df.loc[mask]
         idx = a.parent_group.cat.codes.to_numpy()
         n = parent_weights.shape[1]
@@ -71,6 +72,8 @@ def metrics(df, parent_weights, subsets):
             return np.divide(num, den, where=den > 0, out=np.full(num.shape, np.nan))
 
         result["mae_" + key + "_pp"] = divided(parent_weights @ sums(a.phase_mae_pp), counts)
+        if not score_correlation:
+            continue
         corr_specs = (
             [("r_delta_s", "s"), ("r_delta_g2m", "g2m")]
             if key == "all"
@@ -99,15 +102,23 @@ def fig6():
     )
     labels = sorted(real.parent_group.unique())
     n = len(labels)
-    rng = np.random.default_rng(20261203)
-    weights = np.vstack(
-        [np.ones(n), *[np.bincount(i, minlength=n) for i in rng.integers(n, size=(2000, n))]]
-    )
     subsets = {
         "all": np.ones(len(real), bool),
         "top25": real.real_mag_pp >= np.percentile(real.real_mag_pp, 75),
         "top10": real.real_mag_pp >= np.percentile(real.real_mag_pp, 90),
     }
+    # Reproduce the parent-cluster bootstrap separately in each effect stratum.
+    codes = pd.Categorical(real.parent_group, categories=labels).codes
+    weights = {}
+    for name, mask in subsets.items():
+        present = np.unique(codes[np.asarray(mask)])
+        rng = np.random.default_rng(20261203)
+        selected = rng.choice(present, size=(2000, len(present)), replace=True)
+        draws_for_subset = np.zeros((2001, n), dtype=float)
+        draws_for_subset[0, present] = 1
+        for j, row in enumerate(selected, start=1):
+            draws_for_subset[j] = np.bincount(row, minlength=n)
+        weights[name] = draws_for_subset
     out = {
         "n_conds": len(real),
         "training_seeds": {},
@@ -139,7 +150,7 @@ def fig6():
                         .copy()
                     )
                 df["parent_group"] = pd.Categorical(df.parent_group, categories=labels)
-                run.append(metrics(df, weights, subsets))
+                run.append(metrics(df, weights, subsets, score_correlation=m != "zero_change"))
                 if m in ("pertrake", "pertrake_smooth_ipf", "cellflow"):
                     cases.append(
                         case_data(df).reset_index().assign(model=m, train_seed=ts, eval_seed=es)
