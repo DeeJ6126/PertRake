@@ -15,6 +15,28 @@ def saved_at(path):
     return datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat(timespec="seconds")
 
 
+def checkpoint(model, seed):
+    if model.startswith("pertrake"):
+        return "checkpoint", f"Runs/Fig4_ablation/pop_C3_fcfp4_only_seed{seed}/best.pt"
+    if model == "cellflow":
+        suffix = "" if seed == 42 else f"_s{seed}"
+        return "data", f"Runs/Baselines_extra/cellflow/full_E_gene_w1024_ema{suffix}/last.cf"
+    if model == "fingerprint_nn":
+        return "", ""
+    folders = {
+        "prnet": ("prnet_full", "prnet"),
+        "chemcpa_v2": ("chemcpa_v2_full", "chemcpa"),
+        "perturbnet_morgan": ("perturbnet_full", "perturbnet"),
+        "state_st_6k": ("state_st_full_6k", "state_st_6k"),
+    }
+    legacy, prefix = folders[model]
+    return (
+        ("checkpoint", f"Runs/Baselines_v2/{legacy}/best.pt")
+        if seed == 42
+        else ("data", f"Runs/Baselines_3seed/{prefix}_s{seed}/best.pt")
+    )
+
+
 def comparison():
     records = []
     distribution = json.loads((RUN / "fig4c_all_baselines.json").read_text())
@@ -74,6 +96,10 @@ def comparison():
                         result=path.relative_to(RUN).as_posix(),
                     )
                 )
+    for row in records:
+        row["checkpoint_root"], row["checkpoint_relpath"] = checkpoint(
+            row["model"], row["train_seed"]
+        )
     fields = list(dict.fromkeys(k for r in records for k in r))
     with (RUN / "comparison_metrics_by_draw.csv").open("w", newline="", encoding="utf8") as f:
         writer = csv.DictWriter(f, fieldnames=fields)

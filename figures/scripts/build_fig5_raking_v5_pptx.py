@@ -409,10 +409,8 @@ def panel_d(c, data):
 
 def panel_e(c, umap):
     panels = umap["panels"]
-    cells = np.concatenate([np.asarray(rec[key]) for rec in panels for key in ("dmso","real","pertrake")])
-    low, high = cells.min(axis=0), cells.max(axis=0)
-    pad = (high-low)*0.05
-    low, high = low-pad, high+pad
+    from build_fig5e_supplement import common_limits
+    low, high = common_limits(panels)
     c.letter("e", 0.30, 8.92)
     c.text("H4 · 5 µM", 0.41, 9.00, 1.45, color=INK, bold=True)
     cols = [2.15, 5.80, 9.45]
@@ -427,7 +425,7 @@ def panel_e(c, umap):
             pts = np.asarray(rec[key])
             if j == 0:
                 c.text(label, 0.32,y+0.73,1.62,size=12,bold=True,color=color)
-                c.text("+ DMSO",0.32,y+1.00,1.62,size=11,color=SLATE)
+                c.text("+ DMSO",0.32,y+1.00,1.62,size=11.5,color=SLATE)
             def draw(ax):
                 ax.scatter(*bg.T,s=7.5,c="#AEBAC8",alpha=.75,linewidths=0)
                 ax.scatter(*pts.T,s=7.5,c="#"+color,alpha=.70,linewidths=0)
@@ -501,34 +499,14 @@ def main():
             c = Canvas(slide, folder)
             panel_a(c, audit, probe)
             panel_b(c, audit)
-            families = panel_c(c, audit)
-            n_hdac = panel_d(c, audit)
+            panel_c(c, audit)
+            panel_d(c, audit)
             counts = panel_e(c, umap)
-            legend = [
-                "Figure 5. Zero-parameter Poisson-IPF raking and single-cell responses.",
-                "Quantitative panels average three evaluation draws within each of three training checkpoints. " "a, Unrounded gene-marginal L1 residual across pre-Poisson IPF steps "
-                "for all conditions and effect quintiles Q1, Q3 and Q5. End-to-end "
-                "single-cell SWD is shown for all conditions and Q5 with four "
-                "post-Poisson steps. The dashed line marks four pre-Poisson steps.",
-                "b, Observed and predicted changes in dispersion (ΔSD) for 50 Q5 "
-                "Hallmark pathways relative to independent DMSO cells. The diagonal "
-                "marks equality. For the top 200 DEGs, dots show condition-level "
-                "correlations across 381 conditions. Split-half gives the empirical "
-                "reference. Boxes span the interquartile range, bars mark medians "
-                "and numbers above the strips give means.",
-                "c, Basal G2M score and G2M shift coupling by clinical MoA family. "
-                "Dots give family means and whiskers give parent-clustered 95% "
-                f"confidence intervals. Means [95% CI] and sample sizes: {families}. "
-                "Rose and teal highlight mean correlations above +0.1 and below −0.1, "
-                "respectively.",
-                f"d, Mean raking KL and novel-cell fraction across 381 conditions "
-                f"({n_hdac} HDAC, {381-n_hdac} other). Points in each dose trajectory "
-                "give six-cell-line means at 0.05, 0.5 and 5 µM.",
-                f"e, H4 at 5 µM; {counts} cells per overlay group. Each column shares its matched "
-                "DMSO sample and coordinates across the two rows. The common embedding was fitted on "
-                "disjoint real reference cells. Seed 42, evaluation draw 71042.",
-            ]
-            slide.NotesPage.Shapes.Placeholders(2).TextFrame.TextRange.Text = "\r".join(legend)
+            slide.NotesPage.Shapes.Placeholders(2).TextFrame.TextRange.Text = json.dumps({
+                "quantitative_panels": {"train_seeds": [42, 43, 44], "eval_seeds": [71042, 71043, 71044], "conditions": 381},
+                "umap": {"train_seed": 42, "eval_seed": 71042, "conditions": [10048, 10315, 10023], "cells_per_group": counts},
+                "record": "reproduction/seed_run_record.json",
+            })
             export_and_verify(pres, slide, folder)
     finally:
         try:

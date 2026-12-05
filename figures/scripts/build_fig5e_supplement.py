@@ -10,26 +10,37 @@ from figure_data_paths import FIG, DATA
 TABLE = FIG / "supplementary"
 
 
-def build():
-    panels = json.loads((DATA / "pertrake_new_figs/fig5e_three_drugs.json").read_text())["panels"]
-    with (TABLE / "fig5e_model_comparison.csv").open(newline="") as f:
-        metrics = {(r["drug"], r["model"]): r for r in csv.DictReader(f)}
+def common_limits(panels):
     pts = np.concatenate(
         [np.asarray(p[k]) for p in panels for k in ("dmso", "real", "pertrake")]
         + [np.asarray(v) for p in panels for v in p["comparators"].values()]
     )
     low, high = pts.min(0), pts.max(0)
-    factor = min(205 / (high[0] - low[0]), 145 / (high[1] - low[1]))
+    centre = (low + high) / 2
+    span = (high - low) * 1.10
+    aspect = 3.30 / 1.88
+    height = max(span[1], span[0] / aspect)
+    half = np.array([aspect * height, height]) / 2
+    return centre - half, centre + half
+
+
+def build():
+    panels = json.loads((DATA / "pertrake_new_figs/fig5e_three_drugs.json").read_text())["panels"]
+    with (TABLE / "fig5e_model_comparison.csv").open(newline="") as f:
+        metrics = {(r["drug"], r["model"]): r for r in csv.DictReader(f)}
+    low, high = common_limits(panels)
+    height = 220 * 1.88 / 3.30
+    factor = 220 / (high[0] - low[0])
 
     def cloud(xy):
         return "".join(
-            f'<circle cx="{110+(x-(low[0]+high[0])/2)*factor:.2f}" cy="{80-(y-(low[1]+high[1])/2)*factor:.2f}" r="1.65"/>'
+            f'<circle cx="{110+(x-(low[0]+high[0])/2)*factor:.2f}" cy="{height/2-(y-(low[1]+high[1])/2)*factor:.2f}" r="1.65"/>'
             for x, y in xy
         )
 
     def cell(p, m, color):
         xy = p.get(m, p["comparators"].get(m))
-        svg = f'<svg viewBox="0 0 220 160"><g fill="#b3bec9" opacity=".7">{cloud(p["dmso"])}</g><g fill="{color}" opacity=".76">{cloud(xy)}</g></svg>'
+        svg = f'<svg viewBox="0 0 220 {height:.6f}"><g fill="#b3bec9" opacity=".7">{cloud(p["dmso"])}</g><g fill="{color}" opacity=".76">{cloud(xy)}</g></svg>'
         if m == "real":
             return "<td>" + svg + "</td>"
         data = metrics[p["drug"], m]

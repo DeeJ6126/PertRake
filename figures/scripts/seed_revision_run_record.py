@@ -46,6 +46,13 @@ def write_record():
         model["runs"] += 1
     record = {
         "dataset": "Tahoe-100M",
+        "benchmark_inputs": "input-manifest.tsv",
+        "external_code": "upstream-revisions.tsv",
+        "comparison_figure_source_commit": "9aa63e5",
+        "phase_bootstrap_source_commit": "fb24a0c",
+        "mechanism_analysis_source_commit": "fe9e2f5",
+        "vae_checkpoint": "Runs/vae/Dense2048_D512/best.pt",
+        "neural_network_refits": 0,
         "split": "test_locked",
         "protocol": "v2-2a",
         "training_seeds": training,
