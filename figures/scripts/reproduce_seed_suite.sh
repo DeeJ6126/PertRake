@@ -24,10 +24,12 @@ case "${1:-help}" in
   aggregate)
     "$py" "$scripts/aggregate_seed_revision.py" 4c
     "$py" "$scripts/aggregate_seed_revision.py" 6b
+    "$py" "$scripts/seed_revision_records.py"
     ;;
   mechanism)
     for seed in 42 43 44; do "$py" "$scripts/seed_revision_fig5.py" --train-seed "$seed"; done
     "$py" "$scripts/seed_revision_fig5.py" --combine
+    "$py" "$scripts/seed_revision_records.py" --stage mechanism
     for m in pertrake prnet state_st_6k fingerprint_nn; do "$py" "$scripts/seed_revision_fig5e.py" "$m"; done
     "$cf" "$scripts/seed_revision_fig5e.py" cellflow
     "$py" "$scripts/seed_revision_fig5e.py" project

@@ -53,12 +53,24 @@ def update_ledger(stage):
 
 def compare(fetch):
     fetch("fig3c_v4_4tasks_summary.json", DATA / "pertrake_fig3")
-    subprocess.run([sys.executable, "-X", "utf8", str(SCRIPT / "render_seed_figures.py"),
-                    "--data", str(DATA), "2", "3"], check=True)
+    subprocess.run(
+        [
+            sys.executable,
+            "-X",
+            "utf8",
+            str(SCRIPT / "render_seed_figures.py"),
+            "--data",
+            str(DATA),
+            "2",
+            "3",
+        ],
+        check=True,
+    )
     fetch("fig4c_all_baselines.json", DATA)
     fetch("fig6b_seed_summary.json", DATA / "pertrake_fig5")
     fetch("fig7_seed_cases.json", DATA / "pertrake_fig6")
     fetch("fig7_cases_by_seed.csv", SUPP)
+    fetch("comparison_metrics_by_draw.csv", SUPP)
     for s in (
         "build_fig4_pertrake_v10_pptx.py",
         "build_fig6_bio_v12_pptx.py",
@@ -131,24 +143,21 @@ def compare(fetch):
 def mechanism(fetch):
     for f in ("fig5_3x3_plotdata.json", "fig5_3x3_probe.json", "fig5e_three_drugs.json"):
         fetch(f, DATA / "pertrake_new_figs")
-    for f in ("fig5_mechanism_by_seed.csv", "fig5e_model_comparison.csv", "fig5e_model_draws.csv"):
+    for f in (
+        "fig5_mechanism_by_seed.csv",
+        "fig5_run_times.csv",
+        "fig5e_model_comparison.csv",
+        "fig5e_model_draws.csv",
+    ):
         fetch(f, SUPP)
     build("build_fig5_raking_v5_pptx.py")
     build("build_fig5e_supplement.py")
-    a = read(DATA / "pertrake_new_figs/fig5_3x3_plotdata.json")["check12_dispersion_audit"]
-    (FIG / "fig5_pertrake_raking_v6_legend.md").write_text(
-        f"""# Figure 5 | Raking geometry and cell-to-cell responses
-
-**a**, Marginal error during pre-Poisson IPF and end-to-end single-cell SWD as the iteration count changes. **b**, Observed and predicted dispersion shifts across 50 Hallmarks in the strongest response quintile, plus correlations across the top 200 DEGs per condition. Across checkpoints and draws the Hallmark correlation was {a['hallmark_q5_50_indep_dmso_r']:.3f}; after quadratic adjustment for mean–variance coupling it was {a['hallmark_q5_50_partial_quad_r']:.3f}. **c**, Basal G2M score and response coupling by mechanism family. Whiskers represent parent-cluster bootstrap intervals on seed-averaged condition estimates. **d**, Raking KL and the observed novel-cell fraction for 381 conditions, including HDAC inhibitor dose trajectories. Quantitative panels summarize three training seeds, each evaluated with three draws. The real-data novelty reference and the 381-condition panel are fixed across runs.
-
-**e**, Shared UMAP of H4 at 5 µM for Trametinib and Ixazomib citrate (plate 12) and Palbociclib (plate 3). Each column uses the same matched DMSO cells in both rows. The top row overlays observed perturbed cells; the bottom row overlays PertRake cells from checkpoint 42, draw 71042. Each overlay group has 156 cells. UMAP is fitted on separate real reference cells in official DMSO-PCA space. Supplementary scores use centered SWD and the error in novel-cell fraction in 64 dimensions for the same three conditions, averaging three evaluation draws within each learned checkpoint. The table gives the mean and sample SD over three checkpoints and the [supplementary comparison table](supplementary/fig5e_model_comparison.html) shows the corresponding overlays and links to every draw. chemCPA and PerturbNet–Morgan have no unseen-line predictions under the locked protocol.
-""",
-        encoding="utf-8",
-    )
-
     from stage_figure_sources import stage
 
     stage(["5"])
+    from seed_revision_run_record import write_record
+
+    write_record()
     update_ledger("mechanism")
 
 

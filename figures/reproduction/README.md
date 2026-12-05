@@ -45,7 +45,7 @@ bash "$B" singlecell fingerprint_nn 42
 bash "$B" aggregate
 ```
 
-Jobs for distinct checkpoints can run independently. Each completed checkpoint/draw/panel is stored separately. The worker resumes from those files. Use a new results directory when changing the data or parameters. The aggregator produces the Fig. 4c and Fig. 6b summaries, the Fig. 7 case summary, and a CSV retaining all seed-level case values. The Fig. 3c output is `fig3c_v4_4tasks_summary.json`; place it under the rendering input directory's `pertrake_fig3/` when using `--data`.
+Jobs for distinct checkpoints or draws can run independently on separate GPUs. For example, `"$PYTHON" figures/scripts/seed_revision_singlecell.py chemcpa 42 4c --eval-seed 71044` computes one Fig. 4c draw. For Fig. 5, assign distinct pairs with `"$PYTHON" figures/scripts/seed_revision_fig5.py --train-seed 42 --eval-seed 71044`. Each completed checkpoint/draw/panel is stored separately. The worker resumes from those files. Use a new results directory when changing the data or parameters. The aggregator produces the Fig. 4c and Fig. 6b summaries, the Fig. 7 case summary, and a CSV retaining all seed-level case values. The Fig. 3c output is `fig3c_v4_4tasks_summary.json`; place it under the rendering input directory's `pertrake_fig3/` when using `--data`.
 
 On the Windows rendering machine make the results directory available locally, then run:
 
@@ -82,6 +82,8 @@ The 5e columns are Trametinib (condition 10048, plate 12, DMSO pool 3), Palbocic
 ### Numerical provenance
 
 The independent GitHub checkout at `fe9e2f5d6d9a530bb3ca50ba2fe69f6ab41a13eb` reproduced the editable Fig. 2 and Fig. 3 panels in Windows PowerPoint. On the evaluation server, the same checkout recomputed the Fig. 3c all-gene and residual correlations from the frozen pseudobulk inputs. All 208 reported means, medians and quartiles matched the working results (maximum absolute difference 0).
+
+Panels 4c and 6b call PyTorch predictors in blocks of 8 conditions and CellFlow in blocks of 4, with identical block sizes across training and evaluation seeds for each method. The earlier PRnet single-checkpoint cell-cycle export used blocks of 32. PRnet’s Gaussian sampler uses a batch offset when assigning noise, so changing that block size changes individual sampled cells. The official benchmark scores keep their original sampling configuration.
 
 The historical STATE-ST 6k pseudobulk cache for Fig. 3c, training seed 42 on the new-line task, used BF16 autocast across all three evaluation draws. The later STATE-ST caches and the Fig. 4c/6b native single-cell reruns use FP32. The Fig. 3c estimator and seed weights are shared by all learned models.
 

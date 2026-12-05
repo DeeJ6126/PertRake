@@ -114,10 +114,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--combine", action="store_true")
     parser.add_argument("--train-seed", type=int, choices=TRAIN)
+    parser.add_argument("--eval-seed", type=int, choices=EVAL)
     args = parser.parse_args()
     if args.combine:
         combine()
     else:
         for ts in [args.train_seed] if args.train_seed else TRAIN:
-            for es in EVAL:
+            for es in [args.eval_seed] if args.eval_seed else EVAL:
                 score(ts, es)
