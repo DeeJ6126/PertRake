@@ -77,7 +77,13 @@ python figures/scripts/seed_publication.py mechanism --results D:/results/seed-r
 | 5a–d | The same 381 conditions for each run | Repeat the raking probe and dispersion analysis for all nine checkpoint/draw pairs. Keep per-run quantitative estimates and the training-only seed variation distinct from parent-cluster intervals. |
 | 5e | Three fixed H4 conditions at 5 µM | One UMAP fit on disjoint real reference cells in the frozen PCA space. Transform held-out real and generated cells in the same coordinates. Overlay checkpoint 42/draw 71042. Report quantitative supplementary comparisons in PCA64 using all nine runs for learned models. |
 
-The 5e columns are Trametinib (condition 10048, plate 12, DMSO pool 3), Palbociclib (10315, plate 3, pool 7) and Ixazomib citrate (10023, plate 12, pool 3). Both rows of a column use identical DMSO coordinates. Each displayed group contains 156 cells. Fixed controls have no training-seed SD. chemCPA and PerturbNet–Morgan are evaluated on tasks with a known cell line.
+The 5e columns are Trametinib (condition 10048, plate 12, DMSO pool 3), Palbociclib (10315, plate 3, pool 7) and Ixazomib citrate (10023, plate 12, pool 3). Both rows of a column use identical DMSO coordinates. Ixazomib has 312 measured H4 cells on plate 12, setting the common group size to 156: 156 real cells fit the reference embedding and a disjoint 156 are displayed. Generated groups are sampled to that same size. Fixed controls have no training-seed SD. chemCPA and PerturbNet–Morgan are evaluated on tasks with a known cell line.
+
+### Numerical provenance
+
+The independent GitHub checkout at `fe9e2f5d6d9a530bb3ca50ba2fe69f6ab41a13eb` reproduced the editable Fig. 2 and Fig. 3 panels in Windows PowerPoint. On the evaluation server, the same checkout recomputed the Fig. 3c all-gene and residual correlations from the frozen pseudobulk inputs. All 208 reported means, medians and quartiles matched the working results (maximum absolute difference 0).
+
+The historical STATE-ST 6k pseudobulk cache for Fig. 3c, training seed 42 on the new-line task, used BF16 autocast across all three evaluation draws. The later STATE-ST caches and the Fig. 4c/6b native single-cell reruns use FP32. The Fig. 3c estimator and seed weights are shared by all learned models.
 
 ### Release inputs
 

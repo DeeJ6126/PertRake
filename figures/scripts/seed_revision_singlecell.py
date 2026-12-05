@@ -74,7 +74,7 @@ def predictor(model, seed, manifest):
     )[0]
 
 
-def evaluate(model, ts, panels):
+def evaluate(model, ts, panels, eval_seeds=(71042, 71043, 71044)):
     from celldrifting.evaluation.metrics import normalize_predictions
 
     manifest = (
@@ -96,74 +96,76 @@ def evaluate(model, ts, panels):
     ids4 = manifest.loc[
         manifest.task.eq("new_drug") & ~manifest.is_supplement, "cond_id"
     ].to_numpy()
-    for es in (71042, 71043, 71044):
+    for es in eval_seeds:
         for panel in panels:
             output = dest / (f"4c_{ts}_{es}.npz" if panel == "4c" else f"6b_{ts}_{es}.parquet")
-            if output.exists():
-                continue
-            ids = ids4 if panel == "4c" else real.cond_id.to_numpy()
-            size = 4 if model == "cellflow" else 8
-            gm, gv = np.zeros(14000), np.zeros(14000)
-            zeros, phases = [], []
-            detect = 0.0
-            for i in range(0, len(ids), size):
-                chunk = ids[i : i + size].copy()
-                raw = np.asarray(predict(es, chunk))
+            with output.with_suffix(".lock").open("a") as draw_lock:
+                fcntl.flock(draw_lock, fcntl.LOCK_EX)
+                if output.exists():
+                    continue
+                ids = ids4 if panel == "4c" else real.cond_id.to_numpy()
+                size = 4 if model == "cellflow" else 8
+                gm, gv = np.zeros(14000), np.zeros(14000)
+                zeros, phases = [], []
+                detect = 0.0
+                for i in range(0, len(ids), size):
+                    chunk = ids[i : i + size].copy()
+                    raw = np.asarray(predict(es, chunk))
+                    if panel == "4c":
+                        values = normalize_predictions(raw, "cp10k", len(chunk), 14000)
+                        zeros.append((values <= 0).mean(axis=2).astype("float32").ravel())
+                        detect += (values >= 1).mean(axis=(1, 2)).sum()
+                        lx = np.log1p(values)
+                        gm += lx.mean(axis=1).sum(axis=0)
+                        gv += lx.var(axis=1).sum(axis=0)
+                    else:
+                        for arr, pool in zip(raw, real.dmso_pool_id.iloc[i : i + size]):
+                            # The phase classifier only uses these gene sets; the library sum still covers every gene.
+                            library = arr.sum(axis=1, dtype=np.float64, keepdims=True)
+                            s, g, cs, cg = [
+                                np.log1p((arr[:, idx] / library) * 10000).mean(axis=1)
+                                for idx in phase_genes[int(pool)]
+                            ]
+                            ss, gg = s - cs, g - cg
+                            phases.append(
+                                (((ss > 0) & (ss >= gg)).mean(), ((gg > 0) & (gg > ss)).mean())
+                            )
+                    if i % (size * 150) == 0:
+                        print(model, ts, es, panel, i, "/", len(ids), flush=True)
+                tmp = output.with_suffix(".partial")
                 if panel == "4c":
-                    values = normalize_predictions(raw, "cp10k", len(chunk), 14000)
-                    zeros.append((values <= 0).mean(axis=2).astype("float32").ravel())
-                    detect += (values >= 1).mean(axis=(1, 2)).sum()
-                    lx = np.log1p(values)
-                    gm += lx.mean(axis=1).sum(axis=0)
-                    gv += lx.var(axis=1).sum(axis=0)
-                else:
-                    for arr, pool in zip(raw, real.dmso_pool_id.iloc[i : i + size]):
-                        # The phase classifier only uses these gene sets; the library sum still covers every gene.
-                        library = arr.sum(axis=1, dtype=np.float64, keepdims=True)
-                        s, g, cs, cg = [
-                            np.log1p((arr[:, idx] / library) * 10000).mean(axis=1)
-                            for idx in phase_genes[int(pool)]
-                        ]
-                        ss, gg = s - cs, g - cg
-                        phases.append(
-                            (((ss > 0) & (ss >= gg)).mean(), ((gg > 0) & (gg > ss)).mean())
+                    with tmp.open("wb") as f:
+                        np.savez(
+                            f,
+                            gene_mean=gm / len(ids),
+                            gene_var=gv / len(ids),
+                            zeros=np.concatenate(zeros),
+                            det=detect / len(ids),
+                            n=len(ids),
                         )
-                if i % (size * 150) == 0:
-                    print(model, ts, es, panel, i, "/", len(ids), flush=True)
-            tmp = output.with_suffix(".partial")
-            if panel == "4c":
-                with tmp.open("wb") as f:
-                    np.savez(
-                        f,
-                        gene_mean=gm / len(ids),
-                        gene_var=gv / len(ids),
-                        zeros=np.concatenate(zeros),
-                        det=detect / len(ids),
-                        n=len(ids),
-                    )
-            else:
-                s, g = np.asarray(phases).T
-                ds = (s - real.dmso_s_frac.to_numpy()) * 100
-                dg = (g - real.dmso_g2m_frac.to_numpy()) * 100
-                df = real[
-                    [
-                        "cond_id",
-                        "line",
-                        "parent_group",
-                        "drug",
-                        "dose",
-                        "real_delta_s_pp",
-                        "real_delta_g2m_pp",
-                        "real_mag_pp",
-                    ]
-                ].copy()
-                df["pred_delta_s_pp"], df["pred_delta_g2m_pp"] = ds, dg
-                df["phase_mae_pp"] = (
-                    abs(ds - df.real_delta_s_pp) + abs(dg - df.real_delta_g2m_pp)
-                ) / 2
-                df.to_parquet(tmp, index=False)
-            tmp.replace(output)
-            print("Saved", output, flush=True)
+                else:
+                    s, g = np.asarray(phases).T
+                    ds = (s - real.dmso_s_frac.to_numpy()) * 100
+                    dg = (g - real.dmso_g2m_frac.to_numpy()) * 100
+                    df = real[
+                        [
+                            "cond_id",
+                            "line",
+                            "parent_group",
+                            "drug",
+                            "dose",
+                            "real_delta_s_pp",
+                            "real_delta_g2m_pp",
+                            "real_mag_pp",
+                        ]
+                    ].copy()
+                    df["pred_delta_s_pp"], df["pred_delta_g2m_pp"] = ds, dg
+                    df["phase_mae_pp"] = (
+                        abs(ds - df.real_delta_s_pp) + abs(dg - df.real_delta_g2m_pp)
+                    ) / 2
+                    df.to_parquet(tmp, index=False)
+                tmp.replace(output)
+                print("Saved", output, flush=True)
 
 
 if __name__ == "__main__":
@@ -171,10 +173,13 @@ if __name__ == "__main__":
     p.add_argument("model")
     p.add_argument("seed", type=int)
     p.add_argument("panels", nargs="+", choices=["4c", "6b"])
+    p.add_argument(
+        "--eval-seed",
+        type=int,
+        choices=(71042, 71043, 71044),
+        help="Evaluate one draw on a separate device.",
+    )
     args = p.parse_args()
-    # Each checkpoint is owned by one process if GPU lanes pick the same job.
     RUN.mkdir(parents=True, exist_ok=True)
-    lock = RUN / f".{args.model}_{args.seed}.lock"
-    with lock.open("a") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
-        evaluate(args.model, args.seed, args.panels)
+    draws = (args.eval_seed,) if args.eval_seed is not None else (71042, 71043, 71044)
+    evaluate(args.model, args.seed, args.panels, draws)
