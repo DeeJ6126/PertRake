@@ -15,7 +15,7 @@
 | Core Module | Code Location | Parameters | Role & Empirical Justification |
 | :--- | :--- | :---: | :--- |
 | **1. Pathway-Structured VAE (`HardMaskPathwayVAE`)** | `celldrifting.vae` | `40.24M` (frozen, DMSO-only) | 768 Reactome hard-masked pathways + 256 residual dims (`Dense2048_D512`). Supplies strictly positive, low-noise single-cell DMSO proportions so genes observed as zero in raw DMSO (`94.5%` exact zeros) retain support under multiplicative scaling; on single-seed 7-View `test_locked combo` Top-50 strongest perturbations, `Raw X_ctrl + IPF` degraded SWD by `+38%` vs `VAE + Drift OFF + Poisson-IPF` (low tertile unchanged: `0.10895` vs `0.10825`). On `validation` VAE mask ablation (`fig4d_vae_ablation.json`), equivalent to `RandomMask` within preset bounds (and better `pert_swd_64d -0.0351`), better `pert_nll (-0.0097)` & `pert_top50_deg_rmse (-0.0306)` than `Unmasked Dense` (`pert_swd_64d +0.0117` worse); autoencoder pathway-shift fidelity `pw_shift_r = 0.9871` (target-pathway AUROC `0.554`). |
-| **2. Basal-Gated Population Anchor (`StructuredPopResponseNet`)** | `celldrifting.model.pop_head` | `13.35M` infer (`14.96M` train) | Predicts perturbed 14,000-gene population means from DMSO summaries, pure RDKit `ecfp4_count` (2,048-d, `normalize_drug_views=True`), monotonic dose-program gate + biphasic residual, low-rank gene head (`main_rank=256, res_rank=128, cell_rank=64, drug_only_rank=64`), and **3-scalar `AsymmetricBasalGate`** (`new_line +1.27` pts on the 7-View 3-seed base; matched `ECFP4-count` ablation queued). Retains a `1.61M` training-time auxiliary `delta_z` head bypassed via `predict_mean()` during Option 0 inference. |
+| **2. Basal-Gated Population Anchor (`StructuredPopResponseNet`)** | `celldrifting.model.pop_head` | `13.35M` infer (`14.96M` train) | Predicts perturbed 14,000-gene population means from DMSO summaries, pure RDKit `ecfp4_count` (2,048-d, `normalize_drug_views=True`), monotonic dose-program gate + biphasic residual, low-rank gene head (`main_rank=256, res_rank=128, cell_rank=64, drug_only_rank=64`), and **3-scalar `AsymmetricBasalGate`** (`new_line +1.27` pts on the 7-View 3-seed base; matched ECFP4-count ablation reduced the new-line score from 68.25 to 66.86 when the gate was removed). Retains a `1.61M` training-time auxiliary `delta_z` head bypassed via `predict_mean()` during Option 0 inference. |
 | **3. Calibrated `Poisson-IPF` Readout** | `celldrifting.model.infer` (`ipf_balance`) | `0` learnable | 4-step truncated pre-Poisson IPF (alternating scaling targeting KL projection) → DMSO-only library-size Poisson draw (`r = 0.9993` gene mean–variance) → 4-step post-Poisson IPF (reduces finite-sample Poisson mean drift; last step enforces exact row simplex closure and approximate column-mean fit). Outputs **calibrated single-cell expression profiles** on the 14,000-gene CP10K simplex (not raw integer UMI counts). *(v1 7-View A800 end-to-end single-condition latency without Drifting: `5.48 ms` mean / `3.83 ms` median; frozen `ECFP4-count` timing to be re-measured directly.)* |
 
 ### Clearly Separated Ablated / Superseded Modules (`celldrifting.model.ablations`)
@@ -56,7 +56,7 @@ SRTP/
 ├── scripts/                                  # Portable CLI entrypoints (run_simplified_train_eval.sh, run_celldrifting_eval.sh, run_baselines_eval.sh, ...)
 ├── tests/                                    # Unit, simplified-core isolation/parameter-count, checkpoint-portability, and anti-leakage pytest suite
 ├── docs/                                     # Updated architecture & handover documentation
-├── figures/                                  # Manuscript plan & figure source scripts (see figures/FIGURES_STATUS.md)
+├── figures/                                  # Manuscript plan & figure source scripts (see figures/reproduction/README.md)
 ├── archive_v1_celldrifting_drifting_7view/   # Local archive of superseded v1 CellDrifting (Drifting + 7-View) docs, code, scores & v1 figures
 └── 旧项目/                                    # Separate historical archive of pre-Full-Tahoe (2026-10~11) early 6-line exploration (untouched)
 ```
@@ -141,26 +141,29 @@ pytest -v tests/
 
 ## Verified Benchmark & Ablation Status (Protocol `v2-2a`, 4-Task Equal Weight)
 
-> **Reporting Transparency**:
-> - Baseline scores below are locked official 3-sampling-seed evaluations on `test_locked` (`v2-2a`, `TASK_WEIGHTS = 0.25`).
-> - Completed 3-training-seed (`42/43/44`) `test_locked` diagnostics for `7-View Option 0` (`63.37 ± 0.09`), `7-View + Drifting` (`63.38 ± 0.09`), `7-View + B1a Pathway-FiLM` (`63.41 ± 0.09`), and `ECFP4-count + Drifting` (`63.30 ± 0.07`) are listed below.
-> - **Pending Matched Confirmation**: The dedicated 3-seed matched ablation suite for the frozen **`Pure RDKit ECFP4-count Option 0`** configuration (`Drift OFF`, plus matched `KO_BasalGate`, `KO_NoLatentAux`, `KO_Poisson`, `KO_post-IPF`, `Shuffled-ECFP4`) is staged and awaiting execution approval; those cells will be populated upon completion (never extrapolated from `ECFP4-count + Drifting`).
+The locked benchmark averages the four primary tasks equally. Learned methods use training seeds 42, 43 and 44, each evaluated at 71042, 71043 and 71044. Overall SD is calculated across the three checkpoint-level overall scores. The two known-line models report their supported tasks. [Figure data](figures/source_data/locked_test_summary_pertrake.json) · [Scoring and reproduction](figures/reproduction/README.md)
 
-### Locked Test Split (`test_locked`) — Completed Verified Runs
+| Model | Training × evaluation | Overall | New combination | New line | New drug | Both new |
+|---|---|---:|---:|---:|---:|---:|
+| **PertRake** | 3 × 3 | 63.29 ± 0.07 | 73.00 | 68.25 | 56.39 | 55.53 |
+| CellFlow | 3 × 3 | 52.68 ± 0.01 | 56.71 | 55.34 | 49.48 | 49.20 |
+| Fingerprint-NN | Fixed control | 52.79 | 57.74 | 57.41 | 48.00 | 48.01 |
+| Protocol Baseline | Fixed control | 52.41 | 55.25 | 50.25 | 53.41 | 50.75 |
+| PerturbNet–Morgan | 3 × 3 | — | 56.35 | — | 49.36 | — |
+| PRnet | 3 × 3 | 48.83 ± 0.06 | 53.33 | 49.28 | 47.70 | 45.00 |
+| chemCPA | 3 × 3 | — | 50.56 | — | 48.04 | — |
+| STATE-ST 6k | 3 × 3 | 44.24 ± 0.07 | 45.77 | 44.88 | 43.55 | 42.77 |
 
-| Model | Input Features | Runs | Overall | `combo` | `new_line` | `new_drug` | `double_new` |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+The [STATE-ST 96k sensitivity result](figures/supplementary/state_st_96k.csv) uses one training checkpoint and three evaluation draws.
+
+### Architecture-freeze reference runs
+
+| Model | Input features | Runs | Overall | New combination | New line | New drug | Both new |
+|---|---|---:|---:|---:|---:|---:|---:|
 | **`ECFP4-count` + Drifting *(3-seed, pre-Option-0 ref)*** | Pure RDKit `ecfp4_count` (2,048-d) | 3 seeds | **63.30 ± 0.07** | 73.03 | **68.25** | 56.39 | 55.53 |
 | *`[Legacy v1]` 7-View Option 0 (Drift OFF)* | 7-View (4 RDKit + 3 Chem LMs) | 3 seeds | 63.37 ± 0.09 | 73.07 | 68.13 | 56.69 | 55.59 |
 | *`[Legacy v1]` 7-View + Stage 2 Drifting* | 7-View (4 RDKit + 3 Chem LMs) | 3 seeds | 63.38 ± 0.09 | 73.09 | 68.13 | 56.70 | 55.59 |
 | *`[Legacy v1]` 7-View + B1a Pathway-FiLM* | 7-View (4 RDKit + 3 Chem LMs) | 3 seeds | 63.41 ± 0.09 | 73.14 | 68.16 | 56.72 | 55.61 |
-| Fingerprint-NN (0-param) | Pure RDKit (binary FP) | Determ. | 52.79 | 57.74 | 57.41 | 48.00 | 48.01 |
-| Protocol Baseline (DMSO + train mean Δ) | None | Determ. | 52.41 | 55.25 | 50.25 | 53.41 | 50.75 |
-| PerturbNet–Morgan | Pure RDKit Morgan | 1 run | N/A | 56.33 | N/A | 49.55 | N/A |
-| PRnet | Pure RDKit FCFP4 | 1 run | 48.89 | 53.51 | 49.40 | 47.65 | 44.99 |
-| chemCPA v2 | Pure RDKit FCFP4 | 1 run | N/A | 50.52 | N/A | 47.73 | N/A |
-| STATE-ST (6k, primary) | Pure RDKit FCFP4 | 1 run | 44.17 | 45.67 | 44.85 | 43.45 | 42.73 |
-| STATE-ST (96k, companion) | Pure RDKit FCFP4 | 1 run | 39.59 | 42.43 | 40.21 | 38.37 | 37.33 |
 
 Full v1 archive (including 3-member ensemble `64.05`, all 3-seed knockouts, validation probes, and double-cluster bootstrap CIs): [V1_BENCHMARK_AND_ABLATION_SCORES.md](archive_v1_celldrifting_drifting_7view/scores/V1_BENCHMARK_AND_ABLATION_SCORES.md).
 
