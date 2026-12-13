@@ -1,0 +1,55 @@
+{
+  "updated_at": "2026-12-08 15:38:16",
+  "seeds": {
+    "42": {
+      "overall": 62.338,
+      "heldout4": 60.8517,
+      "tasks": {
+        "combo": 72.6284,
+        "new_line": 65.7705,
+        "new_drug": 56.4579,
+        "double_new": 54.4953
+      }
+    },
+    "43": {
+      "overall": 62.4565,
+      "heldout4": 60.8844,
+      "tasks": {
+        "combo": 72.6685,
+        "new_line": 65.7102,
+        "new_drug": 56.7937,
+        "double_new": 54.6535
+      }
+    },
+    "44": {
+      "overall": 62.2905,
+      "heldout4": 60.7651,
+      "tasks": {
+        "combo": 72.5834,
+        "new_line": 65.5776,
+        "new_drug": 56.5624,
+        "double_new": 54.4385
+      }
+    }
+  },
+  "aggregate": {
+    "n_seeds": 3,
+    "overall_mean": 62.3617,
+    "overall_sd": 0.0855,
+    "heldout4_mean": 60.8337,
+    "heldout4_sd": 0.0616,
+    "tasks_mean": {
+      "combo": 72.6268,
+      "new_line": 65.6861,
+      "new_drug": 56.6047,
+      "double_new": 54.5291
+    },
+    "tasks_sd": {
+      "combo": 0.0426,
+      "new_line": 0.0987,
+      "new_drug": 0.1718,
+      "double_new": 0.1114
+    }
+  },
+  "wall_seconds": 11883.9
+}

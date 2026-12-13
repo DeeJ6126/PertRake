@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Build PertRake Figure 2 from the two locked benchmark JSONs using python-pptx."""
 
+import csv
 import json
 import math
 import re
@@ -22,9 +23,9 @@ from figure_data_paths import FIG as OUT_ROOT, DATA as SOURCE_DATA
 ROOT = SOURCE_DATA
 BOOTSTRAP = ROOT / "cluster_bootstrap_pertrake.json"
 SUMMARY = ROOT / "locked_test_summary_pertrake.json"
-OUTPUT = OUT_ROOT / "fig2_pertrake_benchmark_v7.pptx"
+OUTPUT = OUT_ROOT / "fig2_pertrake_benchmark_v8.pptx"
 
-SLIDE_W, SLIDE_H = 13.333, 12.350
+SLIDE_W, SLIDE_H = 13.333, 16.43
 WHITE, INK, TEXT = "FFFFFF", "0F172A", "334155"
 SLATE, AXIS, GRID = "64748B", "475569", "E2E8F0"
 
@@ -458,6 +459,61 @@ def panel_c(s, data):
                        0.068 if model.key == "pertrake" else 0.062)
 
 
+def panel_d(s):
+    with (ROOT / "fig2d_scaling_1x3.csv").open(encoding="utf8") as f:
+        rows = list(csv.DictReader(f))
+    lookup = {m.key: m for m in MODELS}
+    methods = [("pertrake","pertrake"), ("fingerprint","fingerprint_nn"),
+               ("protocol","protocol_baseline"), ("cellflow","cellflow")]
+    panel_letter(s, "d", .20, 12.42)
+    for (tag, key), x in zip(methods, (3.36,5.03,7.09,9.35)):
+        model = lookup[key]
+        marker(s, model, x, 12.69, .105)
+        label(s,model.name,x+.12,12.57,1.68,.24,10.5,color=model.color,bold=(tag=="pertrake"))
+    configs = [
+        ("drug","New-drug composite score (↑)","Training drug parents included (%)",2),
+        ("line","New-cell-line composite score (↑)","Training cell lines included (%)",5),
+        ("combo","New-combination composite score (↑)","Training drug–cell-line pairs included (%)",5)]
+    for col,(axis,ylabel,xlabel,step) in enumerate(configs):
+        points = [r for r in rows if r["axis"]==axis]
+        levels = sorted({float(r["actual_pct"]) for r in points})
+        scores = [float(r["score"]) for r in points if r["score"]]
+        low = step*math.floor((min(scores)-.35)/step)
+        high = step*math.ceil((max(scores)+.45)/step)
+        left, right = .88+col*4.40, 4.25+col*4.40
+        top, bottom = 13.04, 15.50
+        def px(v):
+            return left+.075+(right-left-.15)*math.log(v/levels[0])/math.log(100/levels[0])
+        def py(v):
+            return bottom-(bottom-top)*(v-low)/(high-low)
+        label(s,ylabel,left-.73,top,.28,bottom-top,10.5,color=INK,vertical=True,align=PP_ALIGN.CENTER)
+        for tick in range(low,high+1,step):
+            y=py(tick)
+            line(s,"Score guide",left,y,right,y,GRID,.50)
+            label(s,str(tick),left-.46,y-.12,.35,.24,10,color=SLATE,align=PP_ALIGN.RIGHT)
+        line(s,"Coverage",left,bottom,right,bottom,AXIS,.8)
+        line(s,"Composite score",left,top,left,bottom,AXIS,.8)
+        for pct in levels:
+            x=px(pct)
+            line(s,"Tick",x,bottom,x,bottom+.04,AXIS,.72)
+            label(s,f"{pct:.1f}".removesuffix(".0"),x-.19,bottom+.08,.38,.21,9.5,color=SLATE,align=PP_ALIGN.CENTER)
+        label(s,xlabel,left-.30,bottom+.41,right-left+.46,.26,10.5,color=INK,align=PP_ALIGN.CENTER)
+        for tag,key in reversed(methods):
+            model=lookup[key]
+            previous=None
+            for row in sorted((r for r in points if r["model"]==tag),key=lambda r:float(r["actual_pct"])):
+                if row["state"]!="done" or not row["score"]:
+                    previous=None
+                    continue
+                point=(px(float(row["actual_pct"])),py(float(row["score"])))
+                if previous:
+                    line(s,model.name,*previous,*point,model.color,1.8 if tag=="pertrake" else 1.25)
+                previous=point
+            for row in points:
+                if row["model"]==tag and row["state"]=="done" and row["score"]:
+                    marker(s,model,px(float(row["actual_pct"])),py(float(row["score"])),.099)
+
+
 def check_safe_area(slide):
     for sh in slide.shapes:
         w, h = sh.width.inches, sh.height.inches
@@ -480,14 +536,13 @@ def main():
     data = load_results()
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(SLIDE_W), Inches(SLIDE_H)
-    prs.core_properties.title = "PertRake | Figure 2"
-    prs.core_properties.subject = "Locked-test benchmark on Full Tahoe-100M"
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     slide.background.fill.solid()
     slide.background.fill.fore_color.rgb = rgb(WHITE)
     panel_a(slide)
     panel_b(slide, data)
     panel_c(slide, data)
+    panel_d(slide)
     check_safe_area(slide)
     prs.save(str(OUTPUT))
     print(f"Saved {OUTPUT} ({len(slide.shapes)} editable shapes)")

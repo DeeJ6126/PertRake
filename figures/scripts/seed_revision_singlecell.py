@@ -6,14 +6,7 @@ import fcntl
 import numpy as np
 import pandas as pd
 
-from seed_core.paths import ROOT, OLD, RUN, GEN, CC, BASE, reference_file
-
-BASE_DIRS = {
-    "prnet": "prnet_full",
-    "state_st_6k": "state_st_full_6k",
-    "chemcpa": "chemcpa_v2_full",
-    "perturbnet": "perturbnet_full",
-}
+from seed_core.paths import ROOT, RUN, GEN, CC, baseline_ckpt, pertrake_anchor_ckpt, reference_file
 
 
 def predictor(model, seed, manifest):
@@ -48,9 +41,7 @@ def predictor(model, seed, manifest):
             "pertrake_smooth_ipf": "smooth_ipf",
             "pertrake_no_post_ipf": "poisson",
         }[model]
-        pop = _load_population_ensemble(
-            OLD / f"Runs/Fig4_ablation/pop_C3_fcfp4_only_seed{seed}/best.pt", "cuda"
-        )
+        pop = _load_population_ensemble(pertrake_anchor_ckpt(seed), "cuda")
         return CellDriftingPredictor(
             GEN,
             manifest,
@@ -66,9 +57,7 @@ def predictor(model, seed, manifest):
     from celldrifting.baselines.data_stream import resolve_eval_split
     from seed_core.baselines import build_official_predictor
 
-    ckpt = (
-        OLD / "Runs/Baselines_v2" / BASE_DIRS[model] if seed == 42 else BASE / f"{model}_s{seed}"
-    ) / "best.pt"
+    ckpt = baseline_ckpt(model, seed)
     return build_official_predictor(
         model, ckpt, manifest, resolve_eval_split("test_locked"), GEN, "cuda"
     )[0]

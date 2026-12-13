@@ -1,5 +1,6 @@
 """Option-C FP16 latent layout, access policy, and training statistics."""
 
+import os
 from pathlib import Path
 
 import numpy as np
@@ -14,7 +15,7 @@ LATENT_DIM = 1024
 PATHWAY_DIM = 768
 RESIDUAL_DIM = 256
 DMSO_SPLITS = ('train', 'validation', 'test')
-STORE_NAME = 'latents_Dense2048_D512'
+STORE_NAME = os.environ.get('CELLDRIFTING_LATENT_STORE', 'latents_pertrake_vae')
 MIN_STD = 1e-6
 
 

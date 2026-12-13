@@ -1,0 +1,163 @@
+{
+  "n_pathways": 50,
+  "closer_overall": 40,
+  "farther_overall": 10,
+  "consistent_all_3_seeds": 39,
+  "mae_pre0_post4": 0.003423972053211472,
+  "mae_pre4_post4": 0.0025980524820415274,
+  "per_run": [
+    {
+      "train_seed": 42,
+      "eval_seed": 71042,
+      "conditions": 121,
+      "pathways": 50,
+      "closer": 38,
+      "farther": 12,
+      "tied": 0,
+      "mae": {
+        "pre0_post4": 0.00366123265830538,
+        "pre1_post4": 0.0028076751750813855,
+        "pre2_post4": 0.002788765686455008,
+        "pre4_post4": 0.002786212140090356,
+        "pre6_post4": 0.0027862267740056267
+      },
+      "replay_max_abs_difference": 0.009058980271220207
+    },
+    {
+      "train_seed": 42,
+      "eval_seed": 71043,
+      "conditions": 121,
+      "pathways": 50,
+      "closer": 37,
+      "farther": 13,
+      "tied": 0,
+      "mae": {
+        "pre0_post4": 0.0034777177159230634,
+        "pre1_post4": 0.002696463370866695,
+        "pre2_post4": 0.0026912344819538703,
+        "pre4_post4": 0.0026906947026691342,
+        "pre6_post4": 0.002690850246635819
+      },
+      "replay_max_abs_difference": 0.010137407574802637
+    },
+    {
+      "train_seed": 42,
+      "eval_seed": 71044,
+      "conditions": 121,
+      "pathways": 50,
+      "closer": 42,
+      "farther": 8,
+      "tied": 0,
+      "mae": {
+        "pre0_post4": 0.003556144978356315,
+        "pre1_post4": 0.0027077269372239245,
+        "pre2_post4": 0.002699758696981007,
+        "pre4_post4": 0.0027006988036737314,
+        "pre6_post4": 0.002700681251444621
+      },
+      "replay_max_abs_difference": 0.009428531862795353
+    },
+    {
+      "train_seed": 43,
+      "eval_seed": 71042,
+      "conditions": 121,
+      "pathways": 50,
+      "closer": 38,
+      "farther": 12,
+      "tied": 0,
+      "mae": {
+        "pre0_post4": 0.0035125118291398395,
+        "pre1_post4": 0.0026893859095798688,
+        "pre2_post4": 0.00268734204244538,
+        "pre4_post4": 0.002684724635728344,
+        "pre6_post4": 0.002684621617772791
+      },
+      "replay_max_abs_difference": 0.010824293829500675
+    },
+    {
+      "train_seed": 43,
+      "eval_seed": 71043,
+      "conditions": 121,
+      "pathways": 50,
+      "closer": 41,
+      "farther": 9,
+      "tied": 0,
+      "mae": {
+        "pre0_post4": 0.003394654168860143,
+        "pre1_post4": 0.002639123731987638,
+        "pre2_post4": 0.0026273622438566235,
+        "pre4_post4": 0.0026276196785875072,
+        "pre6_post4": 0.00262757057300405
+      },
+      "replay_max_abs_difference": 0.011584987863898277
+    },
+    {
+      "train_seed": 43,
+      "eval_seed": 71044,
+      "conditions": 121,
+      "pathways": 50,
+      "closer": 40,
+      "farther": 10,
+      "tied": 0,
+      "mae": {
+        "pre0_post4": 0.0034285573415399995,
+        "pre1_post4": 0.0026306961382215376,
+        "pre2_post4": 0.002618026831623865,
+        "pre4_post4": 0.0026189229612646157,
+        "pre6_post4": 0.002619037578551797
+      },
+      "replay_max_abs_difference": 0.01087717805057764
+    },
+    {
+      "train_seed": 44,
+      "eval_seed": 71042,
+      "conditions": 121,
+      "pathways": 50,
+      "closer": 39,
+      "farther": 11,
+      "tied": 0,
+      "mae": {
+        "pre0_post4": 0.0035975996286651936,
+        "pre1_post4": 0.0026927462356616163,
+        "pre2_post4": 0.00267750207825884,
+        "pre4_post4": 0.0026765742672796478,
+        "pre6_post4": 0.0026764522646044496
+      },
+      "replay_max_abs_difference": 0.00848020613193512
+    },
+    {
+      "train_seed": 44,
+      "eval_seed": 71043,
+      "conditions": 121,
+      "pathways": 50,
+      "closer": 38,
+      "farther": 12,
+      "tied": 0,
+      "mae": {
+        "pre0_post4": 0.003481766308013903,
+        "pre1_post4": 0.002678982981651643,
+        "pre2_post4": 0.0026839244530674476,
+        "pre4_post4": 0.002682852787384036,
+        "pre6_post4": 0.0026829183944028045
+      },
+      "replay_max_abs_difference": 0.009497242048382759
+    },
+    {
+      "train_seed": 44,
+      "eval_seed": 71044,
+      "conditions": 121,
+      "pathways": 50,
+      "closer": 39,
+      "farther": 11,
+      "tied": 0,
+      "mae": {
+        "pre0_post4": 0.0035035221569705757,
+        "pre1_post4": 0.002643017622322077,
+        "pre2_post4": 0.0026347663199703677,
+        "pre4_post4": 0.002630504957924131,
+        "pre6_post4": 0.0026304267985688056
+      },
+      "replay_max_abs_difference": 0.008677803911268711
+    }
+  ]
+}

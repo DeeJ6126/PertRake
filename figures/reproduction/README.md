@@ -1,92 +1,82 @@
-# Reproducing the matched-seed figure analyses
+# Reproducing PertRake Figures and Analyses
 
-Two entry points serve different inputs. The Windows renderer takes small figure source tables. The Linux analysis takes the locked Tahoe workspace, fitted checkpoints, and the fixed inputs listed below. Training, evaluation and UMAP seeds have distinct roles.
+This directory documents the exact software versions, pinned upstream baseline commits, panel-by-panel source data, and verified rendering workflows for the final PertRake manuscript (`22.36M` stored / `20.75M` inference-active parameters: `7.40M` PertRake VAE + `14.96M / 13.35M` Basal-Gated Population Anchor + `0` Calibrated Poisson-IPF parameters).
 
-## 1. Render the released tables
+## 1. Panel-by-Panel Source Data and Supplementary Tables
 
-Use Windows, desktop Microsoft PowerPoint, Python 3.13 and the packages in `render-windows.txt`. Execute from the repository root:
+All compact numerical tables and summaries underlying **Main Figures 1–7** and **Extended Data Figures 1–8** are released under `figures/source_data/` and `figures/supplementary/`:
 
-```powershell
-python -m pip install -r figures/reproduction/render-windows.txt
-python figures/scripts/render_seed_figures.py 2 3
-```
+| Figure / Panels | Source Data Path(s) |
+| :--- | :--- |
+| **Main Fig. 1** | Vector architecture schematic (`figures/scripts/render_main_fig1_2_3_4_6_7.py --only fig1`) |
+| **Main Fig. 2 & Supplementary Table 1** | `figures/source_data/cluster_bootstrap_pertrake.json`, `figures/source_data/locked_test_summary_pertrake.json`, `figures/source_data/fig2d_scaling_1x3.csv`, `figures/supplementary/Supplementary_Table_1_Tahoe100M_Full_Benchmark.csv` |
+| **Main Fig. 3** | `figures/source_data/cluster_bootstrap_pertrake.json` (3a per-line profiles), `figures/source_data/pertrake_fig3/fig3a_per_line_pertrake.json`, `fig3b_dose_effect_strat.json`, `fig3c_v4_4tasks_summary.json`, `fig3c_v4_4tasks_scatters.json`, `fig3d_v4_ecdf_pds.json` |
+| **Main Fig. 4** | `figures/source_data/fig4a_cluster_bootstrap.json`, `figures/source_data/fig4b_full_4task_summary.json`, `figures/source_data/pertrake_fig4c_3x3.json`, `figures/source_data/fig4c_all_baselines.json`, `figures/source_data/pertrake_new_figs/exp2_vae_bio_referee_summary.json` |
+| **Main Fig. 5** | `figures/source_data/pertrake_new_figs/fig5a_l1_surface.csv`, `fig5a_swd_surface.csv`, `fig5a_validation_summary.json`, `fig5b_ed6b_h4_umap.json`, `fig5c_q5_hallmark_delta_sd.csv`, `fig5c_q5_summary.json`, `fig5d_dose_gate_3seed.json`, `fig5e_counterfactual_anova.json`, `fig5f_split_half_budget.json` |
+| **Main Fig. 6** | `figures/source_data/pertrake_new_figs/fig6a_moa_retrieval_ci.json`, `figures/source_data/extended_data/ed8c_scaffold_disjoint_retrieval.json`, `figures/source_data/pertrake_fig5/{fig6b_seed_summary,fig5_all4tasks_tf_hm_dose,fig6d_crossline_clustered,fig5e_opentargets_reactome}.json`, `figures/source_data/fig6_external_3x3/fig6fgh_task_metrics.csv`, `figures/source_data/fig6_external_3x3/{sciplex3,op3,mixseq}_summary.json` |
+| **Main Fig. 7** | `figures/source_data/pertrake_fig6/fig7_seed_cases.json` |
+| **Extended Data Fig. 1** | `figures/source_data/extended_data/ed1_latency_and_params_a800.json`, `figures/source_data/locked_test_summary_pertrake.json` |
+| **Extended Data Fig. 2** | `figures/source_data/extended_data/ed2ab_controlled_ablations.json`, `ed2_linear_ridge_test_locked.json`, `ed2_true_zero_vae_summary.json`, `ed2_n2048_variance_reduction.json`, `figures/source_data/locked_test_summary_pertrake.json` |
+| **Extended Data Fig. 3** | `figures/source_data/extended_data/ed3_cellgemma_comparison.json` |
+| **Extended Data Fig. 4** | `figures/source_data/extended_data/ed4_ed7b_count_bins_and_paired_dmso.json`, `ed2_n2048_variance_reduction.json` |
+| **Extended Data Fig. 5** | `figures/source_data/pertrake_new_figs/exp2_vae_bio_referee_summary.json`, `figures/source_data/fig4d_16vae_ablation_summary.json` |
+| **Extended Data Fig. 6** | `figures/source_data/pertrake_new_figs/ed6a_plate12_trajectories.json`, `figures/source_data/pertrake_new_figs/fig5b_ed6b_h4_umap.json` |
+| **Extended Data Fig. 7** | `figures/source_data/extended_data/ed7a_raking_kl_381.json`, `figures/source_data/extended_data/ed4_ed7b_count_bins_and_paired_dmso.json` |
+| **Extended Data Fig. 8** | `figures/source_data/extended_data/ed8ab_collectri_regulons.json`, `figures/source_data/extended_data/ed8c_scaffold_disjoint_retrieval.json` |
 
-Once the corresponding revised tables are present under `figures/source_data`, the same command accepts `4 6 7` and `5`. It writes editable PPTX and PNG files to `figures/`. Fig. 5 also writes a standalone supplementary HTML table using the released per-model CSV. To render separately recomputed inputs, pass `--data PATH` with the same subdirectory layout. PowerPoint and installed fonts determine final text metrics.
+## 2. Software Environments and Upstream Baseline Revisions
 
-## 2. Set up the evaluation workspace
+The PyTorch environment used Linux, Python 3.10.12 (also verified on Python 3.12 / 3.13 for unit tests and figure rendering), PyTorch 2.7.0, CUDA 12.6, and NVIDIA A800 80 GB GPUs. CellFlow used a separate JAX environment (JAX/JAXlib 0.6.2, Flax 0.10.7, Diffrax 0.7.0). Exact pinned upstream commits for all five deep baselines (`CellFlow`, `PerturbNet`, `PRnet`, `chemCPA`, `STATE`) are listed in [`upstream-revisions.tsv`](upstream-revisions.tsv); frozen package lists are recorded in [`pytorch-linux.freeze.txt`](pytorch-linux.freeze.txt), [`cellflow-linux.freeze.txt`](cellflow-linux.freeze.txt), and [`render-windows.txt`](render-windows.txt).
 
-The recorded PyTorch environment used Linux, Python 3.12.15, PyTorch 2.7.0, CUDA 12.6 and NVIDIA A800 80 GB. CellFlow used a distinct Python 3.11.16 environment with JAX/JAXlib 0.6.2, Flax 0.10.7, Diffrax 0.7.0 and the upstream revision in `upstream-revisions.tsv`. The two Linux freeze files capture installed distribution versions. Install the matching CUDA-enabled packages for the evaluation machine and install this repository in each environment. The STATE source snapshot was matched to the upstream revision by all 80 Python files under `src/state`.
+## 3. Reproducing All 15 Figures from `figures/source_data/`
 
-Set the following before running a scoring job. These paths are examples:
-
-```bash
-export CELLDRIFTING_ROOT=/data/tahoe-benchmark
-export PERTRAKE_CHECKPOINT_ROOT=/data/tahoe-checkpoints
-export PERTRAKE_RESULTS=/data/results/seed-revision
-export PERTRAKE_FIGURES_DIR="$PWD/figures"
-export PYTHON=/opt/envs/pertrake/bin/python
-export CELLFLOW_PYTHON=/opt/envs/cellflow/bin/python
-export CUDA_VISIBLE_DEVICES=0
-"$PYTHON" -m pip install --no-deps -e .
-"$CELLFLOW_PYTHON" -m pip install --no-deps -e .
-```
-
-The data and checkpoint roots may be the same directory. Under the data root, place each PyTorch comparator's upstream checkout at the relative path in `upstream-revisions.tsv`. Install CellFlow at the pinned revision in its JAX environment. For the actual evaluation inputs, see `input-manifest.tsv`. The fixed references distributed under `source_data/reference/` include the phase scoring protocol, real phase table, distribution targets and fixed mechanism cohort. Hallmark analysis uses the MSigDB human 2024.1 Hallmark GMT in gene-symbol format.
-
-## 3. Run the comparison panels
+All figure scripts consume `figures/source_data/` strictly read-only and write outputs exclusively to `--out-dir` (default: `figures/rendered/`).
 
 ```bash
-B=figures/scripts/reproduce_seed_suite.sh
-bash "$B" fig3c
-for model in prnet chemcpa perturbnet state_st_6k pertrake pertrake_smooth_ipf pertrake_no_post_ipf cellflow; do
-  for seed in 42 43 44; do bash "$B" singlecell "$model" "$seed"; done
+pip install -e ".[figures]"
+# Or on Windows with pinned rendering dependencies (desktop PowerPoint required only for --export-png):
+# python -m pip install -r figures/reproduction/render-windows.txt
+
+# Cross-platform: builds Main Fig. 5 + Extended Data Figs. 1–8 (.png) and Main Figs. 1–4, 6–7 (.pptx)
+python figures/scripts/render_all_figures.py --out-dir figures/rendered
+
+# On Windows with desktop PowerPoint installed, also export Main Figs. 1–4, 6–7 to 3,200 px wide PNG with collision checks:
+python figures/scripts/render_all_figures.py --out-dir figures/rendered --export-png
+```
+
+## 4. Core Experiment Workflows
+
+### Validation-set 7 × 7 `[k_pre, k_post]` raking convergence scan (Fig. 5a)
+
+The `[4, 4]` raking schedule is selected on all **5,762 validation *New line* conditions** (6 validation lines: `HS-578T`, `HepG2/C3A`, `NCI-H23`, `RKO`, `SK-MEL-2`, `hTERT-HPNE`) across 3 training seeds (`42, 43, 44`) × 3 sampling draws (`71042, 71043, 71044`) using the production `celldrifting.model.ipf_balance` operator and official `plate → drug → dose → parent_group → line` hierarchy:
+
+```bash
+for seed in 42 43 44; do
+  python scripts/run_fig5a_validation_grid.py score \
+      --root "$CELLDRIFTING_ROOT" \
+      --vae-ckpt "$CELLDRIFTING_VAE_CKPT" \
+      --pop-ckpt "$CELLDRIFTING_ROOT/Runs/pertrake_anchor/seed${seed}/best.pt" \
+      --train-seed "$seed" \
+      --out "$CELLDRIFTING_ROOT/Runs/fig5a_validation_7x7"
 done
-bash "$B" singlecell fingerprint_nn 42
-bash "$B" aggregate
+python scripts/run_fig5a_validation_grid.py combine \
+    --root "$CELLDRIFTING_ROOT" \
+    --out "$CELLDRIFTING_ROOT/Runs/fig5a_validation_7x7"
 ```
 
-Jobs for distinct checkpoints or draws can run independently on separate GPUs. For example, `"$PYTHON" figures/scripts/seed_revision_singlecell.py chemcpa 42 4c --eval-seed 71044` computes one Fig. 4c draw. For Fig. 5, assign distinct pairs with `"$PYTHON" figures/scripts/seed_revision_fig5.py --train-seed 42 --eval-seed 71044`. Each completed checkpoint/draw/panel is stored separately. The worker resumes from those files. Use a new results directory when changing the data or parameters. The aggregator produces the Fig. 4c and Fig. 6b summaries, the Fig. 7 case summary, and a CSV retaining all seed-level case values. The Fig. 3c output is `fig3c_v4_4tasks_summary.json`; place it under the rendering input directory's `pertrake_fig3/` when using `--data`.
+Official hierarchical validation means confirm convergence at `[4, 4]` (`L1 = 4.94 × 10^-7`, `SWD = 0.1191`; indistinguishable from `[6, 6]`, `ΔSWD = 8.3 × 10^-9`).
 
-On the Windows rendering machine make the results directory available locally, then run:
+### Control-only 16-model VAE ablation (Fig. 4d & Extended Data Fig. 5)
 
-```powershell
-python figures/scripts/seed_publication.py compare --results D:/results/seed-revision
-```
+The exact 768-module Reactome + MSigDB C3 sparse mask (`107,855` edges, `9,002` covered genes; `78` Reactome + `690` MSigDB C3 TFT modules) is shipped directly under `Runs/pertrake_mask_768/` and can also be rebuilt bit-for-bit alongside 5 Maslov–Sneppen degree-matched random masks from the pinned 2,855-pathway `Reference/ReactomePathways.gmt` and MSigDB v2024.1.Hs `c3.tft.v2024.1.Hs.symbols.gmt` via `scripts/build_pertrake_mask.py --genes-csv Runs/Tahoe_full_features_20261121/gene_axis_14000.csv --reactome-gmt Reference/ReactomePathways.gmt --msigdb-c3-gmt /path/to/c3.tft.v2024.1.Hs.symbols.gmt --out-dir Runs/pertrake_masks --verify-paper-counts`. Train PertRake VAE (`n = 3`), Random VAE (`5 masks × 2 seeds`), and parameter-matched Dense VAE (`n = 3`, `7.39M`) with `scripts/train_pertrake_vae.py`.
 
-This stages the summaries, builds Figs. 4, 6 and 7, writes their legends and publishes their compact source tables. Files with older figure numbers in their script names are the historical builder names; outputs follow the current figure numbering.
+### Data scaling (Fig. 2d), external benchmarks (Fig. 6f–h), and bootstrap aggregation
 
-## 4. Run the Fig. 5 mechanism and H4 case panels
+- **Tahoe-100M data scaling with strict per-subset VAE retraining (Fig. 2d)**: `scripts/run_data_scaling.py` (`--mode prepare_splits`, `--mode matched_line`, `--mode drug_combo`), using the frozen 265-pair `figures/reproduction/scaling_combo_001_pairs.csv` manifest (`PYTHONHASHSEED=42` if recomputing via NetworkX). CellFlow scaling curves execute in the separate JAX environment (`cellflow-linux.freeze.txt`).
+- **Independent external benchmarks (sci-Plex3, OP3, MIX-Seq; Fig. 6f–h)**: see [`scripts/external_benchmark/README.md`](../../scripts/external_benchmark/README.md) (`prepare_cohort.py`, `prepare_expression.py`, `run_external_pertrake.py`, plus bundled `mixseq_sample_sheet.csv`, `mixseq_structures.csv`, and `sciplex3_drug_smiles.csv`).
+- **Multi-seed Tahoe-100M cluster bootstrap (Fig. 2 & Supplementary Table 1)**: `scripts/experiments/compute_pertrake_fig2_bootstrap.py` (consumes `--raw-out` Parquets from `celldrifting.model.infer`, `celldrifting.evaluation.evaluate --score-baselines`, and baseline runners; supports `--state96-json` and `--supp-table-csv`).
+- **Matched-seed single-cell and mechanistic analyses**: `figures/scripts/reproduce_seed_suite.sh`
 
-```bash
-bash figures/scripts/reproduce_seed_suite.sh mechanism
-```
+## 5. Statistical Units and Evaluation Protocol
 
-```powershell
-python figures/scripts/seed_publication.py mechanism --results D:/results/seed-revision
-```
-
-### Statistical units and reduction order
-
-| Panel | Unit | Reduction |
-|---|---|---|
-| 2 | One fitted model in one held-out task | Official scorer averages each raw metric over evaluation draws 71042, 71043 and 71044, converts to task score, then averages over checkpoints 42, 43 and 44. STATE-ST 96k is a separate seed-42 sensitivity result. |
-| 3c | One condition, one checkpoint | Average the three gene-expression pseudobulks in CP10K. Compute the log1p delta relative to matched DMSO, then gene-wise Pearson. Average the three checkpoint correlations before calculating condition medians and quartiles. Residual Pearson uses frozen training line/dose centers. |
-| 4c | One distribution of 256 generated cells per condition and draw | Measure within-condition gene moments and per-cell zero fractions. Form each run's curve and diagnostics before averaging draws and then checkpoints. Held-out new-drug set, 5,562 conditions. |
-| 6b | One drug-treated condition relative to its matched DMSO | Compute S/G2M phase shifts. Calculate phase MAE and Pearson per run. Use the same parent-cluster bootstrap draw across models and seeds for each paired estimate. Held-out new-line set, 5,762 conditions. |
-| 7b/c | Line × drug × dose | Reuse Fig. 6b's per-condition exports. Within run, average duplicate plates. Average coordinates across runs. Calculate MAE and correlation within run before averaging the metrics. |
-| 5a–d | The same 381 conditions for each run | Repeat the raking probe and dispersion analysis for all nine checkpoint/draw pairs. Keep per-run quantitative estimates and the training-only seed variation distinct from parent-cluster intervals. |
-| 5e | Three fixed H4 conditions at 5 µM | One UMAP fit on disjoint real reference cells in the frozen PCA space. Transform held-out real and generated cells in the same coordinates. Overlay checkpoint 42/draw 71042. Report quantitative supplementary comparisons in PCA64 using all nine runs for learned models. |
-
-The 5e columns are Trametinib (condition 10048, plate 12, DMSO pool 3), Palbociclib (10315, plate 3, pool 7) and Ixazomib citrate (10023, plate 12, pool 3). Both rows of a column use identical DMSO coordinates. Ixazomib has 312 measured H4 cells on plate 12, setting the common group size to 156: 156 real cells fit the reference embedding and a disjoint 156 are displayed. Generated groups are sampled to that same size. Fixed controls have no training-seed SD. chemCPA and PerturbNet–Morgan are evaluated on tasks with a known cell line.
-
-### Numerical provenance
-
-The independent GitHub checkout at `fe9e2f5d6d9a530bb3ca50ba2fe69f6ab41a13eb` reproduced the editable Fig. 2 and Fig. 3 panels in Windows PowerPoint. On the evaluation server, the same checkout recomputed the Fig. 3c all-gene and residual correlations from the frozen pseudobulk inputs. All 208 reported means, medians and quartiles matched the working results (maximum absolute difference 0).
-
-Panels 4c and 6b call PyTorch predictors in blocks of 8 conditions and CellFlow in blocks of 4, with identical block sizes across training and evaluation seeds for each method. The earlier PRnet single-checkpoint cell-cycle export used blocks of 32. PRnet’s Gaussian sampler uses a batch offset when assigning noise, so changing that block size changes individual sampled cells. The official benchmark scores keep their original sampling configuration.
-
-The historical STATE-ST 6k pseudobulk cache for Fig. 3c, training seed 42 on the new-line task, used BF16 autocast across all three evaluation draws. The later STATE-ST caches and the Fig. 4c/6b native single-cell reruns use FP32. The Fig. 3c estimator and seed weights are shared by all learned models.
-
-### Release inputs
-
-Compact figure data redraw the panels. Recomputing from checkpoints additionally requires the full-data handoff in `input-manifest.tsv`, including the raw Tahoe shards read by Fig. 5 and the split-specific preprocessed arrays. Put the heavy bundle and checkpoints in a versioned data release before public submission, and add its accession here. The upstream source revisions, preprocessing split and checkpoint paths are preserved separately from GPU choice and SSH access.
+All Tahoe-100M learned models are trained across 3 random seeds (`42, 43, 44`) and evaluated across 3 independent 256-cell sampling draws (`71042, 71043, 71044`) per condition (with `STATE-ST 96k` sensitivity and PRnet/STATE-ST Open Targets Reactome analyses in `fig5e_opentargets_reactome.json` evaluated on seed 42). Main-benchmark 95% confidence intervals use 2,000 paired cluster bootstrap resamples: two-way resampling across both cell-line and drug-parent clusters on *Combo*, *New line*, and *Double new*, and drug-parent cluster resampling holding the 36 seen cell lines fixed on *New drug*, recomputing Protocol Baseline reference constants inside every resample.

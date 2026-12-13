@@ -158,10 +158,10 @@ def main():
     needed_pools = sorted(set(int(p) for p in sel["dmso_pool_id"]))
     raw_dmso_cache = build_raw_dmso_pool_cache(needed_pools)
 
+    from seed_core.paths import pertrake_anchor_ckpt
+
     vae = _evaluation_vae(ROOT, device)
-    pop = _load_population_ensemble(
-        OLD / f"Runs/Fig4_ablation/pop_C3_fcfp4_only_seed{TS}/best.pt", device
-    )
+    pop = _load_population_ensemble(pertrake_anchor_ckpt(TS), device)
     pr_pred = CellDriftingPredictor(
         GEN,
         manifest,

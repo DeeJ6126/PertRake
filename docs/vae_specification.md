@@ -1,25 +1,22 @@
-# Pathway-Structured VAE 定版｜全量 Tahoe · 2026-11-23（2026-12-02 精简架构沿用）
+# PertRake VAE Specification (`7.40M`)
 
-当前冻结精简架构（**PertRake**；原名 `CellDrifting` 已退役）默认使用 **Dense2048_D512（40.24M）** 作为仅 DMSO 训练的稀疏结构先验重建细胞基础状态，保留 **E1024_D512（28.00M）** 为小模型候选。两者使用同一组 14,000 个基因，均输出 768 个 Reactome 硬掩码通路维度和 256 个残差维度（1,024 维潜变量），为下游 `Calibrated Poisson-IPF` 读出提供严格正、低噪的单细胞表达比例支撑。
+PertRake uses a compact, control-only pathway-and-residual variational autoencoder (**PertRake VAE**, `7,400,671` stored parameters) trained solely on DMSO control cells on the frozen 14,000-gene axis (`celldrifting.vae.hardmask_model.HardMaskPathwayVAE`, preset `PERTRAKE_VAE_CONFIG`). Its role is to map sparse raw control counts (`~94%` exact zeros) onto smooth, strictly positive baseline gene proportions $Q_0 > 0$ so that silent or sparsely detected genes retain non-zero support under multiplicative proportional fitting while preserving cell-to-cell co-expression heterogeneity.
 
-| 配置 | 编码器 | 残差解码器 |
-|---|---|---|
-| 默认 | 14000→2048→1024，全连接 | 256→512→14000 |
-| 小模型候选 | 14000→1024→2048→1024，前两层线性分解，秩 1024 | 256→512→14000 |
+## Architecture Breakdown
 
-## 基础状态重建成绩
+| Component | Configuration | Parameters |
+|---|---|---:|
+| Factorized encoder trunk | `14,000 → 256 → 1,024 → 512` (LayerNorm, SiLU, dropout `0.1`) | `4,375,040` (`4.38M`) |
+| Posterior mean & log-variance heads | `512 → 1,024` (`768` sparse modules + `256` residual dims) | `1,050,624` (`1.05M`; `4.90M` encoder active at mean inference) |
+| Sparse masked module decoder | `768 × 14,000` binary mask (`78` Reactome pathways + `690` MSigDB C3 TFT sets; `107,855` non-zero edges covering `9,002 / 14,000` genes, `64.3%`) | `107,855` |
+| Compact residual decoder | `256 → 128 → 14,000` (LayerNorm, SiLU, dropout `0.1`) | `1,839,152` |
+| Gene bias & NB inverse dispersions | `14,000` bias + `14,000` $\log \theta_g$ | `28,000` |
+| **Total PertRake VAE** | | **`7,400,671` (`7.40M`)** |
 
-两组均使用种子 42、第 50 轮权重。三个指标越低越好；单细胞误差使用 log1p CP10k，群体均值误差使用 CP10k。
+## Training & 16-Model Bottleneck Ablation
 
-| DMSO 集合 | 模型 | 每基因 NLL | 单细胞 RMSE | 群体均值 RMSE |
-|---|---|---:|---:|---:|
-| 验证 · 241,106 个细胞 | 默认 | 0.14429 | 0.4955 | 1.0869 |
-| 验证 | 小模型候选 | 0.14723 | 0.5073 | 1.1017 |
-| 测试 · 312,689 个细胞 | 默认 | 0.16179 | 0.4967 | 0.7501 |
-| 测试 | 小模型候选 | 0.16512 | 0.5071 | 0.7791 |
+- **Optimization**: AdamW (`peak LR = 0.01`, `weight decay = 1e-5`, 75-step linear warmup, cosine decay to `0.001`, batch size `2,560`, `50` epochs, bf16 autocast, gradient clip `5.0`, posterior Gaussian noise s.d. `0.05`, $\beta_{\text{path}} = 4 \times 10^{-4}$, $\beta_{\text{res}} = 2 \times 10^{-3}$ with 160-step warmup, $\lambda_{\text{res}} = 10^{-4}$, $\lambda_{\text{align}} = 100$).
+- **Bottleneck ablation (Fig. 4d & Extended Data Fig. 5)**: Compared 3 PertRake VAE seeds (`7.40M`), 10 Maslov–Sneppen degree- and coverage-matched **Random VAE** checkpoints (`5` rewired masks × `2` seeds, `7.40M`), and 3 parameter-matched unmasked **Dense VAE** checkpoints (`celldrifting.vae.hardmask_model.UnmaskedDenseVAE`, `7,391,120` parameters, matched within `0.13%`). PertRake VAE outperforms Dense VAE across independent non-Reactome/non-C3 baseline and downstream metrics, while matching Random VAE closely, indicating that the sparse mask primarily provides structured bottleneck regularization.
+- **Training & mask construction scripts**: `scripts/build_pertrake_mask.py` and `scripts/train_pertrake_vae.py`.
 
-验证集和测试集各含 6 条留出细胞系。默认版在验证集上的单细胞重建与最佳值相差约 1%，同时兼顾群体均值重建。定版后，默认版在测试集上也取得了两组中较低的三项误差。
-
-默认权重路径为 `<DATA_ROOT>/Runs/vae/Dense2048_D512/best.pt`（可通过环境变量 `CELLDRIFTING_VAE_CKPT` 或命令行 `--vae-ckpt` 覆盖，例如指向消融输出目录中的 `Dense2048_D512/best.pt` 或小模型候选 `E1024_D512/best.pt`）。
-
-[全部架构与消融成绩](vae_ablation_table.md)
+See [vae_ablation_table.md](vae_ablation_table.md) for earlier width/depth exploration records.

@@ -1,0 +1,600 @@
+{
+  "exp3_scaffold": {
+    "all_parents_min2": {
+      "models": {
+        "Real_Ceiling": {
+          "n_queries_with_pos": 118,
+          "n_moas_with_pos": 58,
+          "query_mean_ap": 0.18384395959749097,
+          "moa_macro_ap": 0.14737423639709818
+        },
+        "ECFP4_Tanimoto": {
+          "n_queries_with_pos": 118,
+          "n_moas_with_pos": 58,
+          "query_mean_ap": 0.5028062970437943,
+          "moa_macro_ap": 0.49963910637263403
+        },
+        "PertRake": {
+          "n_queries_with_pos": 118,
+          "n_moas_with_pos": 58,
+          "query_mean_ap": 0.18186052371761532,
+          "moa_macro_ap": 0.14627278118596485
+        },
+        "CellFlow": {
+          "n_queries_with_pos": 118,
+          "n_moas_with_pos": 58,
+          "query_mean_ap": 0.17083823862635647,
+          "moa_macro_ap": 0.13747612274932816
+        },
+        "PRnet": {
+          "n_queries_with_pos": 118,
+          "n_moas_with_pos": 58,
+          "query_mean_ap": 0.12297864917707897,
+          "moa_macro_ap": 0.10327351225218095
+        },
+        "STATE-ST": {
+          "n_queries_with_pos": 118,
+          "n_moas_with_pos": 58,
+          "query_mean_ap": 0.07066559562232153,
+          "moa_macro_ap": 0.08734205666856794
+        },
+        "Fingerprint-NN": {
+          "n_queries_with_pos": 118,
+          "n_moas_with_pos": 58,
+          "query_mean_ap": 0.1717389934809676,
+          "moa_macro_ap": 0.138834476760795
+        },
+        "Protocol_Baseline": {
+          "n_queries_with_pos": 118,
+          "n_moas_with_pos": 58,
+          "query_mean_ap": 0.05893746867460982,
+          "moa_macro_ap": 0.05697173992655249
+        },
+        "Permuted_Null": {
+          "moa_macro_ap": 0.05485586737153289,
+          "sd": 0.012789188932467301
+        }
+      },
+      "per_moa_cmp": {}
+    },
+    "scaffold_disjoint_min2": {
+      "models": {
+        "Real_Ceiling": {
+          "n_queries_with_pos": 105,
+          "n_moas_with_pos": 53,
+          "query_mean_ap": 0.17043386986503695,
+          "moa_macro_ap": 0.13985440991304474
+        },
+        "ECFP4_Tanimoto": {
+          "n_queries_with_pos": 105,
+          "n_moas_with_pos": 53,
+          "query_mean_ap": 0.4114323871339552,
+          "moa_macro_ap": 0.38843683166326237
+        },
+        "PertRake": {
+          "n_queries_with_pos": 105,
+          "n_moas_with_pos": 53,
+          "query_mean_ap": 0.17100503474099513,
+          "moa_macro_ap": 0.1399243112257021
+        },
+        "CellFlow": {
+          "n_queries_with_pos": 105,
+          "n_moas_with_pos": 53,
+          "query_mean_ap": 0.1600845735900354,
+          "moa_macro_ap": 0.13091753790184818
+        },
+        "PRnet": {
+          "n_queries_with_pos": 105,
+          "n_moas_with_pos": 53,
+          "query_mean_ap": 0.13001263539749672,
+          "moa_macro_ap": 0.10638198622099378
+        },
+        "STATE-ST": {
+          "n_queries_with_pos": 105,
+          "n_moas_with_pos": 53,
+          "query_mean_ap": 0.0718183575903318,
+          "moa_macro_ap": 0.089372985448119
+        },
+        "Fingerprint-NN": {
+          "n_queries_with_pos": 105,
+          "n_moas_with_pos": 53,
+          "query_mean_ap": 0.16514258947528207,
+          "moa_macro_ap": 0.13451344974491683
+        },
+        "Protocol_Baseline": {
+          "n_queries_with_pos": 105,
+          "n_moas_with_pos": 53,
+          "query_mean_ap": 0.05829873136173029,
+          "moa_macro_ap": 0.048158991970223136
+        },
+        "Permuted_Null": {
+          "moa_macro_ap": 0.05306527467725438,
+          "sd": 0.013814119696716093
+        }
+      },
+      "per_moa_cmp": {
+        "26S proteasome inhibitor": {
+          "n_drugs": 3,
+          "Real": 0.34942498993732385,
+          "PertRake": 0.34818543190784906,
+          "Fingerprint_NN": 0.34972028402200106,
+          "CellFlow": 0.35325421396628826,
+          "ECFP4": 0.8080808080808081
+        },
+        "ALK tyrosine kinase receptor inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.01801854880082083,
+          "PertRake": 0.01769591526842143,
+          "Fingerprint_NN": 0.01862919429954813,
+          "CellFlow": 0.017464203592252373,
+          "ECFP4": 0.04468074751093619
+        },
+        "Adrenergic receptor alpha-2 agonist": {
+          "n_drugs": 3,
+          "Real": 0.022405096880688032,
+          "PertRake": 0.02288195022694828,
+          "Fingerprint_NN": 0.024192946562236712,
+          "CellFlow": 0.024611147266933767,
+          "ECFP4": 0.48176039364080275
+        },
+        "Androgen Receptor antagonist": {
+          "n_drugs": 3,
+          "Real": 0.03504166750130233,
+          "PertRake": 0.029423893863549034,
+          "Fingerprint_NN": 0.03451649614352994,
+          "CellFlow": 0.03479746668425914,
+          "ECFP4": 0.34576165297897754
+        },
+        "Bacterial 70S ribosome inhibitor": {
+          "n_drugs": 4,
+          "Real": 0.011773292769004774,
+          "PertRake": 0.011774940181603836,
+          "Fingerprint_NN": 0.011798901656383327,
+          "CellFlow": 0.011801069076884677,
+          "ECFP4": 0.16387362637362637
+        },
+        "Bcr/Abl fusion protein inhibitor": {
+          "n_drugs": 3,
+          "Real": 0.06351401096837202,
+          "PertRake": 0.07257325658298323,
+          "Fingerprint_NN": 0.08563623563851473,
+          "CellFlow": 0.0606514333318457,
+          "ECFP4": 0.601851851851852
+        },
+        "Beta-2 adrenergic receptor agonist": {
+          "n_drugs": 2,
+          "Real": 0.037868162692847124,
+          "PertRake": 0.04583333333333334,
+          "Fingerprint_NN": 0.03522727272727273,
+          "CellFlow": 0.03489702517162471,
+          "ECFP4": 0.41666666666666663
+        },
+        "Carbonic anhydrase II inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.009232471068754255,
+          "PertRake": 0.009318654646324549,
+          "Fingerprint_NN": 0.009232471068754255,
+          "CellFlow": 0.009326739545375672,
+          "ECFP4": 0.41666666666666663
+        },
+        "Cyclooxygenase inhibitor": {
+          "n_drugs": 4,
+          "Real": 0.23901962894751133,
+          "PertRake": 0.2394608797891143,
+          "Fingerprint_NN": 0.28815365816010186,
+          "CellFlow": 0.1987997811448519,
+          "ECFP4": 0.18921585979228522
+        },
+        "Cyclooxygenase-2 inhibitor": {
+          "n_drugs": 3,
+          "Real": 0.08350747184632852,
+          "PertRake": 0.07093824106050507,
+          "Fingerprint_NN": 0.08055217674601983,
+          "CellFlow": 0.11183022161505768,
+          "ECFP4": 0.39992902309975475
+        },
+        "Cytochrome P450 3A inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.24611890603374278,
+          "PertRake": 0.24592633404108816,
+          "Fingerprint_NN": 0.2614054467334609,
+          "CellFlow": 0.23442243241902236,
+          "ECFP4": 0.8916666666666666
+        },
+        "Cytochrome P450 51 inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.01130589430894309,
+          "PertRake": 0.010831788693234477,
+          "Fingerprint_NN": 0.011328725038402458,
+          "CellFlow": 0.011090686274509803,
+          "ECFP4": 0.022000830220008302
+        },
+        "DNA polymerase (alpha/delta/epsilon) inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.008695652173913044,
+          "PertRake": 0.008695652173913044,
+          "Fingerprint_NN": 0.008695652173913044,
+          "CellFlow": 0.008620689655172414,
+          "ECFP4": 0.008620689655172414
+        },
+        "DNA topoisomerase II alpha inhibitor": {
+          "n_drugs": 4,
+          "Real": 1.0,
+          "PertRake": 1.0,
+          "Fingerprint_NN": 1.0,
+          "CellFlow": 0.775,
+          "ECFP4": 0.08150703463203463
+        },
+        "Dihydrofolate reductase inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.04004475764452518,
+          "PertRake": 0.03864126070008423,
+          "Fingerprint_NN": 0.05311470500149745,
+          "CellFlow": 0.049986787167697264,
+          "ECFP4": 0.8458333333333333
+        },
+        "Dual specificity mitogen-activated protein kinase kinase 1 inhibitor": {
+          "n_drugs": 3,
+          "Real": 0.3509210296219274,
+          "PertRake": 0.35198635961999775,
+          "Fingerprint_NN": 0.35143661898535733,
+          "CellFlow": 0.34960325700089184,
+          "ECFP4": 1.0
+        },
+        "Dual specificity mitogen-activated protein kinase kinase 2 inhibitor": {
+          "n_drugs": 3,
+          "Real": 0.3509210296219274,
+          "PertRake": 0.35198635961999775,
+          "Fingerprint_NN": 0.35143661898535733,
+          "CellFlow": 0.34960325700089184,
+          "ECFP4": 1.0
+        },
+        "Epidermal growth factor receptor erbB1 inhibitor": {
+          "n_drugs": 8,
+          "Real": 0.10466303493446705,
+          "PertRake": 0.10019736987072267,
+          "Fingerprint_NN": 0.12556287908958413,
+          "CellFlow": 0.11963335089032806,
+          "ECFP4": 0.6779062154834898
+        },
+        "HMG-CoA reductase inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.07532051282051282,
+          "PertRake": 0.036954087346024636,
+          "Fingerprint_NN": 0.08163265306122448,
+          "CellFlow": 0.04532967032967033,
+          "ECFP4": 0.75
+        },
+        "Hepatocyte growth factor receptor inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.011560215467487495,
+          "PertRake": 0.011861512187548516,
+          "Fingerprint_NN": 0.012158669342577389,
+          "CellFlow": 0.012484139423794595,
+          "ECFP4": 0.07015669515669515
+        },
+        "Histamine H1 receptor antagonist": {
+          "n_drugs": 2,
+          "Real": 0.011667345000678335,
+          "PertRake": 0.012348484848484848,
+          "Fingerprint_NN": 0.011458333333333334,
+          "CellFlow": 0.011223344556677891,
+          "ECFP4": 0.14583333333333331
+        },
+        "Histone deacetylase inhibitor": {
+          "n_drugs": 2,
+          "Real": 1.0,
+          "PertRake": 1.0,
+          "Fingerprint_NN": 1.0,
+          "CellFlow": 1.0,
+          "ECFP4": 1.0
+        },
+        "Human immunodeficiency virus type 1 protease inhibitor": {
+          "n_drugs": 4,
+          "Real": 0.23795323475847924,
+          "PertRake": 0.3123868152677217,
+          "Fingerprint_NN": 0.30326886093286803,
+          "CellFlow": 0.38178428681706456,
+          "ECFP4": 0.9125
+        },
+        "Macrophage colony stimulating factor receptor inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.027057231461456232,
+          "PertRake": 0.024998873153097928,
+          "Fingerprint_NN": 0.026588393719081588,
+          "CellFlow": 0.03085810259723303,
+          "ECFP4": 0.03989737122228907
+        },
+        "Matrix metalloproteinase 13 inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.009091660467807256,
+          "PertRake": 0.008928571428571428,
+          "Fingerprint_NN": 0.009132610508757298,
+          "CellFlow": 0.009132610508757298,
+          "ECFP4": 0.20833333333333331
+        },
+        "Matrix metalloproteinase 7 inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.009091660467807256,
+          "PertRake": 0.008928571428571428,
+          "Fingerprint_NN": 0.009132610508757298,
+          "CellFlow": 0.009132610508757298,
+          "ECFP4": 0.20833333333333331
+        },
+        "Matrix metalloproteinase 8 inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.009091660467807256,
+          "PertRake": 0.008928571428571428,
+          "Fingerprint_NN": 0.009132610508757298,
+          "CellFlow": 0.009132610508757298,
+          "ECFP4": 0.20833333333333331
+        },
+        "Matrix metalloproteinase-1 inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.009091660467807256,
+          "PertRake": 0.008928571428571428,
+          "Fingerprint_NN": 0.009132610508757298,
+          "CellFlow": 0.009132610508757298,
+          "ECFP4": 0.20833333333333331
+        },
+        "Mineralocorticoid receptor antagonist": {
+          "n_drugs": 2,
+          "Real": 0.055357142857142855,
+          "PertRake": 0.06413398692810457,
+          "Fingerprint_NN": 0.07161955691367455,
+          "CellFlow": 0.04959432048681542,
+          "ECFP4": 1.0
+        },
+        "Neurotrophic tyrosine kinase receptor inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.018307648401826485,
+          "PertRake": 0.016844687412391365,
+          "Fingerprint_NN": 0.024052942539388323,
+          "CellFlow": 0.015829231421565917,
+          "ECFP4": 0.034047861878050555
+        },
+        "Peroxisome proliferator-activated receptor alpha agonist": {
+          "n_drugs": 2,
+          "Real": 0.01170545801007214,
+          "PertRake": 0.012666345999679333,
+          "Fingerprint_NN": 0.011763896532746284,
+          "CellFlow": 0.011190297574393599,
+          "ECFP4": 0.1875
+        },
+        "Peroxisome proliferator-activated receptor gamma agonist": {
+          "n_drugs": 3,
+          "Real": 0.051854208336011086,
+          "PertRake": 0.10494650770755548,
+          "Fingerprint_NN": 0.10613304945127677,
+          "CellFlow": 0.059132336512032736,
+          "ECFP4": 0.3893613143026608
+        },
+        "Phosphodiesterase 5A inhibitor": {
+          "n_drugs": 2,
+          "Real": 1.0,
+          "PertRake": 1.0,
+          "Fingerprint_NN": 1.0,
+          "CellFlow": 1.0,
+          "ECFP4": 0.039136302294197026
+        },
+        "Progesterone receptor agonist": {
+          "n_drugs": 2,
+          "Real": 0.04318181818181818,
+          "PertRake": 0.03998538011695907,
+          "Fingerprint_NN": 0.04816017316017316,
+          "CellFlow": 0.03756127450980393,
+          "ECFP4": 1.0
+        },
+        "Proto-oncogene tyrosine-protein kinase ROS inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.01801854880082083,
+          "PertRake": 0.01769591526842143,
+          "Fingerprint_NN": 0.01862919429954813,
+          "CellFlow": 0.017464203592252373,
+          "ECFP4": 0.04468074751093619
+        },
+        "Receptor protein-tyrosine kinase erbB-2 inhibitor": {
+          "n_drugs": 4,
+          "Real": 0.08842455791887643,
+          "PertRake": 0.07925720221309232,
+          "Fingerprint_NN": 0.0974597844143259,
+          "CellFlow": 0.09403515702824014,
+          "ECFP4": 0.6462064545846873
+        },
+        "Receptor protein-tyrosine kinase erbB-4 inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.07320699263124869,
+          "PertRake": 0.07052879604685963,
+          "Fingerprint_NN": 0.07416958928246235,
+          "CellFlow": 0.06901114821306778,
+          "ECFP4": 0.7389406869471524
+        },
+        "Ribonucleoside-diphosphate reductase RR1 inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.011490683229813664,
+          "PertRake": 0.011594202898550725,
+          "Fingerprint_NN": 0.011490683229813664,
+          "CellFlow": 0.011663286004056795,
+          "ECFP4": 0.01946185997910136
+        },
+        "Serine/threonine-protein kinase AKT inhibitor": {
+          "n_drugs": 3,
+          "Real": 0.045692133379735954,
+          "PertRake": 0.039261025039750944,
+          "Fingerprint_NN": 0.03688301899199161,
+          "CellFlow": 0.034627987893659916,
+          "ECFP4": 0.3746013877721195
+        },
+        "Serine/threonine-protein kinase B-raf inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.07555555555555556,
+          "PertRake": 0.07916666666666666,
+          "Fingerprint_NN": 0.08035714285714285,
+          "CellFlow": 0.07862903225806452,
+          "ECFP4": 0.6666666666666666
+        },
+        "Serine/threonine-protein kinase mTOR inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.2857142857142857,
+          "PertRake": 0.2777777777777778,
+          "Fingerprint_NN": 0.2727272727272727,
+          "CellFlow": 0.26666666666666666,
+          "ECFP4": 0.02662907268170426
+        },
+        "Serotonin 2a (5-HT2a) receptor antagonist": {
+          "n_drugs": 3,
+          "Real": 0.16208753164398323,
+          "PertRake": 0.14274202100089492,
+          "Fingerprint_NN": 0.16999861703809074,
+          "CellFlow": 0.20752403525512766,
+          "ECFP4": 0.22266823433041663
+        },
+        "Serotonin transporter inhibitor": {
+          "n_drugs": 3,
+          "Real": 0.17438329284593654,
+          "PertRake": 0.15896250322720912,
+          "Fingerprint_NN": 0.1568254073974898,
+          "CellFlow": 0.33029519122353873,
+          "ECFP4": 0.19457128614157526
+        },
+        "Smoothened homolog inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.014237355635205097,
+          "PertRake": 0.01443001443001443,
+          "Fingerprint_NN": 0.014968082764692935,
+          "CellFlow": 0.012392900856793145,
+          "ECFP4": 0.35
+        },
+        "Sodium channel alpha subunit blocker": {
+          "n_drugs": 4,
+          "Real": 0.08175231432394434,
+          "PertRake": 0.08961213345339678,
+          "Fingerprint_NN": 0.07873077791128098,
+          "CellFlow": 0.07972213745870058,
+          "ECFP4": 0.043223312442428496
+        },
+        "Sodium channel protein type IV alpha subunit blocker": {
+          "n_drugs": 2,
+          "Real": 0.00865817091454273,
+          "PertRake": 0.008620689655172414,
+          "Fingerprint_NN": 0.008696309739866908,
+          "CellFlow": 0.00865817091454273,
+          "ECFP4": 0.75
+        },
+        "Sodium/glucose cotransporter 2 inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.5714285714285714,
+          "PertRake": 0.55,
+          "Fingerprint_NN": 0.042261904761904764,
+          "CellFlow": 0.03279569892473118,
+          "ECFP4": 1.0
+        },
+        "Stem cell growth factor receptor inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.027057231461456232,
+          "PertRake": 0.024998873153097928,
+          "Fingerprint_NN": 0.026588393719081588,
+          "CellFlow": 0.03085810259723303,
+          "ECFP4": 0.03989737122228907
+        },
+        "Thymidylate synthase inhibitor": {
+          "n_drugs": 3,
+          "Real": 0.028684336235548044,
+          "PertRake": 0.031014974426089446,
+          "Fingerprint_NN": 0.03165021899570894,
+          "CellFlow": 0.03164489693784629,
+          "ECFP4": 0.3416032470826991
+        },
+        "Tubulin inhibitor": {
+          "n_drugs": 5,
+          "Real": 0.06924663277919123,
+          "PertRake": 0.06417581426695415,
+          "Fingerprint_NN": 0.06284045351605402,
+          "CellFlow": 0.0489523698446334,
+          "ECFP4": 0.18207714801635805
+        },
+        "Tyrosine-protein kinase receptor FLT3 inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.027057231461456232,
+          "PertRake": 0.024998873153097928,
+          "Fingerprint_NN": 0.026588393719081588,
+          "CellFlow": 0.03085810259723303,
+          "ECFP4": 0.03989737122228907
+        },
+        "Tyrosine-protein kinase receptor RET inhibitor": {
+          "n_drugs": 3,
+          "Real": 0.04362513457631429,
+          "PertRake": 0.041911574737661696,
+          "Fingerprint_NN": 0.04194046918991443,
+          "CellFlow": 0.0574674000851537,
+          "ECFP4": 0.062386490442444535
+        },
+        "Vascular endothelial growth factor receptor inhibitor": {
+          "n_drugs": 2,
+          "Real": 0.04315606193577269,
+          "PertRake": 0.04004684928597972,
+          "Fingerprint_NN": 0.042399867871558965,
+          "CellFlow": 0.04845181237844281,
+          "ECFP4": 0.04585246293639407
+        }
+      }
+    },
+    "scaffold_disjoint_min3": {
+      "models": {
+        "Real_Ceiling": {
+          "n_queries_with_pos": 68,
+          "n_moas_with_pos": 21,
+          "query_mean_ap": 0.1986241695004544,
+          "moa_macro_ap": 0.19968346645603058
+        },
+        "ECFP4_Tanimoto": {
+          "n_queries_with_pos": 68,
+          "n_moas_with_pos": 21,
+          "query_mean_ap": 0.44432985174519135,
+          "moa_macro_ap": 0.4750481844035309
+        },
+        "PertRake": {
+          "n_queries_with_pos": 68,
+          "n_moas_with_pos": 21,
+          "query_mean_ap": 0.19688505877060664,
+          "moa_macro_ap": 0.19908656565513091
+        },
+        "CellFlow": {
+          "n_queries_with_pos": 68,
+          "n_moas_with_pos": 21,
+          "query_mean_ap": 0.19716134075132463,
+          "moa_macro_ap": 0.2027432939353701
+        },
+        "PRnet": {
+          "n_queries_with_pos": 68,
+          "n_moas_with_pos": 21,
+          "query_mean_ap": 0.16750581817351115,
+          "moa_macro_ap": 0.169196088406154
+        },
+        "STATE-ST": {
+          "n_queries_with_pos": 68,
+          "n_moas_with_pos": 21,
+          "query_mean_ap": 0.09614625525261228,
+          "moa_macro_ap": 0.10645038918249228
+        },
+        "Fingerprint-NN": {
+          "n_queries_with_pos": 68,
+          "n_moas_with_pos": 21,
+          "query_mean_ap": 0.20349890857671174,
+          "moa_macro_ap": 0.20840381892518833
+        },
+        "Protocol_Baseline": {
+          "n_queries_with_pos": 68,
+          "n_moas_with_pos": 21,
+          "query_mean_ap": 0.09093807769222644,
+          "moa_macro_ap": 0.0932211391124671
+        },
+        "Permuted_Null": {
+          "moa_macro_ap": 0.0899441664587183,
+          "sd": 0.017723889282333975
+        }
+      },
+      "per_moa_cmp": {}
+    }
+  }
+}

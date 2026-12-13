@@ -1,0 +1,161 @@
+{
+  "n_drugs": 30,
+  "n_lines": 6,
+  "n_factorial_cells": 1080,
+  "lines": [
+    "H4",
+    "HEC-1-A",
+    "LOX-IMVI",
+    "NCI-H1792",
+    "PANC-1",
+    "SW1417"
+  ],
+  "drugs": [
+    "AZD-7648",
+    "Alpelisib",
+    "Auranofin",
+    "BAY1125976",
+    "Belinostat",
+    "Brivudine",
+    "Digitoxin",
+    "Dinaciclib",
+    "Doxorubicin (hydrochloride)",
+    "ERK5-IN-2",
+    "EX229",
+    "Epirubicin (hydrochloride)",
+    "GSK1059615",
+    "HI-TOPK-032",
+    "Harringtonine",
+    "Homoharringtonine",
+    "Idarubicin (hydrochloride)",
+    "Ixazomib",
+    "Ixazomib citrate",
+    "NG25",
+    "Ouabain (Octahydrate)",
+    "PF-06260933",
+    "Panobinostat",
+    "Pralsetinib",
+    "Sapanisertib",
+    "TAK-733",
+    "c-Kit-IN-1",
+    "palbociclib",
+    "venetoclax",
+    "vincristine"
+  ],
+  "line_anchor_x_line_context": {
+    "Hallmark mean": {
+      "anchor_mean": 0.7016605994789802,
+      "anchor_sd": 0.029555083480085897,
+      "context_mean": 0.28326100573528784,
+      "context_sd": 0.028952998958304547,
+      "interaction_mean": 0.015078394785732151,
+      "interaction_sd": 0.0022012182588441996
+    },
+    "Cell-cycle S & G2/M": {
+      "anchor_mean": 0.4411238538501099,
+      "anchor_sd": 0.07827238857125463,
+      "context_mean": 0.3435758843056597,
+      "context_sd": 0.08791103083201722,
+      "interaction_mean": 0.21530026184423037,
+      "interaction_sd": 0.054548382213439085
+    },
+    "Hallmark dispersion (SD)": {
+      "anchor_mean": 0.4925499520384673,
+      "anchor_sd": 0.048346187424679686,
+      "context_mean": 0.41852419742142344,
+      "context_sd": 0.041930491499410395,
+      "interaction_mean": 0.08892585054010924,
+      "interaction_sd": 0.008628994151491197
+    },
+    "Centered PCA dispersion": {
+      "anchor_mean": 0.2021563814239634,
+      "anchor_sd": 0.024219698380922493,
+      "context_mean": 0.6009453886887154,
+      "context_sd": 0.02600934593110252,
+      "interaction_mean": 0.19689822988732122,
+      "interaction_sd": 0.00867233513137603
+    },
+    "Cell Shannon entropy": {
+      "anchor_mean": 0.16234138345008894,
+      "anchor_sd": 0.110500393391892,
+      "context_mean": 0.8156911296465251,
+      "context_sd": 0.10677276853755385,
+      "interaction_mean": 0.02196748690338562,
+      "interaction_sd": 0.007070539031022293
+    },
+    "Post-IPF zero fraction": {
+      "anchor_mean": 0.9292447015252342,
+      "anchor_sd": 0.03926091172512272,
+      "context_mean": 0.06491031631079329,
+      "context_sd": 0.037209842325026755,
+      "interaction_mean": 0.005844982163972526,
+      "interaction_sd": 0.0026433207864381305
+    },
+    "Poisson count sparsity": {
+      "anchor_mean": 0.02138961460147332,
+      "anchor_sd": 0.010921239572773323,
+      "context_mean": 0.955796909486948,
+      "context_sd": 0.014524351718120922,
+      "interaction_mean": 0.02281347591157819,
+      "interaction_sd": 0.008306171695737698
+    }
+  },
+  "drug_anchor_x_line_context": {
+    "Hallmark mean": {
+      "anchor_mean": 0.7452098358798676,
+      "anchor_sd": 0.022097333700296543,
+      "context_mean": 0.24069216060786133,
+      "context_sd": 0.02205755234356484,
+      "interaction_mean": 0.014098003512271222,
+      "interaction_sd": 0.0006103478477329189
+    },
+    "Cell-cycle S & G2/M": {
+      "anchor_mean": 0.3836633031871827,
+      "anchor_sd": 0.08028462315060116,
+      "context_mean": 0.3856001822947516,
+      "context_sd": 0.08308021949999468,
+      "interaction_mean": 0.23073651451806568,
+      "interaction_sd": 0.0821483757896172
+    },
+    "Hallmark dispersion (SD)": {
+      "anchor_mean": 0.4891108493425147,
+      "anchor_sd": 0.04350867037514752,
+      "context_mean": 0.4079419076916467,
+      "context_sd": 0.03486196618499822,
+      "interaction_mean": 0.10294724296583861,
+      "interaction_sd": 0.009267907411876074
+    },
+    "Centered PCA dispersion": {
+      "anchor_mean": 0.2838398290865249,
+      "anchor_sd": 0.019388699520837917,
+      "context_mean": 0.5160154217440868,
+      "context_sd": 0.014020611860711,
+      "interaction_mean": 0.20014474916938838,
+      "interaction_sd": 0.01056870694979659
+    },
+    "Cell Shannon entropy": {
+      "anchor_mean": 0.607883503848642,
+      "anchor_sd": 0.06678124331170932,
+      "context_mean": 0.38028162357988626,
+      "context_sd": 0.06408751439923867,
+      "interaction_mean": 0.011834872571471278,
+      "interaction_sd": 0.003070665813317359
+    },
+    "Post-IPF zero fraction": {
+      "anchor_mean": 0.8504138102101394,
+      "anchor_sd": 0.056517957953661026,
+      "context_mean": 0.1336566260953849,
+      "context_sd": 0.05204074946745555,
+      "interaction_mean": 0.015929563694475627,
+      "interaction_sd": 0.0045360133526115565
+    },
+    "Poisson count sparsity": {
+      "anchor_mean": 0.05141950857384626,
+      "anchor_sd": 0.008500643668402348,
+      "context_mean": 0.9219861349827653,
+      "context_sd": 0.009266981321943724,
+      "interaction_mean": 0.026594356443389117,
+      "interaction_sd": 0.0040382825145372095
+    }
+  }
+}

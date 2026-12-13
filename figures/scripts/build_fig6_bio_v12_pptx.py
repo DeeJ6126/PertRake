@@ -581,34 +581,9 @@ try {{
 
 
 def main():
-    all4 = json.loads((ROOT / "fig5_all4tasks_tf_hm_dose.json").read_text(encoding="utf-8"))
-    if all4.get("cellflow_training_seeds") != [42, 43, 44]:
-        raise ValueError(f"Expected 3-seed CellFlow provenance in fig5_all4tasks_tf_hm_dose.json, got {all4.get('cellflow_training_seeds')}")
-    cc = json.loads((ROOT / "fig6b_seed_summary.json").read_text(encoding="utf-8"))
-    kb = json.loads((ROOT / "fig5e_opentargets_reactome.json").read_text(encoding="utf-8"))
-    extras = json.loads((ROOT / "fig5_upgraded_extras.json").read_text(encoding="utf-8"))
-    retrieval = json.loads((NEW_FIGS / "fig6a_moa_retrieval_ci.json").read_text(encoding="utf-8-sig"))
-    addon = json.loads((NEW_FIGS / "addon_bundle_summary.json").read_text(encoding="utf-8-sig"))
+    from render_main_fig1_2_3_4_6_7 import build_fig6
 
-    prs = Presentation()
-    prs.slide_width, prs.slide_height = Inches(WIDTH), Inches(HEIGHT)
-    prs.core_properties.title = "PertRake | Figure 6 v14"
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
-    slide.background.fill.solid()
-    slide.background.fill.fore_color.rgb = rgb(WHITE)
-    slide.shapes.turbo_add_enabled = True
-
-    legend(slide)
-    panel_a(slide, retrieval, addon["exp3_scaffold"])
-    panel_b(slide, cc)
-    panel_c(slide, all4["tasks"])
-    panel_d(slide, extras["crossline_clustered"])
-    panel_e(slide, kb)
-    panel_f(slide, extras["sciplex3_4metrics_boot"])
-
-    prs.save(PPTX)
-    export_and_verify()
-    print(PPTX, PNG)
+    print(build_fig6(export_png=False))
 
 
 if __name__ == "__main__":

@@ -37,3 +37,21 @@ REFERENCE_BUNDLE = FIGURES / "source_data/reference"
 def reference_file(original):
     original = Path(original)
     return original if original.is_file() else REFERENCE_BUNDLE / original.name
+
+
+def pertrake_anchor_ckpt(seed: int) -> Path:
+    """Resolve canonical PertRake population anchor checkpoint per input-manifest.tsv."""
+    return OLD / f"Runs/pertrake_anchor/seed{int(seed)}/best.pt"
+
+
+def baseline_ckpt(model: str, seed: int) -> Path:
+    """Resolve canonical baseline checkpoint per input-manifest.tsv."""
+    prefixes = {
+        "prnet": "prnet",
+        "chemcpa": "chemcpa",
+        "chemcpa_v2": "chemcpa",
+        "perturbnet": "perturbnet",
+        "perturbnet_morgan": "perturbnet",
+        "state_st_6k": "state_st_6k",
+    }
+    return BASE / f"{prefixes[model]}_s{int(seed)}/best.pt"

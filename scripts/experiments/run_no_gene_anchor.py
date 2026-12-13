@@ -5,7 +5,8 @@ Replaces PertRake's learned Basal-Gated Population Anchor target pi_hat_pert wit
 locked Protocol Baseline mean (mean_effect_baseline.npy / 10000.0) while keeping the identical
 frozen HardMaskPathwayVAE DMSO positive support Q_0 and Calibrated Poisson-IPF readout.
 """
-import json
+import argparse
+import os
 import sys
 import time
 from pathlib import Path
@@ -14,25 +15,35 @@ import numpy as np
 import pandas as pd
 import torch
 
-ROOT = Path("/home/shy/PertRake")
+ROOT = Path(os.environ.get("CELLDRIFTING_ROOT", Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(ROOT))
 
 from celldrifting import GEN_DIR, write_json
 from celldrifting.evaluation.evaluate import evaluate_predictions
 from celldrifting.model.infer import CellDriftingPredictor, _evaluation_vae, _load_population_ensemble
 
-OUT_DIR = ROOT / "Runs" / "Fig4_pertrake"
-POP_CKPT = Path("/home/shy/CellDee/Runs/Fig4_ablation/pop_C3_fcfp4_only_seed42/best.pt")
-
 
 def main():
-    t0 = time.time()
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out_json = OUT_DIR / "test_no_gene_anchor.json"
-    out_raw = OUT_DIR / "no_gene_anchor_raw.parquet"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--pop-ckpt", type=Path, default=None,
+                        help="PertRake anchor checkpoint (default: <root>/Runs/pertrake_anchor/seed42/best.pt)")
+    parser.add_argument("--vae-ckpt", type=Path, default=None,
+                        help="PertRake VAE checkpoint (default: CELLDRIFTING_VAE_CKPT or <root>/Runs/pertrake_vae/seed42/best.pt)")
+    parser.add_argument("--out-dir", type=Path, default=None)
+    parser.add_argument("--device", default="cuda")
+    args = parser.parse_args()
 
-    device = torch.device("cuda")
-    directory = ROOT / GEN_DIR
+    t0 = time.time()
+    root = args.root.resolve()
+    out_dir = (args.out_dir or root / "Runs" / "ablation_no_gene_anchor").resolve()
+    pop_ckpt = (args.pop_ckpt or Path(os.environ.get("PERTRAKE_POP_CKPT", root / "Runs/pertrake_anchor/seed42/best.pt"))).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_json = out_dir / "test_no_gene_anchor.json"
+    out_raw = out_dir / "no_gene_anchor_raw.parquet"
+
+    device = torch.device(args.device)
+    directory = root / GEN_DIR
     ref = directory / "eval_reference" / "test_locked"
     manifest = pd.read_parquet(ref / "public_manifest.parquet").sort_values("local_idx")
     baseline_cp10k = np.load(ref / "mean_effect_baseline.npy", allow_pickle=False)
@@ -42,8 +53,8 @@ def main():
     assert np.allclose(row_sums, 10000.0, atol=1e-4), (row_sums.min(), row_sums.max())
 
     # Initialize exact PertRake predictor (VAE + DMSO libraries + IPF), then swap targets to Protocol Baseline
-    population = _load_population_ensemble(POP_CKPT, device)
-    vae = _evaluation_vae(ROOT, device)
+    population = _load_population_ensemble(pop_ckpt, device)
+    vae = _evaluation_vae(root, device, vae_ckpt=args.vae_ckpt)
     predictor = CellDriftingPredictor(
         directory, manifest, population, vae,
         device=device, split="test_locked",

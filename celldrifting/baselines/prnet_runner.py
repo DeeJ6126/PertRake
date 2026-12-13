@@ -317,7 +317,7 @@ def train_prnet(
 
 
 def eval_official_prnet(root=DEFAULT_ROOT, *, ckpt, out_native, out_poisson=None,
-                        split='validation', device='cuda', cond_batch=16):
+                        raw_out=None, split='validation', device='cuda', cond_batch=16):
     spec = resolve_eval_split(split)
     root = Path(root)
     gen = root / GEN_DIR
@@ -332,7 +332,7 @@ def eval_official_prnet(root=DEFAULT_ROOT, *, ckpt, out_native, out_poisson=None
     wrapper, meta = load_prnet_checkpoint(ckpt, device=device, root=root)
     predictor = PRnetOfficialPredictor(wrapper, manifest, dmso_store, drug_to_idx, torch.device(device),
                                        poisson_sensitivity=False, cond_batch=cond_batch)
-    report_native = evaluate_predictions(ref, predictor, scale='cp10k', batch_size=32)
+    report_native = evaluate_predictions(ref, predictor, scale='cp10k', batch_size=32, raw_out=raw_out)
     report_native['model_meta'] = dict(model='PRnet', split=spec['ref_name'], readout='native_gaussian',
                                        n_params=meta.get('n_params'),
                                        gpu_hours=meta.get('gpu_hours'), cells_drawn=meta.get('cells_drawn'))
@@ -372,6 +372,7 @@ def main(argv=None):
     ev.add_argument('--ckpt', type=Path, required=True)
     ev.add_argument('--out-native', type=Path, required=True)
     ev.add_argument('--out-poisson', type=Path)
+    ev.add_argument('--raw-out', type=Path)
     ev.add_argument('--split', choices=('validation', 'test_locked'), default='validation')
     ev.add_argument('--device', default='cuda')
     ev.add_argument('--cond-batch', type=int, default=16)
@@ -383,7 +384,7 @@ def main(argv=None):
                     lr=args.lr, eval_every=args.eval_every, seed=args.seed, device=args.device)
     else:
         eval_official_prnet(root=args.root, ckpt=args.ckpt, out_native=args.out_native,
-                            out_poisson=args.out_poisson, split=args.split,
+                            out_poisson=args.out_poisson, raw_out=args.raw_out, split=args.split,
                             device=args.device, cond_batch=args.cond_batch)
 
 

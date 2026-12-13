@@ -1,11 +1,11 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "celldrifting"
 version = "0.1.0"
-description = "PertRake: population-anchored prediction of single-cell perturbation responses (Pathway-VAE + Basal-Gated Population Anchor + Calibrated Poisson-IPF) and Full Tahoe-100M evaluation suite"
+description = "PertRake: Calibrated Poisson raking enables efficient single-cell perturbation prediction"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -25,8 +25,25 @@ chemistry = [
   "transformers>=4.40",
 ]
 baselines = [
+  "anndata>=0.10",
   "geomloss>=0.2.6",
   "lightning>=2.2",
+  "scanpy>=1.10",
+]
+external = [
+  "anndata>=0.10",
+  "h5py>=3.10",
+  "networkx>=3.0",
+  "rdkit>=2023.9",
+  "scanpy>=1.10",
+]
+figures = [
+  "matplotlib>=3.8",
+  "pandas>=2.0",
+  "pillow>=10.0",
+  "pyarrow>=14.0",
+  "python-pptx>=1.0",
+  "scipy>=1.10",
 ]
 dev = [
   "pytest>=8.0",

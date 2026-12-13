@@ -16,8 +16,6 @@ from pathlib import Path
 from statistics import mean
 from tempfile import TemporaryDirectory
 
-import pythoncom
-import win32com.client
 from PIL import ImageFont
 from pptx import Presentation
 from pptx.dml.color import RGBColor
@@ -75,9 +73,15 @@ def scale(lo, hi, start, end):
 
 @lru_cache(None)
 def face(size, bold):
-    filename = "arialbd.ttf" if bold else "arial.ttf"
-    directory = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
-    return ImageFont.truetype(str(directory / filename), round(size * 32))
+    candidates = [
+        Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts" / ("arialbd.ttf" if bold else "arial.ttf"),
+        Path("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+    ]
+    for path in candidates:
+        if path.is_file():
+            return ImageFont.truetype(str(path), round(size * 32))
+    return ImageFont.load_default()
 
 
 def text_width(value, size=BODY, bold=False):
@@ -186,8 +190,8 @@ C_DRAW_ORDER = ("real", "state_st_6k", "prnet", "pertrake",
                 "chemcpa_v2", "perturbnet_morgan", "no_post_ipf")
 
 ARMS_D = (
-    Style("hardmask", "HardMask (n = 3)", TEAL, OVAL, TEAL, bold=True),
-    Style("dense", "Dense (n = 3)", SLATE, OVAL, SLATE),
+    Style("bioc3", "PertRake VAE (n = 3)", TEAL, OVAL, TEAL, bold=True),
+    Style("dense", "Dense VAE (n = 3)", SLATE, OVAL, SLATE),
 )
 
 
@@ -619,11 +623,11 @@ def panel_d(c, data):
 
     specs = (
         (7.45, 9.25, "Basal DMSO\ncSWD (↓)", ("basal_cswd",),
-         (.030, .048), (.032, .038, .044)),
+         (.044, .052), (.045, .048, .051)),
         (9.34, 11.14, "Basal NMF\nco-expr MAE (↓)", ("basal_nm_mae",),
-         (.040, .045), (.041, .043, .045)),
+         (.041, .046), (.042, .044, .046)),
         (11.23, 13.17, "Downstream\ncSWD (↓)", ("down_cswd_q1", "down_cswd_q5"),
-         (.055, .072), (.056, .064, .072)),
+         (.058, .072), (.060, .065, .070)),
     )
 
     for left, right, title, metrics, (lo, hi), ticks in specs:
@@ -661,7 +665,7 @@ def panel_d(c, data):
                             f"{ident} | {row.get('tag', k + 1)} | {value:.12g}",
                             edge=WHITE, edge_pt=.45)
                 if not paired:
-                    arm_name = ("HardMask", "Dense")[arm_index]
+                    arm_name = ("PertRake", "Dense")[arm_index]
                     w = text_width(arm_name, BODY, style.bold) + .035
                     c.text(arm_name, xc - w / 2, 10.63, w, .22, bold=style.bold,
                            color=style.color, align=CENTER)
@@ -696,6 +700,9 @@ def powerpoint_labels(shapes):
 
 
 def export_and_verify(pptx_path, png_path, expected_labels):
+    import pythoncom
+    import win32com.client
+
     pythoncom.CoInitialize()
     app = presentation = None
     owned_app = False
@@ -733,30 +740,9 @@ def export_and_verify(pptx_path, png_path, expected_labels):
 
 
 def main():
-    a = load("fig4a_cluster_bootstrap.json")
-    b = load("fig4b_full_4task_summary.json")
-    c_base = load("pertrake_fig4c_3x3.json")
-    c_extra = load("fig4c_all_baselines.json")
-    d = load(Path("pertrake_new_figs") / "exp2_vae_bio_referee_summary.json")
+    from render_main_fig1_2_3_4_6_7 import build_fig4
 
-    prs = Presentation()
-    prs.slide_width, prs.slide_height = Inches(WIDTH), Inches(HEIGHT)
-    prs.core_properties.title = "PertRake | Figure 4 v10"
-    prs.core_properties.subject = "Ablations, distribution fidelity and Stage-0 VAE comparison"
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
-    slide.background.fill.solid()
-    slide.background.fill.fore_color.rgb = rgb(WHITE)
-    slide.shapes.turbo_add_enabled = True
-
-    canvas = Canvas(slide)
-    panel_a(canvas, a)
-    panel_b(canvas, b)
-    panel_c(canvas, c_base, c_extra)
-    panel_d(canvas, d)
-    canvas.verify()
-    prs.save(str(OUTPUT))
-    export_and_verify(OUTPUT, PNG, len(canvas.labels))
-    print(OUTPUT, PNG)
+    print(build_fig4(export_png=False))
 
 
 if __name__ == "__main__":

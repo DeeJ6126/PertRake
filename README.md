@@ -1,181 +1,255 @@
-# PertRake — Single-Cell Chemical Perturbation Prediction on Full Tahoe-100M
+# PertRake
 
-> **Naming Notice**: The previous project name **`CellDrifting`** has been retired following the 2026-12-02 Occam's Razor architecture freeze (Stage 2 Drifting, `Pathway-FiLM`, Route B/C kernel prior, and pretrained chemical LMs in 7-View were removed). The frozen simplified framework is officially named **PertRake** (*Perturbation + Raking*: population-anchored prediction of single-cell perturbation responses). The Python import package name `celldrifting` is temporarily retained in this commit for backward-compatible checkpoint/test stability and will be aliased/migrated cleanly in a dedicated package-rename pass.  
-> **Legacy Archive**: Complete design docs, code snapshots, benchmark/ablation logs, and v1 figures of the superseded `CellDrifting` (Drifting + 7-View) design are archived separately in [`archive_v1_celldrifting_drifting_7view/`](archive_v1_celldrifting_drifting_7view/ARCHIVE_README.md) (strictly separated from the earlier `旧项目/` archive).
+**PertRake: Calibrated Poisson raking enables efficient single-cell perturbation prediction**
 
-**PertRake** is a decoupled, zero-external-pretraining framework for predicting single-cell transcriptional responses to small-molecule chemical perturbations from matched DMSO controls, pure RDKit molecular fingerprints (`ecfp4_count`, 2,048-d `log1p`-standardized counts), and dose, evaluated on the **Full Tahoe-100M** benchmark (14 plates, 48 cell lines, 353 drug parent groups, 3 doses: `0.05 / 0.5 / 5.0 μM`, 14,000 genes).
+[![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
+
+**PertRake** decouples single-cell chemical perturbation prediction into two stages linked by an explicit population target on a 14,000-gene axis: a neural **Basal-Gated Population Anchor** predicts expected post-treatment gene proportions in aggregated population space, a control-only **PertRake VAE** maps matched DMSO control cells onto smooth strictly positive baseline proportions, and a parameter-free **Calibrated Poisson-IPF** readout aligns those cells to the target proportions while drawing empirical control library sizes to recover droplet scRNA-seq overdispersion.
 
 ---
 
-## Frozen Simplified Architecture (`Pure RDKit ECFP4-count Option 0`)
+## Architecture Overview
 
-- **100% Zero External Pretrained Models** — matched RDKit molecular input class with all 5 benchmark baselines (baselines use 1,024-bit binary FCFP4/Morgan RDKit fingerprints; our model uses 2,048-d `log1p` ECFP4-count RDKit fingerprints — zero external chemical LMs).
-- **Total Parameters (documented full spec)**: `55.2M` (`40.24M` frozen Pathway-VAE + `14.96M` training / `13.35M` inference-active Population Anchor [`14,958,292` / `13,347,028`] + `0` learnable readout parameters).
+PertRake requires no external pretrained chemical language models and uses only standard 2D RDKit `ecfp4_count` fingerprints (2,048-d `log1p`-standardized), dose, and matched DMSO control cells (`22.36M` stored parameters; `20.75M` inference-active excluding the `1.61M` training-only anchor latent head, or `20.22M` when also excluding the `0.53M` VAE log-variance head during deterministic mean encoding; `2.56 ms` cached / `3.46–4.18 ms` cold-start per 256-cell × 14,000-gene condition on a single NVIDIA A800 GPU).
 
-| Core Module | Code Location | Parameters | Role & Empirical Justification |
+| Module | Code Location | Parameters | Role |
 | :--- | :--- | :---: | :--- |
-| **1. Pathway-Structured VAE (`HardMaskPathwayVAE`)** | `celldrifting.vae` | `40.24M` (frozen, DMSO-only) | 768 Reactome hard-masked pathways + 256 residual dims (`Dense2048_D512`). Supplies strictly positive, low-noise single-cell DMSO proportions so genes observed as zero in raw DMSO (`94.5%` exact zeros) retain support under multiplicative scaling; on single-seed 7-View `test_locked combo` Top-50 strongest perturbations, `Raw X_ctrl + IPF` degraded SWD by `+38%` vs `VAE + Drift OFF + Poisson-IPF` (low tertile unchanged: `0.10895` vs `0.10825`). On `validation` VAE mask ablation (`fig4d_vae_ablation.json`), equivalent to `RandomMask` within preset bounds (and better `pert_swd_64d -0.0351`), better `pert_nll (-0.0097)` & `pert_top50_deg_rmse (-0.0306)` than `Unmasked Dense` (`pert_swd_64d +0.0117` worse); autoencoder pathway-shift fidelity `pw_shift_r = 0.9871` (target-pathway AUROC `0.554`). |
-| **2. Basal-Gated Population Anchor (`StructuredPopResponseNet`)** | `celldrifting.model.pop_head` | `13.35M` infer (`14.96M` train) | Predicts perturbed 14,000-gene population means from DMSO summaries, pure RDKit `ecfp4_count` (2,048-d, `normalize_drug_views=True`), monotonic dose-program gate + biphasic residual, low-rank gene head (`main_rank=256, res_rank=128, cell_rank=64, drug_only_rank=64`), and **3-scalar `AsymmetricBasalGate`** (`new_line +1.27` pts on the 7-View 3-seed base; matched ECFP4-count ablation reduced the new-line score from 68.25 to 66.86 when the gate was removed). Retains a `1.61M` training-time auxiliary `delta_z` head bypassed via `predict_mean()` during Option 0 inference. |
-| **3. Calibrated `Poisson-IPF` Readout** | `celldrifting.model.infer` (`ipf_balance`) | `0` learnable | 4-step truncated pre-Poisson IPF (alternating scaling targeting KL projection) → DMSO-only library-size Poisson draw (`r = 0.9993` gene mean–variance) → 4-step post-Poisson IPF (reduces finite-sample Poisson mean drift; last step enforces exact row simplex closure and approximate column-mean fit). Outputs **calibrated single-cell expression profiles** on the 14,000-gene CP10K simplex (not raw integer UMI counts). *(v1 7-View A800 end-to-end single-condition latency without Drifting: `5.48 ms` mean / `3.83 ms` median; frozen `ECFP4-count` timing to be re-measured directly.)* |
+| **1. PertRake VAE** (`HardMaskPathwayVAE`) | `celldrifting.vae.hardmask_model` | `7.40M` (`7,400,671`) | Control-only pathway-and-residual VAE trained on DMSO cells (factorized encoder `14,000 → 256 → 1,024 → 512`, 768 sparse Reactome + MSigDB C3 modules covering 107,855 edges across 9,002 genes shipped in `Runs/pertrake_mask_768/`, plus 256 residual latents with `256 → 128 → 14,000` residual decoder). Outputs smooth strictly positive baseline proportions $Q_0 > 0$. |
+| **2. Basal-Gated Population Anchor** (`StructuredPopResponseNet`) | `celldrifting.model.pop_head` | `14.96M` stored / `13.35M` active (`14,958,292` / `13,347,028`) | Fuses RDKit `ecfp4_count` fingerprints, matched DMSO pool statistics, and dose features with a monotonic-plus-biphasic dose gate, four low-rank gene branches, and a 3-scalar `AsymmetricBasalGate` to predict target gene proportions $\hat{\pi}_{\text{pert}}$. Skips the `1.61M` training-only latent shift head at inference via `predict_mean()`. |
+| **3. Calibrated Poisson-IPF Readout** (`ipf_balance` + Poisson draw) | `celldrifting.model.infer` | `0` learnable | Fixed `[4, 4]` schedule selected on all 5,762 validation *New line* conditions: 4 pre-Poisson iterative proportional fitting (IPF) steps → Poisson count sampling with empirical matched-DMSO library sizes $L_i$ → 4 post-Poisson IPF steps and CP10K scaling. |
 
-### Clearly Separated Ablated / Superseded Modules (`celldrifting.model.ablations`)
+> **Package naming note**: The Python import package name `celldrifting` is preserved for checkpoint and test-suite compatibility. Historical exploratory modules (Stage 2 Drifting, Pathway-FiLM, and Route B/C kernel priors) are isolated in `celldrifting.model.ablations` and are not imported by default training or inference.
 
-Retained solely for **Fig. 4 ablation reproducibility** and legacy checkpoint loading — **NOT imported by default training or inference**:
-- `drifting_net.py` / `train_drifting.py` (`8.13M`): v1 Stage 2 Drifting (`+0.007` overall over 7-View Option 0; 7/8 mean metrics differ by `≤ 1e-5`).
-- `pathway_film.py` (`2.36M`): Route B `B1a/B1b` Pathway-FiLM (`+0.037` overall over 7-View Option 0; 7/8 mean metrics differ by `≤ 1e-5`; `macro SWD -0.97%`, `combo SWD -1.89%`; archived end-to-end probe runner in `archive_v1_celldrifting_drifting_7view/code_snapshot/remote_probes/`).
-- `drug_kernel.py`, `route_b_pop.py`, `route_c_pop.py`: Multi-view kernel ridge prior and Route B/C population heads.
-- `7-View` features (`ChemBERTa-MTR`, `ChemBERTa-MLM`, `MolFormer`): Retired to eliminate all external pretrained chemical LMs and match the RDKit input class of all baselines. *(Transparent disclosure: on 3-seed **7-metric** double-cluster bootstrap `7-View − ECFP4-count`, 7-View had small positive non-zero CIs on `new_drug` `+0.421 [+0.017, +0.798]` and `combo` `+0.091 [+0.035, +0.155]`, crossed 0 on `double_new` `+0.113 [-0.223, +0.417]`, and trailed pure `ECFP4-count` on 3/3 seeds for `new_line` `-0.107 [-0.286, +0.063]`; matched 8-metric difference with Drifting ON was `63.378 − 63.302 = +0.076`. Full details in [`archive_v1_celldrifting_drifting_7view/scores/V1_BENCHMARK_AND_ABLATION_SCORES.md`](archive_v1_celldrifting_drifting_7view/scores/V1_BENCHMARK_AND_ABLATION_SCORES.md).)*
+---
+
+## Benchmark Summary
+
+### 1. Tahoe-100M Dual-Axis Holdout Benchmark (13,630 Test Conditions)
+
+Filtered cohort: 92.3M treated cells across 48 cancer cell lines (13 organs), 353 deduplicated drug parents, and 3 doses (`0.05`, `0.5`, `5.0 µM`), split disjointly along both cell-line (`36 / 6 / 6`) and drug-parent (`265 / 44 / 44`) axes (29,726 training conditions; 13,630 test conditions). Learned models aggregate 3 training seeds (`42, 43, 44`) × 3 independent 256-cell draws (`71042, 71043, 71044`). Full 8-metric scores and 2,000-resample paired cluster bootstrap 95% confidence intervals (two-way cell-line × drug-parent resampling on *Combo*, *New line*, and *Double new*; drug-parent cluster resampling holding the 36 seen cell lines fixed on *New drug*) are provided in [Supplementary_Table_1_Tahoe100M_Full_Benchmark.csv](figures/supplementary/Supplementary_Table_1_Tahoe100M_Full_Benchmark.csv).
+
+| Model | Params | A800 Latency (ms) | Overall (0–100) | *Combo* | *New line* | *New drug* | *Double new* |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **PertRake** | **22.36M (20.75M active)** | **2.56 / 3.46–4.18** | **63.62 ± 0.05** | **73.17** | **68.88** | **56.51** | **55.93** |
+| Linear Ridge + $Q_0$ + IPF *(ablation)* | — | — | 58.99 | 66.03 | 61.16 | 55.16 | 53.60 |
+| Fingerprint-NN | 0 | — | 52.79 | 57.74 | 57.41 | 48.00 | 48.01 |
+| CellFlow | 35.35M | 63.63 | 52.68 ± 0.01 | 56.71 | 55.34 | 49.48 | 49.20 |
+| Protocol Baseline | 0 | — | 52.41 | 55.25 | 50.25 | 53.41 | 50.75 |
+| PerturbNet–Morgan *(seen lines only)* | 12.82M | 12.19 | — | 56.35 | — | 49.36 | — |
+| PRnet | 10.99M | 10.75 | 48.83 ± 0.06 | 53.33 | 49.28 | 47.70 | 45.00 |
+| chemCPA *(seen lines only)* | 11.50M | 10.02 | — | 50.56 | — | 48.04 | — |
+| STATE-ST (6k steps) | 45.68M | 11.04 | 44.24 ± 0.07 | 45.77 | 44.88 | 43.55 | 42.77 |
+
+*Even replacing PertRake's neural anchor with linear ridge regression (`58.99`) surpasses every tested end-to-end deep baseline across all four tasks (see `figures/source_data/extended_data/ed2_linear_ridge_test_locked.json`).*
+
+### 2. Independent External Dataset Retraining (2,000 Training HVGs Each)
+
+| Dataset | Platform & System | Task | PertRake SWD (↓) | PertRake DEG RMSE (↓) | Source Data |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| **sci-Plex3** | 3' sci-RNA-seq cancer lines | *New drug* (`n = 108`) | `0.299` | `1.088` | [fig6fgh_task_metrics.csv](figures/source_data/fig6_external_3x3/fig6fgh_task_metrics.csv) |
+| **OP3** | 10x primary human PBMC | *New drug* (`n = 379`) | `0.316` | `0.840` | [fig6fgh_task_metrics.csv](figures/source_data/fig6_external_3x3/fig6fgh_task_metrics.csv) |
+| **MIX-Seq** | 10x multiplexed cancer lines (20 unseen lines) | *New line* (`n = 118`) | `0.245` | `0.440` (`Line Spec r = 0.268`) | [fig6fgh_task_metrics.csv](figures/source_data/fig6_external_3x3/fig6fgh_task_metrics.csv) |
+
+---
+
+## Installation & Platform Requirements
+
+- **Unit tests and figure reproduction**: Python 3.10+ on Linux, macOS, or Windows (tested on Python 3.10 Linux and Python 3.13 Windows).
+- **Full Tahoe-100M training and benchmarking**: Linux + CUDA GPU (tested with PyTorch 2.7.0 / CUDA 12.6 on NVIDIA A800 80 GB; see [pytorch-linux.freeze.txt](figures/reproduction/pytorch-linux.freeze.txt)). CellFlow uses a separate JAX environment ([cellflow-linux.freeze.txt](figures/reproduction/cellflow-linux.freeze.txt)).
+
+```bash
+git clone https://github.com/DeeJ6126/PertRake.git
+cd PertRake
+pip install -e ".[dev]"
+
+# Optional extras by workflow:
+# pip install -e ".[chemistry]"    # RDKit ECFP4 featurization
+# pip install -e ".[figures]"      # Reproducing Main Figs. 1–7 & Extended Data Figs. 1–8
+# pip install -e ".[external]"     # External sci-Plex3 / OP3 / MIX-Seq & scaling-split scripts
+# pip install -e ".[baselines]"    # PyTorch neural baseline comparators
+```
+
+Set the workspace data root and canonical PertRake VAE checkpoint (or pass `--root` and `--vae-ckpt` explicitly):
+
+```bash
+export CELLDRIFTING_ROOT="/path/to/tahoe_workspace"
+export CELLDRIFTING_VAE_CKPT="${CELLDRIFTING_ROOT}/Runs/pertrake_vae/seed42/best.pt"
+```
+
+---
+
+## End-to-End Reproduction Pipeline (Tahoe-100M)
+
+The repository ships the frozen Tahoe-100M dual-axis split manifests (`Runs/Tahoe_full_axis_split_20261121/`), canonical drug-parent tables (`Runs/Tahoe_full_drug_identity_20261121/`), fixed 14,000-gene axis (`Runs/Tahoe_full_features_20261121/gene_axis_14000.csv`), and exact 768-module Reactome + MSigDB C3 sparse decoder mask (`Runs/pertrake_mask_768/`, SHA-256 `f29a1476017f98cd3d9729ba16ed857ce59eab84db796dd8102aadcec88f83f3`). If `CELLDRIFTING_ROOT` points to a separate storage directory outside this repository clone, first copy or symlink those four `Runs/` subdirectories into `${CELLDRIFTING_ROOT}/Runs/`.
+
+### 1. Download Raw Tahoe-100M & Build Cohort, DMSO Shards, Features, and PCA
+
+```bash
+# 1a. Download pinned Tahoe-100M 3,388 expression shards AND RawData/Tahoe/metadata/obs_metadata.parquet
+CELLDRIFTING_ROOT="${CELLDRIFTING_ROOT}" bash scripts/download_tahoe_full.sh
+
+# 1b. Derive plate_counts.csv from obs_metadata.parquet and shard train/val/test DMSO CSR pools
+python -m celldrifting.vae.prepare_inputs --root "${CELLDRIFTING_ROOT}" --build-plate-counts
+python -m celldrifting.vae.prepare_inputs --root "${CELLDRIFTING_ROOT}" --workers 8
+python -m celldrifting.vae.prepare_inputs --root "${CELLDRIFTING_ROOT}" --test --workers 8
+
+# 1c. Build indexed perturbation cohort, RDKit ECFP4-count drug features, and 64D training PCA
+python -m celldrifting.data.cohort --root "${CELLDRIFTING_ROOT}" --workers 16
+python -m celldrifting.data.drug_features --root "${CELLDRIFTING_ROOT}" --extract-rdkit
+python -m celldrifting.data.fit_pca --root "${CELLDRIFTING_ROOT}" --workers 8
+```
+
+### 2. Train Control-Only PertRake VAE (`7.40M`), Encode Latents & Build Training Summaries
+
+The exact 768-module mask is shipped in `Runs/pertrake_mask_768/`. It can also be rebuilt bit-for-bit alongside 5 Maslov–Sneppen degree-matched random masks from the pinned 2,855-pathway Reactome GMT shipped in `Reference/ReactomePathways.gmt` and MSigDB v2024.1.Hs `c3.tft.v2024.1.Hs.symbols.gmt`:
+
+```bash
+python scripts/build_pertrake_mask.py \
+    --genes-csv Runs/Tahoe_full_features_20261121/gene_axis_14000.csv \
+    --reactome-gmt Reference/ReactomePathways.gmt \
+    --msigdb-c3-gmt /path/to/c3.tft.v2024.1.Hs.symbols.gmt \
+    --out-dir Runs/pertrake_masks \
+    --verify-paper-counts
+```
+
+```bash
+# 2a. Train control-only PertRake VAE across seeds 42, 43, 44 (pass --arm dense for the 7.39M Dense VAE ablation)
+for seed in 42 43 44; do
+  python scripts/train_pertrake_vae.py \
+      --root "${CELLDRIFTING_ROOT}" \
+      --arm pertrake \
+      --mask-dir "${CELLDRIFTING_ROOT}/Runs/pertrake_mask_768" \
+      --out-dir "${CELLDRIFTING_ROOT}/Runs/pertrake_vae/seed${seed}" \
+      --seed "${seed}"
+done
+
+# 2b. Encode DMSO splits and Option-C perturbation cohort into ProcessedData/tahoe_full_gen/latents_pertrake_vae
+python -m celldrifting.data.encode --root "${CELLDRIFTING_ROOT}" --checkpoint "${CELLDRIFTING_VAE_CKPT}" --all
+
+# 2c. Build official validation & locked-test references (consumes eval_reference/pca_64.npz)
+python -m celldrifting.evaluation.build_reference --root "${CELLDRIFTING_ROOT}" --split validation --workers 8
+python -m celldrifting.evaluation.build_reference --root "${CELLDRIFTING_ROOT}" --split test_locked --workers 8
+
+# 2d. Build cached training summaries & DMSO library distributions (passing pca_64.npz for dmso_pca64.npy)
+python -m celldrifting.data.build_train_summaries \
+    --root "${CELLDRIFTING_ROOT}" \
+    --mode all \
+    --pca-path "${CELLDRIFTING_ROOT}/ProcessedData/tahoe_full_gen/eval_reference/pca_64.npz" \
+    --workers 8
+```
+
+### 3. Train Basal-Gated Population Anchor & Evaluate with `[4, 4]` Calibrated Poisson-IPF
+
+```bash
+for seed in 42 43 44; do
+  CELLDRIFTING_ROOT="${CELLDRIFTING_ROOT}" CELLDRIFTING_VAE_CKPT="${CELLDRIFTING_VAE_CKPT}" \
+    bash scripts/run_simplified_train_eval.sh --split test_locked --seed "${seed}"
+done
+```
+
+### 4. Validation-Set 7 × 7 `[k_pre, k_post]` Raking Convergence Scan (Fig. 5a)
+
+```bash
+for seed in 42 43 44; do
+  python scripts/run_fig5a_validation_grid.py score \
+      --root "${CELLDRIFTING_ROOT}" \
+      --vae-ckpt "${CELLDRIFTING_VAE_CKPT}" \
+      --pop-ckpt "${CELLDRIFTING_ROOT}/Runs/pertrake_anchor/seed${seed}/best.pt" \
+      --train-seed "${seed}" \
+      --out "${CELLDRIFTING_ROOT}/Runs/fig5a_validation_7x7"
+done
+python scripts/run_fig5a_validation_grid.py combine \
+    --root "${CELLDRIFTING_ROOT}" \
+    --out "${CELLDRIFTING_ROOT}/Runs/fig5a_validation_7x7"
+```
+
+### 5. Data Scaling (Fig. 2d), External Benchmarks (Fig. 6f–h), & Cluster Bootstrap
+
+```bash
+# Tahoe-100M nested data scaling (uses bundled figures/reproduction/scaling_combo_001_pairs.csv for exact
+# combo_001 reproducibility; pass PYTHONHASHSEED=42 if recomputing via NetworkX; matched_line retrains
+# a 7.40M VAE + anchor per cell-line subset; CellFlow scaling runs separately in its JAX environment)
+PYTHONHASHSEED=42 python scripts/run_data_scaling.py --mode prepare_splits --root "${CELLDRIFTING_ROOT}"
+python scripts/run_data_scaling.py --mode matched_line --root "${CELLDRIFTING_ROOT}"
+python scripts/run_data_scaling.py --mode drug_combo --root "${CELLDRIFTING_ROOT}"
+
+# Independent 3x3 external benchmarks (see scripts/external_benchmark/README.md for cohort & expression/PCA prep;
+# uses the pinned 2,855-pathway Reference/ReactomePathways.gmt + MSigDB v2024.1.Hs c3.tft.v2024.1.Hs.symbols.gmt)
+python scripts/external_benchmark/run_external_pertrake.py \
+    --dataset all --data-root /path/to/external_data --out-dir "${CELLDRIFTING_ROOT}/Runs/external_pertrake" \
+    --reactome-gmt Reference/ReactomePathways.gmt \
+    --c3-tft-gmt /path/to/c3.tft.v2024.1.Hs.symbols.gmt
+
+# Populate Runs/benchmark_raw_parquets/ for all 8 models before running cluster bootstrap:
+RAW_DIR="${CELLDRIFTING_ROOT}/Runs/benchmark_raw_parquets"
+mkdir -p "${RAW_DIR}"
+# 1) PertRake seeds 42, 43, 44 (from Step 3 outputs):
+for seed in 42 43 44; do
+  cp "${CELLDRIFTING_ROOT}/Runs/pertrake_anchor/seed${seed}/official_test_locked_v2_poisson_ipf_raw.parquet" \
+     "${RAW_DIR}/pertrake_s${seed}_raw.parquet"
+done
+# 2) Protocol Baseline, Fingerprint-NN, PRnet, chemCPA, PerturbNet-Morgan, and STATE-ST 6k/96k:
+CELLDRIFTING_ROOT="${CELLDRIFTING_ROOT}" bash scripts/run_baselines_eval.sh --split test_locked --raw-dir "${RAW_DIR}"
+# 3) CellFlow seeds 42, 43, 44 (exported from the separate JAX environment as prediction dirs and scored via):
+#    python -m celldrifting.evaluation.evaluate --reference-dir "${CELLDRIFTING_ROOT}/ProcessedData/tahoe_full_gen/eval_reference/test_locked" \
+#      --prediction-dir /path/to/cellflow_s${seed}_preds --scale cp10k --raw-out "${RAW_DIR}/cellflow_s${seed}_raw.parquet"
+
+# Multi-seed Tahoe-100M paired cluster bootstrap (2,000 resamples) + locked summary + Supplementary Table 1
+python scripts/experiments/compute_pertrake_fig2_bootstrap.py \
+    --raw-dir "${RAW_DIR}" \
+    --state96-json "${CELLDRIFTING_ROOT}/Runs/Baselines_3seed/state_st_96k_s42/official_test_v2_native.json" \
+    --supp-table-csv "${CELLDRIFTING_ROOT}/Runs/bootstrap_summary/Supplementary_Table_1_Tahoe100M_Full_Benchmark.csv" \
+    --out-dir "${CELLDRIFTING_ROOT}/Runs/bootstrap_summary"
+```
+
+### 6. Baseline Comparators, Figure Reproduction, & Unit Tests
+
+Pinned upstream commit hashes for all five deep baselines (`CellFlow`, `PerturbNet`, `PRnet`, `chemCPA`, `STATE`) are recorded in [figures/reproduction/upstream-revisions.tsv](figures/reproduction/upstream-revisions.tsv). PyTorch baseline training and evaluation commands (including `--raw-out`) are documented in [celldrifting/baselines/README.md](celldrifting/baselines/README.md); once checkpoints are trained under `Runs/Baselines_3seed/`, evaluate them directly via the per-model runners or `scripts/run_baselines_eval.sh` (CellFlow is trained and evaluated separately in the JAX environment documented in [figures/reproduction/cellflow-linux.freeze.txt](figures/reproduction/cellflow-linux.freeze.txt)).
+
+```bash
+# Reproduce all 7 Main Figures and all 8 Extended Data Figures read-only from figures/source_data/
+python figures/scripts/render_all_figures.py --out-dir figures/rendered
+
+# Run the complete unit, exact parameter-count, mask-integrity, and anti-leakage test suite
+pytest -v tests/
+```
 
 ---
 
 ## Repository Layout
 
 ```text
-SRTP/
-├── README.md                                 # Active simplified architecture overview & commands
+PertRake/
+├── README.md
+├── LICENSE                                  # MIT License
 ├── pyproject.toml
-├── celldrifting/                             # PertRake codebase (import path temporarily retained as celldrifting)
-│   ├── __init__.py                           # Root path resolution (CELLDRIFTING_ROOT), atomic IO
-│   ├── data/                                 # Tahoe parent/axis splits, cohort indexing, raw reader, latent store, RDKit features, PCA, VAE encoding
-│   ├── vae/                                  # Pathway-Structured VAE (HardMaskPathwayVAE), gene selection & DMSO evaluation
-│   ├── model/                                # ACTIVE CORE ONLY:
-│   │   ├── __init__.py                       #   ipf_balance, compute_effect_cp10k, load_frozen_vae
-│   │   ├── pop_head.py                       #   StructuredPopResponseNet + AsymmetricBasalGate + predict_mean()
-│   │   ├── train_pop.py                      #   Population Anchor trainer (defaults to audited frozen route_a config)
-│   │   ├── infer.py                          #   Calibrated Poisson-IPF single-cell inference (skips delta_z; no Drifting needed)
-│   │   └── ablations/                        # ABLATED / LEGACY v1 MODULES (Fig. 4 & legacy checkpoints only):
-│   │       ├── README.md                     #   Summary of every retired module and exact 3-seed ablation rationale
-│   │       ├── drifting_net.py               #   [ABLATED] Stage 2 AnchoredDriftingNet
-│   │       ├── train_drifting.py             #   [ABLATED] Stage 2 Drifting trainer
-│   │       ├── pathway_film.py               #   [ABLATED] B1a/B1b PathwayFiLMModulator
-│   │       ├── drug_kernel.py                #   [ABLATED] Multi-view kernel ridge prior
-│   │       ├── route_b_pop.py                #   [ABLATED] Route B KernelHybridPopNet
-│   │       └── route_c_pop.py                #   [ABLATED] Route C UnifiedCellDriftingPopNet
-│   ├── evaluation/                           # Locked Protocol v2-2a evaluator (4 equal-weight tasks, 3 sampling seeds, 8 metrics)
-│   └── baselines/                            # All 5 RDKit baseline runners + anti-leakage DMSO data stream (--split validation|test_locked)
-├── scripts/                                  # Portable CLI entrypoints (run_simplified_train_eval.sh, run_celldrifting_eval.sh, run_baselines_eval.sh, ...)
-├── tests/                                    # Unit, simplified-core isolation/parameter-count, checkpoint-portability, and anti-leakage pytest suite
-├── docs/                                     # Updated architecture & handover documentation
-├── figures/                                  # Manuscript plan & figure source scripts (see figures/reproduction/README.md)
-├── archive_v1_celldrifting_drifting_7view/   # Local archive of superseded v1 CellDrifting (Drifting + 7-View) docs, code, scores & v1 figures
-└── 旧项目/                                    # Separate historical archive of pre-Full-Tahoe (2026-10~11) early 6-line exploration (untouched)
+├── celldrifting/                            # Core PertRake Python package
+│   ├── data/                                # Dual-axis splits, cohort indexing, raw reader, latent store, RDKit ECFP4, PCA, encoding
+│   ├── vae/                                 # PertRake VAE (HardMaskPathwayVAE), parameter-matched UnmaskedDenseVAE, shard prep
+│   ├── model/                               # Active core: pop_head.py, train_pop.py, infer.py, ipf_balance
+│   │   └── ablations/                       # Isolated legacy modules (Stage 2 Drifting, Pathway-FiLM, Route B/C)
+│   ├── evaluation/                          # Official dual-axis evaluator (8 metrics, 4 equal-weight tasks, 3 draws)
+│   └── baselines/                           # Unified wrappers for CellFlow, PerturbNet-Morgan, PRnet, chemCPA, STATE-ST, Fingerprint-NN
+├── scripts/                                 # Training, validation-grid, data-scaling, bootstrap, and external-benchmark scripts
+├── tests/                                   # Unit, exact parameter-count, mask-SHA, isolation, and anti-leakage pytest suite
+├── figures/
+│   ├── reproduction/                        # Reproduction guide, pinned upstream commits, input manifest, environment freezes
+│   ├── source_data/                         # Compact JSON/CSV/Parquet source data for Main Figs. 1–7 and Extended Data Figs. 1–8
+│   ├── supplementary/                       # Supplementary Table 1 full benchmark CSV
+│   └── scripts/                             # Read-only figure renderers (render_all_figures.py) and aggregation scripts
+├── Runs/                                    # Shipped 768-module sparse mask (pertrake_mask_768/) & frozen Tahoe-100M split/gene manifests
+└── docs/                                    # Architecture, preprocessing, and evaluation documentation
 ```
 
 ---
 
-## Installation & Data Root
+## Documentation & Provenance
 
-```bash
-pip install -e ".[dev]"
-# Optional extras for RDKit chemistry featurization or baseline training:
-# pip install -e ".[chemistry,baselines,dev]"
-```
+- [Figure Reproduction Guide & Upstream Commits](figures/reproduction/README.md) · [upstream-revisions.tsv](figures/reproduction/upstream-revisions.tsv)
+- [Supplementary Table 1 (Full Tahoe-100M Benchmark)](figures/supplementary/Supplementary_Table_1_Tahoe100M_Full_Benchmark.csv)
+- [Documentation Index](docs/index.md) · [PertRake VAE Specification](docs/vae_specification.md)
+- [Baselines Guide](celldrifting/baselines/README.md) · [Isolated Legacy Modules](celldrifting/model/ablations/README.md)
 
-Resolve workspace paths via `--root` or `CELLDRIFTING_ROOT`:
+## License
 
-```bash
-export CELLDRIFTING_ROOT="/path/to/tahoe_workspace"
-export CELLDRIFTING_VAE_CKPT="Runs/vae/Dense2048_D512/best.pt"
-```
-
----
-
-## Quickstart Commands (Frozen Simplified Architecture)
-
-### 1. Build Evaluation Reference (`validation` or `test_locked`)
-```bash
-python -m celldrifting.evaluation.build_reference --root "$CELLDRIFTING_ROOT" --split validation --workers 8
-# Locked test reference (run only once when freezing models):
-python -m celldrifting.evaluation.build_reference --root "$CELLDRIFTING_ROOT" --split test_locked --workers 8
-```
-
-### 2. Train & Evaluate Simplified Architecture (Audited Frozen `ECFP4-count` Recipe + `Poisson-IPF`)
-No Stage 2 training and no external pretrained chemical models are required:
-
-```bash
-# Train Basal-Gated Population Anchor (exact audited pop_C3_fcfp4_only recipe; --require-val enforces val-selected best.pt)
-python -m celldrifting.model.train_pop \
-    --root "${CELLDRIFTING_ROOT}" \
-    --model-type route_a \
-    --views ecfp4_count \
-    --normalize-drug-views \
-    --drug-only-rank 64 \
-    --interaction-dropout 0.35 \
-    --basal-gating \
-    --drug-weight-decay 0.10 \
-    --drug-mixup-prob 0.15 \
-    --cell-mixup-prob 0.10 \
-    --lambda-drug-pds 0.25 \
-    --lambda-log1p-l1 2.0 \
-    --lambda-dose-delta 1.5 \
-    --deg-weight-scale 6.0 \
-    --ema-decay 0.995 \
-    --epochs 45 \
-    --require-val \
-    --seed 42 \
-    --out-dir "${CELLDRIFTING_ROOT}/Runs/Simplified_ECFP4_Opt0/seed42"
-
-# Evaluate with Pathway-VAE DMSO decoding + Calibrated Poisson-IPF (no --drifting-ckpt needed; skips delta_z via predict_mean)
-python -m celldrifting.model.infer \
-    --root "${CELLDRIFTING_ROOT}" \
-    --split validation \
-    --pop-ckpt "${CELLDRIFTING_ROOT}/Runs/Simplified_ECFP4_Opt0/seed42/best.pt" \
-    --out "${CELLDRIFTING_ROOT}/Runs/Simplified_ECFP4_Opt0/seed42/official_val_v2_poisson_ipf.json"
-
-# Or run both in one command:
-CELLDRIFTING_ROOT=/path/to/tahoe_workspace bash scripts/run_simplified_train_eval.sh --split validation --seed 42
-```
-
-### 3. Evaluate All Baselines (`validation` or `test_locked`)
-```bash
-CELLDRIFTING_ROOT=/path/to/tahoe_workspace bash scripts/run_baselines_eval.sh --split validation
-CELLDRIFTING_ROOT=/path/to/tahoe_workspace bash scripts/run_baselines_eval.sh --split test_locked
-```
-
-### 4. Run Unit, Isolation & Anti-Leakage Tests
-```bash
-pytest -v tests/
-```
-
----
-
-## Verified Benchmark & Ablation Status (Protocol `v2-2a`, 4-Task Equal Weight)
-
-The locked benchmark averages the four primary tasks equally. Learned methods use training seeds 42, 43 and 44, each evaluated at 71042, 71043 and 71044. Overall SD is calculated across the three checkpoint-level overall scores. The two known-line models report their supported tasks. [Figure data](figures/source_data/locked_test_summary_pertrake.json) · [Scoring and reproduction](figures/reproduction/README.md)
-
-| Model | Training × evaluation | Overall | New combination | New line | New drug | Both new |
-|---|---|---:|---:|---:|---:|---:|
-| **PertRake** | 3 × 3 | 63.29 ± 0.07 | 73.00 | 68.25 | 56.39 | 55.53 |
-| CellFlow | 3 × 3 | 52.68 ± 0.01 | 56.71 | 55.34 | 49.48 | 49.20 |
-| Fingerprint-NN | Fixed control | 52.79 | 57.74 | 57.41 | 48.00 | 48.01 |
-| Protocol Baseline | Fixed control | 52.41 | 55.25 | 50.25 | 53.41 | 50.75 |
-| PerturbNet–Morgan | 3 × 3 | — | 56.35 | — | 49.36 | — |
-| PRnet | 3 × 3 | 48.83 ± 0.06 | 53.33 | 49.28 | 47.70 | 45.00 |
-| chemCPA | 3 × 3 | — | 50.56 | — | 48.04 | — |
-| STATE-ST 6k | 3 × 3 | 44.24 ± 0.07 | 45.77 | 44.88 | 43.55 | 42.77 |
-
-The [STATE-ST 96k sensitivity result](figures/supplementary/state_st_96k.csv) uses one training checkpoint and three evaluation draws.
-
-### Architecture-freeze reference runs
-
-| Model | Input features | Runs | Overall | New combination | New line | New drug | Both new |
-|---|---|---:|---:|---:|---:|---:|---:|
-| **`ECFP4-count` + Drifting *(3-seed, pre-Option-0 ref)*** | Pure RDKit `ecfp4_count` (2,048-d) | 3 seeds | **63.30 ± 0.07** | 73.03 | **68.25** | 56.39 | 55.53 |
-| *`[Legacy v1]` 7-View Option 0 (Drift OFF)* | 7-View (4 RDKit + 3 Chem LMs) | 3 seeds | 63.37 ± 0.09 | 73.07 | 68.13 | 56.69 | 55.59 |
-| *`[Legacy v1]` 7-View + Stage 2 Drifting* | 7-View (4 RDKit + 3 Chem LMs) | 3 seeds | 63.38 ± 0.09 | 73.09 | 68.13 | 56.70 | 55.59 |
-| *`[Legacy v1]` 7-View + B1a Pathway-FiLM* | 7-View (4 RDKit + 3 Chem LMs) | 3 seeds | 63.41 ± 0.09 | 73.14 | 68.16 | 56.72 | 55.61 |
-
-Full v1 archive (including 3-member ensemble `64.05`, all 3-seed knockouts, validation probes, and double-cluster bootstrap CIs): [V1_BENCHMARK_AND_ABLATION_SCORES.md](archive_v1_celldrifting_drifting_7view/scores/V1_BENCHMARK_AND_ABLATION_SCORES.md).
-
----
-
-## Documentation
-
-The matched-seed figure workflow includes checkpoint locations, upstream versions, statistical reductions and commands to redraw the manuscript panels. [Figure reproduction guide](figures/reproduction/README.md).
-
-- [Documentation Index](docs/index.md)
-- [Project Overview](docs/handover/project_overview.md) & [Modeling & Evaluation](docs/handover/modeling_and_evaluation.md)
-- [Ablated Modules Guide (`celldrifting/model/ablations/`)](celldrifting/model/ablations/README.md)
-- [Legacy v1 `CellDrifting` Archive](archive_v1_celldrifting_drifting_7view/ARCHIVE_README.md)
-- [Baselines Guide](celldrifting/baselines/README.md)
-- [VAE Specification](docs/vae_specification.md) & [VAE Ablation Table](docs/vae_ablation_table.md)
+Released under the [MIT License](LICENSE).

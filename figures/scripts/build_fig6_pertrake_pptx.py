@@ -1,17 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Build PertRake Figure 7 v5 (Unseen-cell-line mechanistic case studies, audit-hardened)
-and export via PowerPoint with exact text-overlap AND zero-point-occlusion verification.
-
-Strict 1-to-1 Color Grammar (zero color overloading across entire figure):
-  - Models: Observed = Charcoal (#0F172A), PertRake = Canonical Teal, CellFlow = Brown Square (#8C4A27),
-            Train Drug Mean (TDM) = Slate dashed line
-  - Drugs:  Palbociclib = Deep Purple (#6D28D9), Trametinib = Royal Blue (#1D4ED8),
-            Ixazomib citrate = Burnt Amber (#C2410C)
-  - Scope Inset (6a only): BRAF V600E = Crimson (#BE123C)
-  - Outlier highlights (6b/6c): Charcoal dashed / ring (never Crimson)
-"""
+"""Build the editable main Figure 7 and its BI-3406 supplementary figure."""
 import json
-import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -30,7 +19,7 @@ from build_fig2_pertrake_pptx import MODELS as FIG2_MODELS
 
 from figure_data_paths import FIG as OUT_ROOT, DATA as SOURCE_DATA
 DATA_JSON = SOURCE_DATA / "pertrake_fig6" / "fig7_seed_cases.json"
-STEM = "fig7_pertrake_cases_v5"
+STEM = "fig7_pertrake_cases_v6"
 PPTX = OUT_ROOT / f"{STEM}.pptx"
 PNG = OUT_ROOT / f"{STEM}.png"
 
@@ -213,10 +202,10 @@ def draw_legend(slide):
 
 
 def panel_a(slide, data_a):
-    """a: 185 OT unseen-line drugs (left, zero occlusion) + dedicated BI-3406 BRAF V600E scope panel (right)."""
+    """Drug cohort with shared axes for the two marginal histograms."""
     letter(slide, "a", 0.18, 0.52)
-    left, right, top, bottom = 0.90, 3.98, 1.38, 4.30
-    title(slide, "Unseen-line drug cohort", left, 6.38, 0.54, 11.0)
+    left, right, top, bottom = 0.90, 5.94, 1.38, 4.30
+    title(slide, "Unseen-line drug cohort", left, right, 0.54, 11.0)
 
     x_dom = (0.82, 2.52)
     y_dom = (-0.08, 0.80)
@@ -259,7 +248,7 @@ def panel_a(slide, data_a):
 
     v_counts, v_edges = np.histogram(ys, bins=16, range=y_dom)
     v_max = max(int(v_counts.max()), 1)
-    m_left, m_right = 4.02, 4.32
+    m_left, m_right = right + 0.05, 6.40
     for cnt, e0, e1 in zip(v_counts, v_edges[:-1], v_edges[1:]):
         if cnt == 0:
             continue
@@ -268,10 +257,10 @@ def panel_a(slide, data_a):
         box(slide, m_left, by0 + 0.012, bw, max(by1 - by0 - 0.024, 0.02), "CBD5E1", edge=None)
 
     focus_spec = {
-        "Idarubicin (hydrochloride)": (NAVY_SLATE, "Idarubicin", (2.94, 1.46), 1.02, RIGHT, "bottom"),
-        "Ixazomib citrate": (AMBER, "Ixazomib citrate", (0.94, 1.46), 1.42, RIGHT, "right"),
-        "Trametinib": (BLUE, "Trametinib", (0.94, 1.92), 1.16, RIGHT, "right"),
-        "palbociclib": (PURPLE, "Palbociclib", (2.64, 1.84), 0.98, LEFT, "left"),
+        "Idarubicin (hydrochloride)": (NAVY_SLATE, "Idarubicin", (4.90, 1.46), 1.12, CENTER, "bottom"),
+        "Ixazomib citrate": (AMBER, "Ixazomib citrate", (1.81, 1.48), 1.42, RIGHT, "right"),
+        "Trametinib": (BLUE, "Trametinib", (1.57, 1.90), 1.16, RIGHT, "right"),
+        "palbociclib": (PURPLE, "Palbociclib", (4.06, 1.91), 0.98, LEFT, "left"),
     }
     focus_items = {}
     for d in drugs:
@@ -305,62 +294,54 @@ def panel_a(slide, data_a):
             line(slide, cx, ly + 0.21, cx, cy - 0.062, clr, 0.80)
         text(slide, lbl, lx, ly, tw, 0.20, size=8.4, bold=(not is_ref), color=clr, align=aln)
 
-    # --- Dedicated Right-Side Scope Boundary Panel: BI-3406 (5 uM MAPK), ZERO point occlusion! ---
-    ix0, iy0, iw, ih = 4.46, 1.38, 1.94, 2.92
-    # Hard programmatic verification: 0 of the 185 scatter points may fall inside the BI-3406 card!
-    occluded = [
-        d["drug"] for d in drugs
-        if (ix0 - 0.02) <= px(d["gt_div"]) <= (ix0 + iw + 0.02)
-        and (iy0 - 0.02) <= py(d["res_r_pr"]) <= (iy0 + ih + 0.02)
-    ]
-    if occluded:
-        raise ValueError(f"Panel 6a BI-3406 box occludes {len(occluded)} scatter points: {occluded[:5]}")
 
-    box(slide, ix0, iy0, iw, ih, BAND, edge=BORDER_LIGHT, weight=0.75)
-    text(slide, "Scope boundary", ix0 + 0.06, 0.90, iw - 0.12, 0.20, size=9.2, bold=True, color=TEXT, align=CENTER)
-    text(slide, "BI-3406 (5 µM MAPK)", ix0 + 0.06, 1.12, iw - 0.12, 0.18, size=8.5, bold=False, color=SLATE, align=CENTER)
 
-    # Clean inline two-class key at top of card (never touches scatter dots)
-    mark(slide, ix0 + 0.20, iy0 + 0.18, CIRCLE, CRIMSON, 0.075, edge=WHITE, edge_pt=0.45)
-    text(slide, "BRAF V600E", ix0 + 0.28, iy0 + 0.09, 0.86, 0.18, size=7.8, bold=True, color=CRIMSON, align=LEFT)
-    mark(slide, ix0 + 1.18, iy0 + 0.18, CIRCLE, TEAL, 0.075, edge=WHITE, edge_pt=0.45)
-    text(slide, "KRAS/WT", ix0 + 1.26, iy0 + 0.09, 0.64, 0.18, size=7.8, bold=False, color=TEAL, align=LEFT)
+def supplementary_bi3406(rows):
+    folder = OUT_ROOT / "supplementary"
+    folder.mkdir(exist_ok=True)
+    stem = folder / "fig7_bi3406_mapk"
+    width, height = 5.5, 5.15
+    prs = Presentation()
+    prs.slide_width, prs.slide_height = Inches(width), Inches(height)
+    prs.core_properties.title = "BI-3406-induced MAPK response in six unseen cell lines"
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    title(slide, "MAPK response to BI-3406 at 5 µM", 0.24, width-0.24, 0.14, 15)
+    for x, color, label in ((1.08, CRIMSON, "BRAF V600E"), (2.82, TEAL, "KRAS mutant / WT")):
+        mark(slide, x, 0.66, CIRCLE, color, 0.10)
+        text(slide, label, x+0.11, 0.55, 1.70, size=10.5, color=color)
 
-    # True 1:1 square inner scatter box inside card
-    il, ir = ix0 + 0.50, ix0 + iw - 0.12
-    sq = ir - il  # 1.32 in
-    it = iy0 + 0.42
-    ib = it + sq  # 3.12 in -> plenty of room below for ticks & axis label inside card
-    box(slide, il, it, sq, sq, WHITE, edge=None)
-
-    idom = (-0.64, 0.04)
-    ipx = scale(*idom, il, ir)
-    ipy = scale(*idom, ib, it)
-
-    line(slide, ipx(-0.62), ipy(-0.62), ipx(0.02), ipy(0.02), SLATE, 0.70, dashed=True)
-    for t in (-0.6, -0.3, 0.0):
-        line(slide, il, ipy(t), ir, ipy(t), GRID, 0.45)
-        line(slide, ipx(t), it, ipx(t), ib, GRID, 0.45)
-        line(slide, il - 0.035, ipy(t), il, ipy(t), SLATE, 0.55)
-        line(slide, ipx(t), ib, ipx(t), ib + 0.035, SLATE, 0.55)
-        text(slide, dec(t, 1), il - 0.34, ipy(t) - 0.08, 0.30, 0.16, size=7.8, color=SLATE, align=RIGHT)
-        text(slide, dec(t, 1), ipx(t) - 0.15, ib + 0.05, 0.30, 0.15, size=7.8, color=SLATE, align=CENTER)
-    line(slide, il, it, il, ib, SLATE, 0.65)
-    line(slide, il, ib, ir, ib, SLATE, 0.65)
-
-    for pt in data_a["bi3406_scope_inset"]:
-        cx, cy = ipx(pt["pr"]), ipy(pt["real"])
-        if pt["is_braf_v600e"]:
-            mark(slide, cx, cy, CIRCLE, CRIMSON, 0.140, edge=None, opacity=22)
-            mark(slide, cx, cy, CIRCLE, CRIMSON, 0.084, edge=WHITE, edge_pt=0.55)
+    left, top, side = 1.06, 0.95, 3.47
+    right, bottom = left+side, top+side
+    domain = (-0.64, 0.04)
+    px = scale(*domain, left, right)
+    py = scale(*domain, bottom, top)
+    for t in (-0.6, -0.4, -0.2, 0.0):
+        line(slide, left, py(t), right, py(t), GRID)
+        line(slide, px(t), top, px(t), bottom, GRID)
+        text(slide, dec(t), left-0.45, py(t)-0.10, 0.36, 0.20, size=10, align=RIGHT)
+        text(slide, dec(t), px(t)-0.22, bottom+0.04, 0.44, 0.20, size=10, align=CENTER)
+    line(slide, left, top, left, bottom, SLATE)
+    line(slide, left, bottom, right, bottom, SLATE)
+    line(slide, left, bottom, right, top, SLATE, 0.8, dashed=True)
+    text(slide, "Predicted MAPK Δ", left, bottom+0.30, side, size=11, align=CENTER)
+    text(slide, "Observed MAPK Δ", 0.24, top, 0.27, side, size=11, align=CENTER, vertical=True)
+    for row in rows:
+        x, y = px(row["pr"]), py(row["real"])
+        color = CRIMSON if row["is_braf_v600e"] else TEAL
+        name = row["line"]
+        if name in ("NCI-H1792", "H4"):
+            tx = x-0.12 if name == "NCI-H1792" else x+0.18
+            ty = y-0.25 if name == "NCI-H1792" else y-0.16
+            line(slide, x, y, tx, ty+0.06, color, 0.65)
+            if name == "NCI-H1792":
+                text(slide, name, tx-0.74, ty-0.06, 0.75, size=9.5, color=color, align=RIGHT)
+            else:
+                text(slide, name, tx+0.02, ty-0.06, 0.42, size=9.5, color=color)
         else:
-            mark(slide, cx, cy, CIRCLE, TEAL, 0.078, edge=WHITE, edge_pt=0.50)
-
-    text(slide, "Predicted Δ", il, ib + 0.24, sq, 0.18, size=8.4, color=INK, align=CENTER)
-    text(slide, "Observed Δ", ix0 + 0.02, it, 0.18, sq, size=8.4, color=INK, align=CENTER, vertical=True)
-    text(slide, "y = x", ipx(-0.18), ipy(-0.22), 0.38, 0.15, size=7.4, color=SLATE, align=LEFT)
-    text(slide, "Over-predicted\nMAPK suppression", ix0 + 0.08, ib + 0.48, iw - 0.16, 0.36,
-         size=7.6, bold=False, color=CRIMSON, align=CENTER)
+            text(slide, name, x+0.10, y-0.11, 0.90, size=9.5, color=color)
+        mark(slide, x, y, CIRCLE, color, 0.125, edge=WHITE, edge_pt=0.7)
+    prs.save(stem.with_suffix(".pptx"))
+    export_and_verify(stem.with_suffix(".pptx"), stem.with_suffix(".png"), width, height, 1800)
 
 
 def panel_b(slide, data_b):
@@ -722,7 +703,7 @@ def panel_d(slide, data_d):
     text(slide, "Top: 5 µM obs\nmean (n = 6)\nBottom: r across\n18 line–doses", kx, by3, 1.02, 0.68, size=7.4, color=SLATE)
 
 
-def export_and_verify():
+def export_and_verify(pptx=PPTX, png=PNG, width=WIDTH, height=HEIGHT, pixels=4000):
     def ps_path(path):
         return "'" + str(path.resolve()).replace("'", "''") + "'"
 
@@ -733,9 +714,9 @@ $ErrorActionPreference = 'Stop'
 $app = New-Object -ComObject PowerPoint.Application
 $pres = $null
 try {{
-    $pres = $app.Presentations.Open({ps_path(PPTX)}, -1, 0, 0)
+    $pres = $app.Presentations.Open({ps_path(pptx)}, -1, 0, 0)
     $slide = $pres.Slides.Item(1)
-    $slide.Export({ps_path(PNG)}, 'PNG', 4000, {round(4000 * HEIGHT / WIDTH)})
+    $slide.Export({ps_path(png)}, 'PNG', {pixels}, {round(pixels * height / width)})
     $textBounds = foreach ($shape in $slide.Shapes) {{
         if ($shape.HasTextFrame -eq -1 -and $shape.TextFrame2.HasText -eq -1) {{
             $r = $shape.TextFrame2.TextRange
@@ -777,7 +758,7 @@ def main():
 
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(WIDTH), Inches(HEIGHT)
-    prs.core_properties.title = "PertRake | Figure 7 v5"
+    prs.core_properties.title = "PertRake | Figure 7 v6"
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     slide.background.fill.solid()
     slide.background.fill.fore_color.rgb = rgb(WHITE)
@@ -791,6 +772,7 @@ def main():
 
     prs.save(PPTX)
     export_and_verify()
+    supplementary_bi3406(data["panel_6a"]["bi3406_scope_inset"])
     print(PPTX, PNG)
 
 

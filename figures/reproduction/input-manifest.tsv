@@ -1,25 +1,18 @@
 panel_or_method	root_or_status	relative_input	purpose
-shared	data	ProcessedData/tahoe_full_gen	locked evaluator reference, condition roster, DMSO pools, dose/drug features, train summaries and encoded arrays
-VAE	data	ProcessedData/tahoe_full_vae; ProcessedData/tahoe_full_vae_test	ordered gene axis, pathway design, counts and DMSO strata
-VAE	data	Runs/vae/Dense2048_D512/best.pt	shared VAE; CELLDRIFTING_VAE_CKPT overrides this path
-raw	data	paths from ProcessedData/tahoe_full_gen/cohort raw shard manifest	raw Tahoe count shards for measured H4 cells and the 381-condition analysis
-PertRake 42,43,44	checkpoint	Runs/Fig4_ablation/pop_C3_fcfp4_only_seed{42,43,44}/best.pt	same anchors for full, no-post-IPF and smooth-IPF readouts
-PRnet 42	checkpoint	Runs/Baselines_v2/prnet_full/best.pt	native Gaussian readout
-chemCPA 42	checkpoint	Runs/Baselines_v2/chemcpa_v2_full/best.pt	native Gaussian readout
-PerturbNet 42	checkpoint	Runs/Baselines_v2/perturbnet_full/best.pt	native Morgan readout
-STATE-ST 6k 42	checkpoint	Runs/Baselines_v2/state_st_full_6k/best.pt	6k primary checkpoint
-other fitted comparator seeds	data	Runs/Baselines_3seed/{prnet,chemcpa,perturbnet,state_st_6k}_s{43,44}/best.pt	validated checkpoints 43 and 44
-CellFlow	data	Runs/Baselines_extra/cellflow/full_E_gene_w1024_ema{,_s43,_s44}/last.cf	one selected checkpoint per seed; Heun8 inference
-3c	checkpoint	Runs/Fig3_analysis/train_line_dose_deltas.npz	training-only line-by-dose response centers; held-out lines use dose-pooled center
-3c	data	Runs/Fig3_pertrake/{gpu_exports,v4_missing_pseudobulks}/	condition-ID-indexed historical CP10K pseudobulks and shard metadata
-3c	checkpoint	Runs/Fig3_analysis/gpu_exports; Runs/Fig5_bio/prnet_native_newline_{meta.npz,means.npy}	seed-42 baseline pseudobulk caches selected by task in seed_core/pseudobulk.py
-3c	data	Runs/Fig5_pertrake/{fig5_newline_meta.npz,state_st_6k_newline_means.npy,pertrake_s{42,43,44}_newline_means.npy}	new-line caches and condition identifiers
-3c	data	Runs/Baselines_3seed/{prnet,chemcpa,perturbnet,state_st_6k}_s{43,44}/test_locked_cp10k_means.npz	CP10K means across three evaluation draws for each fitted comparator
-3c	data	Runs/Baselines_extra/cellflow/full_E_gene_w1024_ema{,_s43,_s44}/test_locked_cp10k_means.npz	one three-draw mean matrix per CellFlow training seed
-4c	included	figures/source_data/reference/fig4c_real_dist_stats.npz	observed distribution targets; gene bins and exact-zero fraction reference
-6b,7	included	figures/source_data/reference/real_newline_cellcycle.parquet; cc_scoring_protocol.npz	condition IDs, observed shifts, DMSO fractions and scoring-control genes per pool
+shared	data	ProcessedData/tahoe_full_gen	locked evaluator reference, condition roster, DMSO pools, dose/drug features, train summaries and encoded latent store (latents_pertrake_vae)
+VAE	data	ProcessedData/tahoe_full_vae; ProcessedData/tahoe_full_vae_test	ordered 14,000-gene axis, DMSO count shards and strata
+VAE mask	included	Runs/pertrake_mask_768	exact 768-module Reactome + MSigDB C3 sparse decoder mask (107,855 edges, 9,002 genes; SHA-256 f29a1476017f98cd3d9729ba16ed857ce59eab84db796dd8102aadcec88f83f3)
+VAE	checkpoint	Runs/pertrake_vae/seed{42,43,44}/best.pt	7.40M PertRake control-only VAE checkpoints; CELLDRIFTING_VAE_CKPT overrides the default seed42 path
+raw	data	paths from ProcessedData/tahoe_full_gen/cohort raw shard manifest	raw Tahoe count shards for measured H4 cells and the 381-condition mechanistic analysis
+PertRake 42,43,44	checkpoint	Runs/pertrake_anchor/seed{42,43,44}/best.pt	14.96M/13.35M Basal-Gated Population Anchor checkpoints for full, no-post-IPF, and smooth-IPF readouts
+PRnet 42,43,44	checkpoint	Runs/Baselines_3seed/prnet_s{42,43,44}/best.pt	native Gaussian readout
+chemCPA 42,43,44	checkpoint	Runs/Baselines_3seed/chemcpa_s{42,43,44}/best.pt	native Gaussian readout
+PerturbNet 42,43,44	checkpoint	Runs/Baselines_3seed/perturbnet_s{42,43,44}/best.pt	native Morgan readout
+STATE-ST 6k 42,43,44	checkpoint	Runs/Baselines_3seed/state_st_6k_s{42,43,44}/best.pt	6k primary checkpoints (96k sensitivity evaluated on seed 42)
+CellFlow 42,43,44	checkpoint	Runs/Baselines_extra/cellflow/full_E_gene_w1024_ema{,_s43,_s44}/last.cf	JAX/Flax checkpoints; Heun8 inference
+4c	included	figures/source_data/reference/fig4c_real_dist_stats.npz	observed distribution targets, count bins, and exact-zero fraction reference
+6b,7	included	figures/source_data/reference/real_newline_cellcycle.parquet; cc_scoring_protocol.npz	condition IDs, observed shifts, DMSO fractions, and scoring-control genes per pool (Parquet v1 compatible with PyArrow >=14)
 7	included	figures/source_data/reference/fig7_case_context.json	frozen transcriptional panels and observed coordinates for the case table
-5a–d	included	figures/source_data/reference/exp1_raking_geometry_per_cond_full.parquet	fixed condition cohort, response quintiles, mechanism labels and real novelty reference
-5	checkpoint	Runs/Fig5_bio/h.all.v2024.1.Hs.symbols.gmt	MSigDB 2024.1 human Hallmark gene sets from the original provider
-all renderers	included as each stage finishes	figures/source_data/<panel files>	exact plotting data enumerated in figures/scripts/stage_figure_sources.py
-supplement	included as each stage finishes	figures/supplementary/	per-seed estimates and interactive H4 comparison table
+5c,ED4,ED7a	included	figures/source_data/reference/exp1_raking_geometry_per_cond_full.parquet	fixed 381-condition New line cohort, response quintiles, and mechanism labels
+all renderers	included	figures/source_data/	read-only source tables consumed by figures/scripts/render_all_figures.py
+supplement	included	figures/supplementary/Supplementary_Table_1_Tahoe100M_Full_Benchmark.csv	complete 8-metric x 4-task Tahoe-100M benchmark table with 2,000-resample 95% CIs and training-seed SDs

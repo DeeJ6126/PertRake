@@ -1,0 +1,131 @@
+{
+  "dataset": "sciplex3",
+  "evaluator": "common_ref.npz (exact Fig. 6f protocol)",
+  "n_conditions": 108,
+  "mask_meta": {
+    "n_genes": 2000,
+    "total_candidates": 1202,
+    "n_modules": 768,
+    "n_reactome": 70,
+    "n_c3_tft": 698,
+    "nnz": 45166,
+    "genes_covered": 1987,
+    "gene_coverage_pct": 99.35
+  },
+  "vae_params": 2693982,
+  "metrics": {
+    "swd": {
+      "value": 0.29919881999891235,
+      "seed_sd": 0.0017719115631467189,
+      "ci_low": 0.2717191972388453,
+      "ci_high": 0.32733813736189166
+    },
+    "deg_rmse": {
+      "value": 1.0884991527234436,
+      "seed_sd": 0.011184204509278333,
+      "ci_low": 0.9875431561966737,
+      "ci_high": 1.2020071659241087
+    },
+    "spec_r": {
+      "value": 0.07169247632552203,
+      "seed_sd": 0.018706266237063958
+    },
+    "pds": {
+      "value": 0.5185185185185185,
+      "seed_sd": 0.005359739193460594
+    }
+  },
+  "per_run": [
+    {
+      "dataset": "sciplex3",
+      "model": "pertrake_tiny_bioc3",
+      "seed": 42,
+      "draw": 71042,
+      "swd": 0.2990268903474013,
+      "deg_rmse": 1.0863227710837409,
+      "spec_r": 0.08451964781205688,
+      "pds": 0.5254629629629629
+    },
+    {
+      "dataset": "sciplex3",
+      "model": "pertrake_tiny_bioc3",
+      "seed": 42,
+      "draw": 71043,
+      "swd": 0.29835128949748146,
+      "deg_rmse": 1.0863176033610389,
+      "spec_r": 0.08432500467946132,
+      "pds": 0.5243055555555555
+    },
+    {
+      "dataset": "sciplex3",
+      "model": "pertrake_tiny_bioc3",
+      "seed": 42,
+      "draw": 71044,
+      "swd": 0.2966156133485061,
+      "deg_rmse": 1.0863187533049357,
+      "spec_r": 0.08431146012325942,
+      "pds": 0.5243055555555555
+    },
+    {
+      "dataset": "sciplex3",
+      "model": "pertrake_tiny_bioc3",
+      "seed": 43,
+      "draw": 71042,
+      "swd": 0.2991967040493532,
+      "deg_rmse": 1.0785415938922338,
+      "spec_r": 0.08073120555814563,
+      "pds": 0.5150462962962963
+    },
+    {
+      "dataset": "sciplex3",
+      "model": "pertrake_tiny_bioc3",
+      "seed": 43,
+      "draw": 71043,
+      "swd": 0.2982092749465395,
+      "deg_rmse": 1.0785663316647212,
+      "spec_r": 0.08040689458613526,
+      "pds": 0.5162037037037036
+    },
+    {
+      "dataset": "sciplex3",
+      "model": "pertrake_tiny_bioc3",
+      "seed": 43,
+      "draw": 71044,
+      "swd": 0.2976880219799501,
+      "deg_rmse": 1.0785873272589275,
+      "spec_r": 0.08030736480658461,
+      "pds": 0.5162037037037036
+    },
+    {
+      "dataset": "sciplex3",
+      "model": "pertrake_tiny_bioc3",
+      "seed": 44,
+      "draw": 71042,
+      "swd": 0.3016342971887853,
+      "deg_rmse": 1.100638238447053,
+      "spec_r": 0.049991261367621415,
+      "pds": 0.5150462962962963
+    },
+    {
+      "dataset": "sciplex3",
+      "model": "pertrake_tiny_bioc3",
+      "seed": 44,
+      "draw": 71043,
+      "swd": 0.3023787965929067,
+      "deg_rmse": 1.1005775612025035,
+      "spec_r": 0.050366514472881575,
+      "pds": 0.5150462962962963
+    },
+    {
+      "dataset": "sciplex3",
+      "model": "pertrake_tiny_bioc3",
+      "seed": 44,
+      "draw": 71044,
+      "swd": 0.29968849203928755,
+      "deg_rmse": 1.1006221942958379,
+      "spec_r": 0.05027293352355223,
+      "pds": 0.5150462962962963
+    }
+  ],
+  "wall_sec": 41.3
+}

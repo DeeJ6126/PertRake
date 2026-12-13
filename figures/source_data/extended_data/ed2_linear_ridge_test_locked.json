@@ -1,0 +1,1434 @@
+{
+  "split": "test_locked",
+  "protocol_version": "v2-2a",
+  "overall_score": 58.98656952463382,
+  "tasks": {
+    "new_drug": {
+      "metrics": {
+        "population_log1p_mae": {
+          "model_value": 0.0398999480520156,
+          "baseline_value": 0.04113916973252065,
+          "score": 50.764582410558724,
+          "coverage": {
+            "valid_items": 16686,
+            "total_items": 16686
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.03989994776822399,
+              "baseline_value": 0.04113916973252065,
+              "valid_items": 5562,
+              "total_items": 5562
+            },
+            "71043": {
+              "model_value": 0.03989994641851485,
+              "baseline_value": 0.04113916973252065,
+              "valid_items": 5562,
+              "total_items": 5562
+            },
+            "71044": {
+              "model_value": 0.03989994996930794,
+              "baseline_value": 0.04113916973252065,
+              "valid_items": 5562,
+              "total_items": 5562
+            }
+          }
+        },
+        "swd": {
+          "model_value": 0.15690167065670757,
+          "baseline_value": 0.1707758938377806,
+          "score": 52.117054184420134,
+          "coverage": {
+            "valid_items": 16686,
+            "total_items": 16686
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.1568946788595122,
+              "baseline_value": 0.17085213088874882,
+              "valid_items": 5562,
+              "total_items": 5562
+            },
+            "71043": {
+              "model_value": 0.1569863104638164,
+              "baseline_value": 0.17065629525729376,
+              "valid_items": 5562,
+              "total_items": 5562
+            },
+            "71044": {
+              "model_value": 0.1568240226467941,
+              "baseline_value": 0.17081925536729925,
+              "valid_items": 5562,
+              "total_items": 5562
+            }
+          }
+        },
+        "deg_log1p_rmse": {
+          "model_value": 0.36317335730546535,
+          "baseline_value": 0.4094805558807872,
+          "score": 52.99663263105478,
+          "coverage": {
+            "valid_items": 16674,
+            "total_items": 16686
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.3631733474175858,
+              "baseline_value": 0.40948055588078713,
+              "valid_items": 5558,
+              "total_items": 5562
+            },
+            "71043": {
+              "model_value": 0.3631733602185547,
+              "baseline_value": 0.40948055588078713,
+              "valid_items": 5558,
+              "total_items": 5562
+            },
+            "71044": {
+              "model_value": 0.3631733642802555,
+              "baseline_value": 0.40948055588078713,
+              "valid_items": 5558,
+              "total_items": 5562
+            }
+          }
+        },
+        "dose_delta_log1p_rmse": {
+          "model_value": 0.08004707137134842,
+          "baseline_value": 0.08622655455448064,
+          "score": 51.85822710869634,
+          "coverage": {
+            "valid_items": 4677,
+            "total_items": 4677
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.08004706849234643,
+              "baseline_value": 0.08622655455448064,
+              "valid_items": 1559,
+              "total_items": 1559
+            },
+            "71043": {
+              "model_value": 0.08004706866172645,
+              "baseline_value": 0.08622655455448064,
+              "valid_items": 1559,
+              "total_items": 1559
+            },
+            "71044": {
+              "model_value": 0.08004707695997239,
+              "baseline_value": 0.08622655455448064,
+              "valid_items": 1559,
+              "total_items": 1559
+            }
+          }
+        },
+        "deg_sign_acc": {
+          "model_value": 0.8961038936395028,
+          "baseline_value": null,
+          "score": 89.61038936395028,
+          "coverage": {
+            "valid_items": 16674,
+            "total_items": 16686
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.8961038936395028,
+              "baseline_value": null,
+              "valid_items": 5558,
+              "total_items": 5562
+            },
+            "71043": {
+              "model_value": 0.8961038936395028,
+              "baseline_value": null,
+              "valid_items": 5558,
+              "total_items": 5562
+            },
+            "71044": {
+              "model_value": 0.8961038936395028,
+              "baseline_value": null,
+              "valid_items": 5558,
+              "total_items": 5562
+            }
+          }
+        },
+        "drug_spec_pearson": {
+          "model_value": 0.0029971962190810993,
+          "baseline_value": null,
+          "score": 50.149859810954055,
+          "coverage": {
+            "valid_items": 16149,
+            "total_items": 16173
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.0029972949975605083,
+              "baseline_value": null,
+              "valid_items": 5383,
+              "total_items": 5391
+            },
+            "71043": {
+              "model_value": 0.0029972638299715706,
+              "baseline_value": null,
+              "valid_items": 5383,
+              "total_items": 5391
+            },
+            "71044": {
+              "model_value": 0.0029970298297112186,
+              "baseline_value": null,
+              "valid_items": 5383,
+              "total_items": 5391
+            }
+          }
+        },
+        "line_spec_pearson": {
+          "model_value": 0.4227484681494829,
+          "baseline_value": null,
+          "score": 71.13742340747415,
+          "coverage": {
+            "valid_items": 13410,
+            "total_items": 13410
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.4227484808358563,
+              "baseline_value": null,
+              "valid_items": 4470,
+              "total_items": 4470
+            },
+            "71043": {
+              "model_value": 0.42274858865522225,
+              "baseline_value": null,
+              "valid_items": 4470,
+              "total_items": 4470
+            },
+            "71044": {
+              "model_value": 0.42274833495737013,
+              "baseline_value": null,
+              "valid_items": 4470,
+              "total_items": 4470
+            }
+          }
+        },
+        "drug_pds": {
+          "model_value": 0.5093511460260548,
+          "baseline_value": null,
+          "score": 50.93511460260548,
+          "coverage": {
+            "valid_items": 16149,
+            "total_items": 16173
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.5093394550421416,
+              "baseline_value": null,
+              "valid_items": 5383,
+              "total_items": 5391
+            },
+            "71043": {
+              "model_value": 0.5093569915180114,
+              "baseline_value": null,
+              "valid_items": 5383,
+              "total_items": 5391
+            },
+            "71044": {
+              "model_value": 0.5093569915180114,
+              "baseline_value": null,
+              "valid_items": 5383,
+              "total_items": 5391
+            }
+          }
+        }
+      },
+      "score": 55.15838918049024
+    },
+    "new_line": {
+      "metrics": {
+        "population_log1p_mae": {
+          "model_value": 0.03624053639269448,
+          "baseline_value": 0.04180386415759526,
+          "score": 53.564206865370124,
+          "coverage": {
+            "valid_items": 17286,
+            "total_items": 17286
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.036240536280062165,
+              "baseline_value": 0.04180386415759526,
+              "valid_items": 5762,
+              "total_items": 5762
+            },
+            "71043": {
+              "model_value": 0.03624053657334848,
+              "baseline_value": 0.04180386415759526,
+              "valid_items": 5762,
+              "total_items": 5762
+            },
+            "71044": {
+              "model_value": 0.03624053632467279,
+              "baseline_value": 0.04180386415759526,
+              "valid_items": 5762,
+              "total_items": 5762
+            }
+          }
+        },
+        "swd": {
+          "model_value": 0.14323872546404834,
+          "baseline_value": 0.18284001271046837,
+          "score": 56.072350418815944,
+          "coverage": {
+            "valid_items": 17286,
+            "total_items": 17286
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.1431433271118234,
+              "baseline_value": 0.18289179906426642,
+              "valid_items": 5762,
+              "total_items": 5762
+            },
+            "71043": {
+              "model_value": 0.1434354576694815,
+              "baseline_value": 0.1827994512400074,
+              "valid_items": 5762,
+              "total_items": 5762
+            },
+            "71044": {
+              "model_value": 0.14313739161084016,
+              "baseline_value": 0.1828287878271313,
+              "valid_items": 5762,
+              "total_items": 5762
+            }
+          }
+        },
+        "deg_log1p_rmse": {
+          "model_value": 0.31228967560985826,
+          "baseline_value": 0.4629629027955413,
+          "score": 59.717686298805965,
+          "coverage": {
+            "valid_items": 17286,
+            "total_items": 17286
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.3122896762588433,
+              "baseline_value": 0.4629629027955413,
+              "valid_items": 5762,
+              "total_items": 5762
+            },
+            "71043": {
+              "model_value": 0.31228967295918403,
+              "baseline_value": 0.4629629027955413,
+              "valid_items": 5762,
+              "total_items": 5762
+            },
+            "71044": {
+              "model_value": 0.3122896776115474,
+              "baseline_value": 0.4629629027955413,
+              "valid_items": 5762,
+              "total_items": 5762
+            }
+          }
+        },
+        "dose_delta_log1p_rmse": {
+          "model_value": 0.07263266553447073,
+          "baseline_value": 0.07870592399972609,
+          "score": 52.006513501925774,
+          "coverage": {
+            "valid_items": 5073,
+            "total_items": 5073
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.07263266474932273,
+              "baseline_value": 0.07870592399972609,
+              "valid_items": 1691,
+              "total_items": 1691
+            },
+            "71043": {
+              "model_value": 0.07263266595985306,
+              "baseline_value": 0.07870592399972609,
+              "valid_items": 1691,
+              "total_items": 1691
+            },
+            "71044": {
+              "model_value": 0.0726326658942364,
+              "baseline_value": 0.07870592399972609,
+              "valid_items": 1691,
+              "total_items": 1691
+            }
+          }
+        },
+        "deg_sign_acc": {
+          "model_value": 0.95707471554335,
+          "baseline_value": null,
+          "score": 95.707471554335,
+          "coverage": {
+            "valid_items": 17286,
+            "total_items": 17286
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.95707471554335,
+              "baseline_value": null,
+              "valid_items": 5762,
+              "total_items": 5762
+            },
+            "71043": {
+              "model_value": 0.95707471554335,
+              "baseline_value": null,
+              "valid_items": 5762,
+              "total_items": 5762
+            },
+            "71044": {
+              "model_value": 0.95707471554335,
+              "baseline_value": null,
+              "valid_items": 5762,
+              "total_items": 5762
+            }
+          }
+        },
+        "drug_spec_pearson": {
+          "model_value": 0.5569120305427373,
+          "baseline_value": null,
+          "score": 77.84560152713686,
+          "coverage": {
+            "valid_items": 16872,
+            "total_items": 17034
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.5569120420375141,
+              "baseline_value": null,
+              "valid_items": 5624,
+              "total_items": 5678
+            },
+            "71043": {
+              "model_value": 0.5569120039347139,
+              "baseline_value": null,
+              "valid_items": 5624,
+              "total_items": 5678
+            },
+            "71044": {
+              "model_value": 0.5569120456559841,
+              "baseline_value": null,
+              "valid_items": 5624,
+              "total_items": 5678
+            }
+          }
+        },
+        "line_spec_pearson": {
+          "model_value": 0.12886068074315682,
+          "baseline_value": null,
+          "score": 56.443034037157844,
+          "coverage": {
+            "valid_items": 14139,
+            "total_items": 14139
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.12886069687459892,
+              "baseline_value": null,
+              "valid_items": 4713,
+              "total_items": 4713
+            },
+            "71043": {
+              "model_value": 0.12886066017651002,
+              "baseline_value": null,
+              "valid_items": 4713,
+              "total_items": 4713
+            },
+            "71044": {
+              "model_value": 0.12886068517836155,
+              "baseline_value": null,
+              "valid_items": 4713,
+              "total_items": 4713
+            }
+          }
+        },
+        "drug_pds": {
+          "model_value": 0.8230660912426143,
+          "baseline_value": null,
+          "score": 82.30660912426143,
+          "coverage": {
+            "valid_items": 16872,
+            "total_items": 17034
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.8230655233989213,
+              "baseline_value": null,
+              "valid_items": 5624,
+              "total_items": 5678
+            },
+            "71043": {
+              "model_value": 0.8230672269300007,
+              "baseline_value": null,
+              "valid_items": 5624,
+              "total_items": 5678
+            },
+            "71044": {
+              "model_value": 0.8230655233989213,
+              "baseline_value": null,
+              "valid_items": 5624,
+              "total_items": 5678
+            }
+          }
+        }
+      },
+      "score": 61.158193302319724
+    },
+    "combo": {
+      "metrics": {
+        "population_log1p_mae": {
+          "model_value": 0.03715993668145065,
+          "baseline_value": 0.04280211563105061,
+          "score": 53.52803535328837,
+          "coverage": {
+            "valid_items": 3966,
+            "total_items": 3966
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.03715993694115683,
+              "baseline_value": 0.04280211563105061,
+              "valid_items": 1322,
+              "total_items": 1322
+            },
+            "71043": {
+              "model_value": 0.03715993448828766,
+              "baseline_value": 0.04280211563105061,
+              "valid_items": 1322,
+              "total_items": 1322
+            },
+            "71044": {
+              "model_value": 0.037159938614907455,
+              "baseline_value": 0.04280211563105061,
+              "valid_items": 1322,
+              "total_items": 1322
+            }
+          }
+        },
+        "swd": {
+          "model_value": 0.14052448117813662,
+          "baseline_value": 0.1833257014418658,
+          "score": 56.60818220287234,
+          "coverage": {
+            "valid_items": 3966,
+            "total_items": 3966
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.14049944330972514,
+              "baseline_value": 0.18350413573098556,
+              "valid_items": 1322,
+              "total_items": 1322
+            },
+            "71043": {
+              "model_value": 0.14073390567932653,
+              "baseline_value": 0.18311193375367688,
+              "valid_items": 1322,
+              "total_items": 1322
+            },
+            "71044": {
+              "model_value": 0.14034009454535823,
+              "baseline_value": 0.18336103484093502,
+              "valid_items": 1322,
+              "total_items": 1322
+            }
+          }
+        },
+        "deg_log1p_rmse": {
+          "model_value": 0.29514962517449056,
+          "baseline_value": 0.43960977448240596,
+          "score": 59.83043901006048,
+          "coverage": {
+            "valid_items": 3966,
+            "total_items": 3966
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.2951496431676718,
+              "baseline_value": 0.43960977448240596,
+              "valid_items": 1322,
+              "total_items": 1322
+            },
+            "71043": {
+              "model_value": 0.29514958962297316,
+              "baseline_value": 0.43960977448240596,
+              "valid_items": 1322,
+              "total_items": 1322
+            },
+            "71044": {
+              "model_value": 0.2951496427328268,
+              "baseline_value": 0.43960977448240596,
+              "valid_items": 1322,
+              "total_items": 1322
+            }
+          }
+        },
+        "dose_delta_log1p_rmse": {
+          "model_value": 0.08431666909746642,
+          "baseline_value": 0.09186293971583347,
+          "score": 52.14164132534882,
+          "coverage": {
+            "valid_items": 1158,
+            "total_items": 1158
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.08431666142343425,
+              "baseline_value": 0.09186293971583347,
+              "valid_items": 386,
+              "total_items": 386
+            },
+            "71043": {
+              "model_value": 0.08431666971094796,
+              "baseline_value": 0.09186293971583347,
+              "valid_items": 386,
+              "total_items": 386
+            },
+            "71044": {
+              "model_value": 0.08431667615801706,
+              "baseline_value": 0.09186293971583347,
+              "valid_items": 386,
+              "total_items": 386
+            }
+          }
+        },
+        "deg_sign_acc": {
+          "model_value": 0.9715806401392303,
+          "baseline_value": null,
+          "score": 97.15806401392302,
+          "coverage": {
+            "valid_items": 3966,
+            "total_items": 3966
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.9715744672997241,
+              "baseline_value": null,
+              "valid_items": 1322,
+              "total_items": 1322
+            },
+            "71043": {
+              "model_value": 0.9715929858182426,
+              "baseline_value": null,
+              "valid_items": 1322,
+              "total_items": 1322
+            },
+            "71044": {
+              "model_value": 0.9715744672997241,
+              "baseline_value": null,
+              "valid_items": 1322,
+              "total_items": 1322
+            }
+          }
+        },
+        "drug_spec_pearson": {
+          "model_value": 0.48712853976423015,
+          "baseline_value": null,
+          "score": 74.35642698821151,
+          "coverage": {
+            "valid_items": 3516,
+            "total_items": 3906
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.4871284291897514,
+              "baseline_value": null,
+              "valid_items": 1172,
+              "total_items": 1302
+            },
+            "71043": {
+              "model_value": 0.4871287154785702,
+              "baseline_value": null,
+              "valid_items": 1172,
+              "total_items": 1302
+            },
+            "71044": {
+              "model_value": 0.4871284746243687,
+              "baseline_value": null,
+              "valid_items": 1172,
+              "total_items": 1302
+            }
+          }
+        },
+        "line_spec_pearson": {
+          "model_value": 0.42749345913880304,
+          "baseline_value": null,
+          "score": 71.37467295694016,
+          "coverage": {
+            "valid_items": 3240,
+            "total_items": 3240
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.42749341693912263,
+              "baseline_value": null,
+              "valid_items": 1080,
+              "total_items": 1080
+            },
+            "71043": {
+              "model_value": 0.42749364014353436,
+              "baseline_value": null,
+              "valid_items": 1080,
+              "total_items": 1080
+            },
+            "71044": {
+              "model_value": 0.42749332033375204,
+              "baseline_value": null,
+              "valid_items": 1080,
+              "total_items": 1080
+            }
+          }
+        },
+        "drug_pds": {
+          "model_value": 0.8760150891632374,
+          "baseline_value": null,
+          "score": 87.60150891632375,
+          "coverage": {
+            "valid_items": 3516,
+            "total_items": 3906
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.8760150891632374,
+              "baseline_value": null,
+              "valid_items": 1172,
+              "total_items": 1302
+            },
+            "71043": {
+              "model_value": 0.8760150891632374,
+              "baseline_value": null,
+              "valid_items": 1172,
+              "total_items": 1302
+            },
+            "71044": {
+              "model_value": 0.8760150891632374,
+              "baseline_value": null,
+              "valid_items": 1172,
+              "total_items": 1302
+            }
+          }
+        }
+      },
+      "score": 66.03251960111074
+    },
+    "double_new": {
+      "metrics": {
+        "population_log1p_mae": {
+          "model_value": 0.03862943881135214,
+          "baseline_value": 0.0391627566971623,
+          "score": 50.34278367021522,
+          "coverage": {
+            "valid_items": 2952,
+            "total_items": 2952
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.0386294376359099,
+              "baseline_value": 0.0391627566971623,
+              "valid_items": 984,
+              "total_items": 984
+            },
+            "71043": {
+              "model_value": 0.03862943937493255,
+              "baseline_value": 0.0391627566971623,
+              "valid_items": 984,
+              "total_items": 984
+            },
+            "71044": {
+              "model_value": 0.03862943942321398,
+              "baseline_value": 0.0391627566971623,
+              "valid_items": 984,
+              "total_items": 984
+            }
+          }
+        },
+        "swd": {
+          "model_value": 0.1573191285688969,
+          "baseline_value": 0.16528163955974087,
+          "score": 51.23411221818122,
+          "coverage": {
+            "valid_items": 2952,
+            "total_items": 2952
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.15720165407631984,
+              "baseline_value": 0.1649658602526539,
+              "valid_items": 984,
+              "total_items": 984
+            },
+            "71043": {
+              "model_value": 0.15734195013135818,
+              "baseline_value": 0.16521614363861906,
+              "valid_items": 984,
+              "total_items": 984
+            },
+            "71044": {
+              "model_value": 0.1574137814990127,
+              "baseline_value": 0.16566291478794973,
+              "valid_items": 984,
+              "total_items": 984
+            }
+          }
+        },
+        "deg_log1p_rmse": {
+          "model_value": 0.37117670018104,
+          "baseline_value": 0.41255584626877334,
+          "score": 52.639876720392344,
+          "coverage": {
+            "valid_items": 2952,
+            "total_items": 2952
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.3711766936586667,
+              "baseline_value": 0.41255584626877334,
+              "valid_items": 984,
+              "total_items": 984
+            },
+            "71043": {
+              "model_value": 0.3711767030262702,
+              "baseline_value": 0.41255584626877334,
+              "valid_items": 984,
+              "total_items": 984
+            },
+            "71044": {
+              "model_value": 0.3711767038581831,
+              "baseline_value": 0.41255584626877334,
+              "valid_items": 984,
+              "total_items": 984
+            }
+          }
+        },
+        "dose_delta_log1p_rmse": {
+          "model_value": 0.06916612391457688,
+          "baseline_value": 0.0741342303724231,
+          "score": 51.73345923761506,
+          "coverage": {
+            "valid_items": 828,
+            "total_items": 828
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.06916611947411798,
+              "baseline_value": 0.0741342303724231,
+              "valid_items": 276,
+              "total_items": 276
+            },
+            "71043": {
+              "model_value": 0.06916612543366078,
+              "baseline_value": 0.0741342303724231,
+              "valid_items": 276,
+              "total_items": 276
+            },
+            "71044": {
+              "model_value": 0.06916612683595187,
+              "baseline_value": 0.0741342303724231,
+              "valid_items": 276,
+              "total_items": 276
+            }
+          }
+        },
+        "deg_sign_acc": {
+          "model_value": 0.8482596801346802,
+          "baseline_value": null,
+          "score": 84.82596801346803,
+          "coverage": {
+            "valid_items": 2952,
+            "total_items": 2952
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.8482596801346802,
+              "baseline_value": null,
+              "valid_items": 984,
+              "total_items": 984
+            },
+            "71043": {
+              "model_value": 0.8482596801346802,
+              "baseline_value": null,
+              "valid_items": 984,
+              "total_items": 984
+            },
+            "71044": {
+              "model_value": 0.8482596801346802,
+              "baseline_value": null,
+              "valid_items": 984,
+              "total_items": 984
+            }
+          }
+        },
+        "drug_spec_pearson": {
+          "model_value": 0.0023455866207868995,
+          "baseline_value": null,
+          "score": 50.11727933103934,
+          "coverage": {
+            "valid_items": 2862,
+            "total_items": 2862
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.002345692321536116,
+              "baseline_value": null,
+              "valid_items": 954,
+              "total_items": 954
+            },
+            "71043": {
+              "model_value": 0.0023455383685837806,
+              "baseline_value": null,
+              "valid_items": 954,
+              "total_items": 954
+            },
+            "71044": {
+              "model_value": 0.0023455291722408026,
+              "baseline_value": null,
+              "valid_items": 954,
+              "total_items": 954
+            }
+          }
+        },
+        "line_spec_pearson": {
+          "model_value": 0.1042312016038318,
+          "baseline_value": null,
+          "score": 55.21156008019159,
+          "coverage": {
+            "valid_items": 2376,
+            "total_items": 2376
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.10423127446717602,
+              "baseline_value": null,
+              "valid_items": 792,
+              "total_items": 792
+            },
+            "71043": {
+              "model_value": 0.10423120775656447,
+              "baseline_value": null,
+              "valid_items": 792,
+              "total_items": 792
+            },
+            "71044": {
+              "model_value": 0.1042311225877549,
+              "baseline_value": null,
+              "valid_items": 792,
+              "total_items": 792
+            }
+          }
+        },
+        "drug_pds": {
+          "model_value": 0.5093415948529585,
+          "baseline_value": null,
+          "score": 50.93415948529585,
+          "coverage": {
+            "valid_items": 2862,
+            "total_items": 2862
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.5093415948529585,
+              "baseline_value": null,
+              "valid_items": 954,
+              "total_items": 954
+            },
+            "71043": {
+              "model_value": 0.5093415948529585,
+              "baseline_value": null,
+              "valid_items": 954,
+              "total_items": 954
+            },
+            "71044": {
+              "model_value": 0.5093415948529585,
+              "baseline_value": null,
+              "valid_items": 954,
+              "total_items": 954
+            }
+          }
+        }
+      },
+      "score": 53.597176014614575
+    }
+  },
+  "supplements": {
+    "supplement_test_drug_validation_line": {
+      "metrics": {
+        "population_log1p_mae": {
+          "model_value": 0.0414118589196991,
+          "baseline_value": 0.0416940765776956,
+          "score": 50.16979392404851,
+          "coverage": {
+            "valid_items": 2952,
+            "total_items": 2952
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.041411859429465854,
+              "baseline_value": 0.0416940765776956,
+              "valid_items": 984,
+              "total_items": 984
+            },
+            "71043": {
+              "model_value": 0.04141185877651728,
+              "baseline_value": 0.0416940765776956,
+              "valid_items": 984,
+              "total_items": 984
+            },
+            "71044": {
+              "model_value": 0.04141185855311416,
+              "baseline_value": 0.0416940765776956,
+              "valid_items": 984,
+              "total_items": 984
+            }
+          }
+        },
+        "swd": {
+          "model_value": 0.15243823692030073,
+          "baseline_value": 0.15810015998489843,
+          "score": 50.91163011096599,
+          "coverage": {
+            "valid_items": 2952,
+            "total_items": 2952
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.15257385424484424,
+              "baseline_value": 0.15824361172088602,
+              "valid_items": 984,
+              "total_items": 984
+            },
+            "71043": {
+              "model_value": 0.15248003342355584,
+              "baseline_value": 0.15814564530852368,
+              "valid_items": 984,
+              "total_items": 984
+            },
+            "71044": {
+              "model_value": 0.1522608230925021,
+              "baseline_value": 0.15791122292528562,
+              "valid_items": 984,
+              "total_items": 984
+            }
+          }
+        },
+        "deg_log1p_rmse": {
+          "model_value": 0.3853135405451598,
+          "baseline_value": 0.427966561283982,
+          "score": 52.62228355537604,
+          "coverage": {
+            "valid_items": 2952,
+            "total_items": 2952
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.3853135563682935,
+              "baseline_value": 0.427966561283982,
+              "valid_items": 984,
+              "total_items": 984
+            },
+            "71043": {
+              "model_value": 0.3853135210471243,
+              "baseline_value": 0.427966561283982,
+              "valid_items": 984,
+              "total_items": 984
+            },
+            "71044": {
+              "model_value": 0.38531354422006164,
+              "baseline_value": 0.427966561283982,
+              "valid_items": 984,
+              "total_items": 984
+            }
+          }
+        },
+        "dose_delta_log1p_rmse": {
+          "model_value": 0.07547889564244338,
+          "baseline_value": 0.0799146177170532,
+          "score": 51.42725458055252,
+          "coverage": {
+            "valid_items": 828,
+            "total_items": 828
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.07547890030286149,
+              "baseline_value": 0.0799146177170532,
+              "valid_items": 276,
+              "total_items": 276
+            },
+            "71043": {
+              "model_value": 0.07547889045049941,
+              "baseline_value": 0.0799146177170532,
+              "valid_items": 276,
+              "total_items": 276
+            },
+            "71044": {
+              "model_value": 0.07547889617396926,
+              "baseline_value": 0.0799146177170532,
+              "valid_items": 276,
+              "total_items": 276
+            }
+          }
+        },
+        "deg_sign_acc": {
+          "model_value": 0.8328748874582207,
+          "baseline_value": null,
+          "score": 83.28748874582207,
+          "coverage": {
+            "valid_items": 2952,
+            "total_items": 2952
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.8328748874582207,
+              "baseline_value": null,
+              "valid_items": 984,
+              "total_items": 984
+            },
+            "71043": {
+              "model_value": 0.8328748874582207,
+              "baseline_value": null,
+              "valid_items": 984,
+              "total_items": 984
+            },
+            "71044": {
+              "model_value": 0.8328748874582207,
+              "baseline_value": null,
+              "valid_items": 984,
+              "total_items": 984
+            }
+          }
+        },
+        "drug_spec_pearson": {
+          "model_value": 0.004451391883677086,
+          "baseline_value": null,
+          "score": 50.22256959418385,
+          "coverage": {
+            "valid_items": 2862,
+            "total_items": 2862
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.004451352498598716,
+              "baseline_value": null,
+              "valid_items": 954,
+              "total_items": 954
+            },
+            "71043": {
+              "model_value": 0.00445141890455038,
+              "baseline_value": null,
+              "valid_items": 954,
+              "total_items": 954
+            },
+            "71044": {
+              "model_value": 0.004451404247882163,
+              "baseline_value": null,
+              "valid_items": 954,
+              "total_items": 954
+            }
+          }
+        },
+        "line_spec_pearson": {
+          "model_value": 0.10694656505454732,
+          "baseline_value": null,
+          "score": 55.347328252727365,
+          "coverage": {
+            "valid_items": 2376,
+            "total_items": 2376
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.10694649910126879,
+              "baseline_value": null,
+              "valid_items": 792,
+              "total_items": 792
+            },
+            "71043": {
+              "model_value": 0.10694665124339377,
+              "baseline_value": null,
+              "valid_items": 792,
+              "total_items": 792
+            },
+            "71044": {
+              "model_value": 0.10694654481897943,
+              "baseline_value": null,
+              "valid_items": 792,
+              "total_items": 792
+            }
+          }
+        },
+        "drug_pds": {
+          "model_value": 0.5106879669853155,
+          "baseline_value": null,
+          "score": 51.06879669853155,
+          "coverage": {
+            "valid_items": 2862,
+            "total_items": 2862
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.5106879669853155,
+              "baseline_value": null,
+              "valid_items": 954,
+              "total_items": 954
+            },
+            "71043": {
+              "model_value": 0.5106879669853155,
+              "baseline_value": null,
+              "valid_items": 954,
+              "total_items": 954
+            },
+            "71044": {
+              "model_value": 0.5106879669853155,
+              "baseline_value": null,
+              "valid_items": 954,
+              "total_items": 954
+            }
+          }
+        }
+      }
+    },
+    "supplement_validation_drug_test_line": {
+      "metrics": {
+        "population_log1p_mae": {
+          "model_value": 0.04049234809620624,
+          "baseline_value": 0.04083281437269954,
+          "score": 50.20932406782678,
+          "coverage": {
+            "valid_items": 2763,
+            "total_items": 2763
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.04049234758435375,
+              "baseline_value": 0.04083281437269954,
+              "valid_items": 921,
+              "total_items": 921
+            },
+            "71043": {
+              "model_value": 0.040492348470382626,
+              "baseline_value": 0.04083281437269954,
+              "valid_items": 921,
+              "total_items": 921
+            },
+            "71044": {
+              "model_value": 0.04049234823388235,
+              "baseline_value": 0.04083281437269954,
+              "valid_items": 921,
+              "total_items": 921
+            }
+          }
+        },
+        "swd": {
+          "model_value": 0.16556314105277337,
+          "baseline_value": 0.17522245984502324,
+          "score": 51.417213457200425,
+          "coverage": {
+            "valid_items": 2763,
+            "total_items": 2763
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.1654783810276335,
+              "baseline_value": 0.17550096072574162,
+              "valid_items": 921,
+              "total_items": 921
+            },
+            "71043": {
+              "model_value": 0.16606178933885526,
+              "baseline_value": 0.1752083411616432,
+              "valid_items": 921,
+              "total_items": 921
+            },
+            "71044": {
+              "model_value": 0.16514925279183137,
+              "baseline_value": 0.17495807764768487,
+              "valid_items": 921,
+              "total_items": 921
+            }
+          }
+        },
+        "deg_log1p_rmse": {
+          "model_value": 0.40436220725341404,
+          "baseline_value": 0.4429410613248357,
+          "score": 52.27656705114308,
+          "coverage": {
+            "valid_items": 2763,
+            "total_items": 2763
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.4043622085676048,
+              "baseline_value": 0.4429410613248357,
+              "valid_items": 921,
+              "total_items": 921
+            },
+            "71043": {
+              "model_value": 0.4043622126010309,
+              "baseline_value": 0.4429410613248357,
+              "valid_items": 921,
+              "total_items": 921
+            },
+            "71044": {
+              "model_value": 0.4043622005916064,
+              "baseline_value": 0.4429410613248357,
+              "valid_items": 921,
+              "total_items": 921
+            }
+          }
+        },
+        "dose_delta_log1p_rmse": {
+          "model_value": 0.07265417582354922,
+          "baseline_value": 0.07816921482731692,
+          "score": 51.82831024417632,
+          "coverage": {
+            "valid_items": 801,
+            "total_items": 801
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.07265417662471892,
+              "baseline_value": 0.07816921482731692,
+              "valid_items": 267,
+              "total_items": 267
+            },
+            "71043": {
+              "model_value": 0.07265417482746944,
+              "baseline_value": 0.07816921482731692,
+              "valid_items": 267,
+              "total_items": 267
+            },
+            "71044": {
+              "model_value": 0.07265417601845929,
+              "baseline_value": 0.07816921482731692,
+              "valid_items": 267,
+              "total_items": 267
+            }
+          }
+        },
+        "deg_sign_acc": {
+          "model_value": 0.8506622710837827,
+          "baseline_value": null,
+          "score": 85.06622710837827,
+          "coverage": {
+            "valid_items": 2763,
+            "total_items": 2763
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.8506622710837827,
+              "baseline_value": null,
+              "valid_items": 921,
+              "total_items": 921
+            },
+            "71043": {
+              "model_value": 0.8506622710837827,
+              "baseline_value": null,
+              "valid_items": 921,
+              "total_items": 921
+            },
+            "71044": {
+              "model_value": 0.8506622710837827,
+              "baseline_value": null,
+              "valid_items": 921,
+              "total_items": 921
+            }
+          }
+        },
+        "drug_spec_pearson": {
+          "model_value": 0.02549918724260358,
+          "baseline_value": null,
+          "score": 51.274959362130176,
+          "coverage": {
+            "valid_items": 2691,
+            "total_items": 2691
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.025499216065875217,
+              "baseline_value": null,
+              "valid_items": 897,
+              "total_items": 897
+            },
+            "71043": {
+              "model_value": 0.025499212747775123,
+              "baseline_value": null,
+              "valid_items": 897,
+              "total_items": 897
+            },
+            "71044": {
+              "model_value": 0.02549913291416039,
+              "baseline_value": null,
+              "valid_items": 897,
+              "total_items": 897
+            }
+          }
+        },
+        "line_spec_pearson": {
+          "model_value": 0.11394523982655129,
+          "baseline_value": null,
+          "score": 55.697261991327565,
+          "coverage": {
+            "valid_items": 2349,
+            "total_items": 2349
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.11394522843422282,
+              "baseline_value": null,
+              "valid_items": 783,
+              "total_items": 783
+            },
+            "71043": {
+              "model_value": 0.11394527883422569,
+              "baseline_value": null,
+              "valid_items": 783,
+              "total_items": 783
+            },
+            "71044": {
+              "model_value": 0.11394521221120535,
+              "baseline_value": null,
+              "valid_items": 783,
+              "total_items": 783
+            }
+          }
+        },
+        "drug_pds": {
+          "model_value": 0.53368940038994,
+          "baseline_value": null,
+          "score": 53.368940038994,
+          "coverage": {
+            "valid_items": 2691,
+            "total_items": 2691
+          },
+          "per_seed": {
+            "71042": {
+              "model_value": 0.53368940038994,
+              "baseline_value": null,
+              "valid_items": 897,
+              "total_items": 897
+            },
+            "71043": {
+              "model_value": 0.53368940038994,
+              "baseline_value": null,
+              "valid_items": 897,
+              "total_items": 897
+            },
+            "71044": {
+              "model_value": 0.53368940038994,
+              "baseline_value": null,
+              "valid_items": 897,
+              "total_items": 897
+            }
+          }
+        }
+      }
+    }
+  },
+  "ridge_meta": {
+    "best_alpha": 30000.0,
+    "val_mse": 0.005773396231234074,
+    "feature_dim": 4164
+  }
+}

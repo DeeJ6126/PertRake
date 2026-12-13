@@ -335,7 +335,8 @@ class CellDriftingPredictor:
 
 def run_official(root=DEFAULT_ROOT, *, pop_ckpt, drifting_ckpt=None, dmso_shape_only=False, split='validation',
                  batch_size=32, decode_batch_size=256, calibrate_mean=True, device='cuda', out=None,
-                 vae_ckpt=None, vae_dir=None, vae=None, readout_mode='poisson_ipf', ensemble_weights=None):
+                 raw_out=None, vae_ckpt=None, vae_dir=None, vae=None, readout_mode='poisson_ipf',
+                 ensemble_weights=None):
     """Load the perturbation predictor and write its official report when requested.
 
     Defaults to the frozen simplified pipeline (Pathway-VAE DMSO decoding +
@@ -357,7 +358,7 @@ def run_official(root=DEFAULT_ROOT, *, pop_ckpt, drifting_ckpt=None, dmso_shape_
                                       drifting=drifting, calibrate_mean=calibrate_mean,
                                       decode_batch_size=decode_batch_size, readout_mode=readout_mode)
     del population
-    report = evaluate_predictions(ref, predictor, scale='cp10k', batch_size=batch_size)
+    report = evaluate_predictions(ref, predictor, scale='cp10k', batch_size=batch_size, raw_out=raw_out)
     if out is not None:
         out = Path(out)
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -385,6 +386,8 @@ def main(argv=None, *, vae=None):
     parser.add_argument('--vae-ckpt', type=Path)
     parser.add_argument('--vae-dir', type=Path)
     parser.add_argument('--out', type=Path)
+    parser.add_argument('--raw-out', type=Path,
+                        help='Optional Parquet path for per-condition/per-group raw metrics used by cluster bootstrap')
     args = parser.parse_args(argv)
     report = run_official(**vars(args), vae=vae)
     if args.out is None:

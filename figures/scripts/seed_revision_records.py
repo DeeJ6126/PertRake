@@ -17,24 +17,19 @@ def saved_at(path):
 
 def checkpoint(model, seed):
     if model.startswith("pertrake"):
-        return "checkpoint", f"Runs/Fig4_ablation/pop_C3_fcfp4_only_seed{seed}/best.pt"
+        return "checkpoint", f"Runs/pertrake_anchor/seed{seed}/best.pt"
     if model == "cellflow":
         suffix = "" if seed == 42 else f"_s{seed}"
-        return "data", f"Runs/Baselines_extra/cellflow/full_E_gene_w1024_ema{suffix}/last.cf"
+        return "checkpoint", f"Runs/Baselines_extra/cellflow/full_E_gene_w1024_ema{suffix}/last.cf"
     if model == "fingerprint_nn":
         return "", ""
-    folders = {
-        "prnet": ("prnet_full", "prnet"),
-        "chemcpa_v2": ("chemcpa_v2_full", "chemcpa"),
-        "perturbnet_morgan": ("perturbnet_full", "perturbnet"),
-        "state_st_6k": ("state_st_full_6k", "state_st_6k"),
+    prefixes = {
+        "prnet": "prnet",
+        "chemcpa_v2": "chemcpa",
+        "perturbnet_morgan": "perturbnet",
+        "state_st_6k": "state_st_6k",
     }
-    legacy, prefix = folders[model]
-    return (
-        ("checkpoint", f"Runs/Baselines_v2/{legacy}/best.pt")
-        if seed == 42
-        else ("data", f"Runs/Baselines_3seed/{prefix}_s{seed}/best.pt")
-    )
+    return "checkpoint", f"Runs/Baselines_3seed/{prefixes[model]}_s{seed}/best.pt"
 
 
 def comparison():

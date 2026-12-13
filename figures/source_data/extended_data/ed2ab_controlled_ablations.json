@@ -1,0 +1,141 @@
+{
+  "PertRake_Full": {
+    "n_seeds": 3,
+    "overall_8metric": 63.6224,
+    "overall_seed_sd": 0.0477,
+    "heldout_4metric": 62.2199,
+    "tasks": {
+      "combo": 73.1739,
+      "new_line": 68.8762,
+      "new_drug": 56.5143,
+      "double_new": 55.9254
+    }
+  },
+  "Raw_plus_eps_IPF": {
+    "n_seeds": 3,
+    "overall_8metric": 63.5291,
+    "overall_seed_sd": 0.046,
+    "heldout_4metric": 61.9867,
+    "tasks": {
+      "combo": 72.7434,
+      "new_line": 68.6352,
+      "new_drug": 56.6129,
+      "double_new": 56.1249
+    }
+  },
+  "Binary_1024_FCFP4": {
+    "n_seeds": 3,
+    "overall_8metric": 63.5085,
+    "overall_seed_sd": 0.0221,
+    "heldout_4metric": 61.9934,
+    "tasks": {
+      "combo": 72.986,
+      "new_line": 68.7287,
+      "new_drug": 56.4963,
+      "double_new": 55.823
+    }
+  },
+  "Binary_2048_ECFP4": {
+    "n_seeds": 3,
+    "overall_8metric": 63.4889,
+    "overall_seed_sd": 0.0621,
+    "heldout_4metric": 62.1505,
+    "tasks": {
+      "combo": 73.1649,
+      "new_line": 68.813,
+      "new_drug": 56.2546,
+      "double_new": 55.7232
+    }
+  },
+  "No_VAE_PCA_Anchor": {
+    "n_seeds": 3,
+    "overall_8metric": 62.4594,
+    "overall_seed_sd": 0.1053,
+    "heldout_4metric": 61.0707,
+    "tasks": {
+      "combo": 73.1179,
+      "new_line": 65.8681,
+      "new_drug": 56.5344,
+      "double_new": 54.3173
+    }
+  },
+  "Base_Loss_Only": {
+    "n_seeds": 3,
+    "overall_8metric": 62.1829,
+    "overall_seed_sd": 0.0688,
+    "heldout_4metric": 61.4279,
+    "tasks": {
+      "combo": 71.3667,
+      "new_line": 67.0792,
+      "new_drug": 55.6755,
+      "double_new": 54.6101
+    }
+  },
+  "Linear_Ridge_Q0_IPF": {
+    "n_seeds": 1,
+    "overall_8metric": 58.9866,
+    "overall_seed_sd": null,
+    "heldout_4metric": 58.8177,
+    "tasks": {
+      "combo": 66.0325,
+      "new_line": 61.1582,
+      "new_drug": 55.1584,
+      "double_new": 53.5972
+    }
+  },
+  "True_Zero_VAE": {
+    "updated_at": "2026-12-08 15:38:16",
+    "seeds": {
+      "42": {
+        "overall": 62.338,
+        "heldout4": 60.8517,
+        "tasks": {
+          "combo": 72.6284,
+          "new_line": 65.7705,
+          "new_drug": 56.4579,
+          "double_new": 54.4953
+        }
+      },
+      "43": {
+        "overall": 62.4565,
+        "heldout4": 60.8844,
+        "tasks": {
+          "combo": 72.6685,
+          "new_line": 65.7102,
+          "new_drug": 56.7937,
+          "double_new": 54.6535
+        }
+      },
+      "44": {
+        "overall": 62.2905,
+        "heldout4": 60.7651,
+        "tasks": {
+          "combo": 72.5834,
+          "new_line": 65.5776,
+          "new_drug": 56.5624,
+          "double_new": 54.4385
+        }
+      }
+    },
+    "aggregate": {
+      "n_seeds": 3,
+      "overall_mean": 62.3617,
+      "overall_sd": 0.0855,
+      "heldout4_mean": 60.8337,
+      "heldout4_sd": 0.0616,
+      "tasks_mean": {
+        "combo": 72.6268,
+        "new_line": 65.6861,
+        "new_drug": 56.6047,
+        "double_new": 54.5291
+      },
+      "tasks_sd": {
+        "combo": 0.0426,
+        "new_line": 0.0987,
+        "new_drug": 0.1718,
+        "double_new": 0.1114
+      }
+    },
+    "wall_seconds": 11883.9
+  }
+}

@@ -1048,7 +1048,7 @@ def train_perturbnet(
 
 
 def eval_official_perturbnet(root=DEFAULT_ROOT, *, ckpt, out_native, out_poisson=None,
-                             out_global_dmso_lib=None, split='validation', device='cuda', cond_batch=16):
+                             out_global_dmso_lib=None, raw_out=None, split='validation', device='cuda', cond_batch=16):
     spec = resolve_eval_split(split)
     root = Path(root)
     gen = root / GEN_DIR
@@ -1064,7 +1064,7 @@ def eval_official_perturbnet(root=DEFAULT_ROOT, *, ckpt, out_native, out_poisson
 
     predictor = PerturbNetOfficialPredictor(wrapper, manifest, dmso_libs, drug_to_idx, line_to_idx,
                                             torch.device(device), poisson_sensitivity=False, cond_batch=cond_batch)
-    report_native = mask_perturbnet_na_tasks(evaluate_predictions(ref, predictor, scale='cp10k', batch_size=32))
+    report_native = mask_perturbnet_na_tasks(evaluate_predictions(ref, predictor, scale='cp10k', batch_size=32, raw_out=raw_out))
     report_native['model_meta'] = dict(
         model='PerturbNet-Morgan', split=spec['ref_name'], preset=meta.get('preset'),
         readout='native_scvi_nb_zinb_matched_dmso_lib',
@@ -1129,6 +1129,7 @@ def main(argv=None):
     ev.add_argument('--out-native', type=Path, required=True)
     ev.add_argument('--out-poisson', type=Path)
     ev.add_argument('--out-global-dmso-lib', type=Path)
+    ev.add_argument('--raw-out', type=Path)
     ev.add_argument('--split', choices=('validation', 'test_locked'), default='validation')
     ev.add_argument('--device', default='cuda')
     ev.add_argument('--cond-batch', type=int, default=16)
@@ -1146,7 +1147,7 @@ def main(argv=None):
         eval_official_perturbnet(
             root=args.root, ckpt=args.ckpt, out_native=args.out_native,
             out_poisson=args.out_poisson, out_global_dmso_lib=args.out_global_dmso_lib,
-            split=args.split, device=args.device, cond_batch=args.cond_batch,
+            raw_out=args.raw_out, split=args.split, device=args.device, cond_batch=args.cond_batch,
         )
 
 

@@ -1,16 +1,18 @@
 #!/usr/bin/env bash
-# Portable VAE training & scoring helper for CellDrifting.
-# Usage: CELLDRIFTING_ROOT=/path/to/data PYTHON=python bash scripts/run_vae_ablation.sh <arm> [--test]
+# Portable VAE training helper for PertRake (default: 7.40M sparse PertRake VAE;
+# pass --dense for the parameter-matched 7.39M dense ablation, or use legacy
+# celldrifting.vae.train_vae --arm <name> for historical stage-0 archive arms).
+#
+# Usage:
+#   CELLDRIFTING_ROOT=/path/to/workspace PYTHON=python \
+#     bash scripts/run_vae_ablation.sh --seed 42 [--dense]
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ROOT="${CELLDRIFTING_ROOT:-${REPO_ROOT}}"
 PY="${PYTHON:-python}"
-ARM="${1:-Dense2048_D512}"
-shift || true
 
 export CELLDRIFTING_ROOT="${ROOT}"
 export PYTHONPATH="${REPO_ROOT}${PYTHONPATH:+:${PYTHONPATH}}"
 
-"${PY}" -u -m celldrifting.vae.train_vae --arm "${ARM}"
-"${PY}" -u -m celldrifting.vae.score_vae --arm "${ARM}" "$@"
+"${PY}" -u "${REPO_ROOT}/scripts/train_pertrake_vae.py" --root "${ROOT}" "$@"

@@ -11,9 +11,17 @@ if [[ ! "${REVISION}" =~ ^[0-9a-fA-F]{40}$ ]]; then
 fi
 
 DEST="${ROOT}/RawData/Tahoe/full_expression"
+META_DEST="${ROOT}/RawData/Tahoe/metadata"
 FIRST="${1:-0}"
 LAST="${2:-3387}"
-mkdir -p "${DEST}"
+mkdir -p "${DEST}" "${META_DEST}"
+
+OBS_META="${META_DEST}/obs_metadata.parquet"
+if [ ! -s "${OBS_META}" ]; then
+    meta_url="https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/${REVISION}/metadata/obs_metadata.parquet"
+    curl -L --fail --retry 5 --retry-delay 5 -o "${OBS_META}.partial.$$" "${meta_url}"
+    mv "${OBS_META}.partial.$$" "${OBS_META}"
+fi
 
 REV_FILE="${DEST}/.tahoe_revision"
 if [ -f "${REV_FILE}" ]; then

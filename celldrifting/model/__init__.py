@@ -1,14 +1,15 @@
-"""Active core model components for PertRake (frozen simplified architecture).
+"""Active core model components for PertRake.
 
-PertRake (Pure RDKit ECFP4-count Option 0; zero external pretrained chemical LMs):
-  1. Pathway-Structured VAE (``celldrifting.vae``, frozen DMSO-only 40.24M prior)
+PertRake decouples single-cell chemical perturbation prediction via an explicit
+population target (22.36M stored parameters; 20.75M active at inference):
+  1. Control-only Pathway and Residual VAE (``celldrifting.vae.hardmask_model``,
+     frozen 7.40M PertRake VAE with 768 sparse Reactome/MSigDB C3 modules and 256 residual dims)
   2. Basal-Gated Population Anchor (``pop_head.StructuredPopResponseNet`` +
-     ``AsymmetricBasalGate``, 13.35M inference / 14.96M training, pure RDKit ``ecfp4_count``)
-  3. Calibrated ``Poisson-IPF`` Raking Readout (``infer.py`` + ``ipf_balance``, 0 learnable params)
+     ``AsymmetricBasalGate``, 14.96M training / 13.35M inference-active, pure RDKit ``ecfp4_count``)
+  3. Calibrated ``Poisson-IPF`` Readout (``infer.py`` + ``ipf_balance``, 0 learnable parameters)
 
-Ablated and superseded v1 modules (Stage 2 Drifting, Pathway-FiLM, Route B/C kernel
-priors) are cleanly isolated in ``celldrifting.model.ablations`` for Fig. 4
-reproducibility and backward-compatible checkpoint loading.
+Historical exploratory modules (Stage 2 Drifting, Pathway-FiLM, Route B/C kernel
+priors) are isolated in ``celldrifting.model.ablations`` for legacy checkpoint compatibility.
 """
 
 from pathlib import Path

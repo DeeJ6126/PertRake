@@ -825,7 +825,7 @@ def train_state_st(
     return out_dir / 'best.pt'
 
 
-def eval_official_state_st(root=DEFAULT_ROOT, *, ckpt, out_native, out_poisson=None,
+def eval_official_state_st(root=DEFAULT_ROOT, *, ckpt, out_native, out_poisson=None, raw_out=None,
                            split='validation', device='cuda', cond_batch=4, use_bf16=True, max_log1p=None):
     spec = resolve_eval_split(split)
     root = Path(root)
@@ -845,7 +845,7 @@ def eval_official_state_st(root=DEFAULT_ROOT, *, ckpt, out_native, out_poisson=N
     predictor = StateSTOfficialPredictor(wrapper, manifest, dmso_store, drug_to_idx, torch.device(device),
                                          poisson_sensitivity=False, cond_batch=cond_batch,
                                          use_bf16=use_bf16, max_log1p=cap_val)
-    report_native = evaluate_predictions(ref, predictor, scale='cp10k', batch_size=32)
+    report_native = evaluate_predictions(ref, predictor, scale='cp10k', batch_size=32, raw_out=raw_out)
     report_native['model_meta'] = dict(
         model='STATE-ST', split=spec['ref_name'], preset=meta.get('preset'), init_from=None, readout=readout_label,
         max_log1p=cap_val, n_params=meta.get('n_trainable_params'), gpu_hours=meta.get('gpu_hours'),
@@ -890,6 +890,7 @@ def main(argv=None):
     ev.add_argument('--ckpt', type=Path, required=True)
     ev.add_argument('--out-native', type=Path, required=True)
     ev.add_argument('--out-poisson', type=Path)
+    ev.add_argument('--raw-out', type=Path)
     ev.add_argument('--split', choices=('validation', 'test_locked'), default='validation')
     ev.add_argument('--device', default='cuda')
     ev.add_argument('--cond-batch', type=int, default=4)
@@ -907,7 +908,7 @@ def main(argv=None):
     else:
         eval_official_state_st(
             root=args.root, ckpt=args.ckpt, out_native=args.out_native,
-            out_poisson=args.out_poisson, split=args.split, device=args.device,
+            out_poisson=args.out_poisson, raw_out=args.raw_out, split=args.split, device=args.device,
             cond_batch=args.cond_batch, use_bf16=not args.no_bf16, max_log1p=args.max_log1p,
         )
 

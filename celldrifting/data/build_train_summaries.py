@@ -33,6 +33,7 @@ def _train_conditions(cohort_dir):
 
 
 def _dmso_pools(cohort_dir):
+    """Load DMSO pools; expects consecutive 0..N-1 dmso_pool_id indexing across splits."""
     pools = pd.read_parquet(cohort_dir / 'dmso_pools.parquet').sort_values('dmso_pool_id', ignore_index=True)
     if (pools.empty or not np.array_equal(pools.dmso_pool_id, np.arange(len(pools)))
             or not pools.ls.isin(DMSO_SPLITS).all() or (pools.dmso_n <= 0).any()):
@@ -82,17 +83,17 @@ def _latent_summaries(latent_dir, train, pools):
         raise ValueError('Latent index does not match the DMSO pools')
     dmso = {name: np.empty((len(pools), LATENT_DIM), dtype=np.float32) for name in
             ('dmso_z_mean', 'dmso_z_std', 'dmso_z_q25', 'dmso_z_q75', 'dmso_in_pert_z_mean')}
-    for pool_id, n_cells in pools[['dmso_pool_id', 'dmso_n']].itertuples(index=False, name=None):
+    for pos, (pool_id, n_cells) in enumerate(pools[['dmso_pool_id', 'dmso_n']].itertuples(index=False, name=None)):
         raw = store.read_dmso_pool(pool_id).astype(np.float64)
         if raw.shape != (n_cells, LATENT_DIM):
             raise ValueError(f'Latent cell count differs for DMSO pool {pool_id}')
         mean = raw.mean(axis=0)
         q25, q75 = np.quantile(raw, (0.25, 0.75), axis=0)
-        dmso['dmso_z_mean'][pool_id] = (mean - dmso_mean) / dmso_std
-        dmso['dmso_z_std'][pool_id] = raw.std(axis=0, ddof=0) / dmso_std
-        dmso['dmso_z_q25'][pool_id] = (q25 - dmso_mean) / dmso_std
-        dmso['dmso_z_q75'][pool_id] = (q75 - dmso_mean) / dmso_std
-        dmso['dmso_in_pert_z_mean'][pool_id] = (mean - pert_mean) / pert_std
+        dmso['dmso_z_mean'][pos] = (mean - dmso_mean) / dmso_std
+        dmso['dmso_z_std'][pos] = raw.std(axis=0, ddof=0) / dmso_std
+        dmso['dmso_z_q25'][pos] = (q25 - dmso_mean) / dmso_std
+        dmso['dmso_z_q75'][pos] = (q75 - dmso_mean) / dmso_std
+        dmso['dmso_in_pert_z_mean'][pos] = (mean - pert_mean) / pert_std
     arrays = dict(**dmso, train_z_mean=train_mean, train_z_std=train_std)
     if any(not np.isfinite(values).all() for values in arrays.values()):
         raise ValueError('Non-finite latent summary values')

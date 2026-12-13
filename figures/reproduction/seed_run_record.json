@@ -2,11 +2,17 @@
   "dataset": "Tahoe-100M",
   "benchmark_inputs": "input-manifest.tsv",
   "external_code": "upstream-revisions.tsv",
-  "comparison_figure_source_commit": "9aa63e5",
-  "phase_bootstrap_source_commit": "fb24a0c",
-  "mechanism_analysis_source_commit": "fe9e2f5",
-  "vae_checkpoint": "Runs/vae/Dense2048_D512/best.pt",
-  "neural_network_refits": 0,
+  "vae_architecture": "HardMaskPathwayVAE (7,400,671 params)",
+  "vae_mask_dir": "Runs/pertrake_mask_768",
+  "vae_mask_sha256": "f29a1476017f98cd3d9729ba16ed857ce59eab84db796dd8102aadcec88f83f3",
+  "vae_checkpoint": "Runs/pertrake_vae/seed42/best.pt",
+  "anchor_checkpoints": "Runs/pertrake_anchor/seed{42,43,44}/best.pt",
+  "latent_store": "ProcessedData/tahoe_full_gen/latents_pertrake_vae",
+  "raking_schedule": [
+    4,
+    4
+  ],
+  "raking_selection_split": "validation (5,762 New line conditions, 3 seeds x 3 draws)",
   "split": "test_locked",
   "protocol": "v2-2a",
   "training_seeds": [
@@ -20,113 +26,25 @@
     71044
   ],
   "generated_cells_per_condition": 256,
-  "comparison_new_runs": {
-    "4c": {
-      "prnet": {
-        "runs": 9,
-        "conditions_per_run": 5562
-      },
-      "perturbnet_morgan": {
-        "runs": 9,
-        "conditions_per_run": 5562
-      },
-      "chemcpa_v2": {
-        "runs": 9,
-        "conditions_per_run": 5562
-      },
-      "state_st_6k": {
-        "runs": 9,
-        "conditions_per_run": 5562
-      }
-    },
-    "6b": {
-      "pertrake": {
-        "runs": 9,
-        "conditions_per_run": 5762
-      },
-      "pertrake_no_post_ipf": {
-        "runs": 9,
-        "conditions_per_run": 5762
-      },
-      "pertrake_smooth_ipf": {
-        "runs": 9,
-        "conditions_per_run": 5762
-      },
-      "cellflow": {
-        "runs": 9,
-        "conditions_per_run": 5762
-      },
-      "prnet": {
-        "runs": 9,
-        "conditions_per_run": 5762
-      },
-      "state_st_6k": {
-        "runs": 9,
-        "conditions_per_run": 5762
-      },
-      "fingerprint_nn": {
-        "runs": 3,
-        "conditions_per_run": 5762
-      }
+  "pertrake_overall_score": {
+    "mean": 63.6224,
+    "seed_sd": 0.0477,
+    "tasks": {
+      "combo": 73.1739,
+      "new_line": 68.8762,
+      "new_drug": 56.5143,
+      "double_new": 55.9254
     }
   },
-  "fig4c_reused": {
-    "pertrake": 9,
-    "no_post_ipf": 9
+  "fig5a_validation_selection": {
+    "n_conditions": 5762,
+    "hierarchy": "plate -> drug -> dose -> parent_group -> line",
+    "l1_44": 4.941522193904448e-07,
+    "swd_44": 0.1191340196463797,
+    "swd_66": 0.1191340113679568,
+    "delta_swd_44_to_66": 8.278422891638826e-09
   },
-  "fig7_phase_source": "same Fig. 6b condition-level predictions",
-  "fig5_mechanism": {
-    "conditions": 381,
-    "runs": 9,
-    "summary": {
-      "hallmark_q5_50_indep_dmso_r": {
-        "checkpoint_values": {
-          "42": 0.862695355005298,
-          "43": 0.8442752334769084,
-          "44": 0.8591710935187261
-        },
-        "mean": 0.8553805606669775,
-        "checkpoint_sd": 0.009777592942810633
-      },
-      "hallmark_q5_50_partial_quad_r": {
-        "checkpoint_values": {
-          "42": 0.7506753694533829,
-          "43": 0.7321217467965179,
-          "44": 0.7426846207355771
-        },
-        "mean": 0.7418272456618259,
-        "checkpoint_sd": 0.009306478788250198
-      },
-      "deg_top200_indep_dmso_mean_r": {
-        "checkpoint_values": {
-          "42": 0.6022533918024865,
-          "43": 0.6022228568897618,
-          "44": 0.6054733660545777
-        },
-        "mean": 0.603316538248942,
-        "checkpoint_sd": 0.0018679300663023196
-      },
-      "kl_vs_novel_r": {
-        "checkpoint_values": {
-          "42": 0.7003324839770345,
-          "43": 0.6732668528369725,
-          "44": 0.6872740195995556
-        },
-        "mean": 0.6869577854711876,
-        "checkpoint_sd": 0.013535586439841901
-      },
-      "swd_q5_at_four_steps": {
-        "checkpoint_values": {
-          "42": 0.1760426869323431,
-          "43": 0.17720195234396569,
-          "44": 0.1773237548255395
-        },
-        "mean": 0.17685613136728276,
-        "checkpoint_sd": 0.0007070911169574377
-      }
-    }
-  },
-  "fig5e": {
+  "fig5b_ed6b_h4_conditions": {
     "cell_line": "H4",
     "dose_uM": 5.0,
     "display_seed": [
@@ -136,18 +54,11 @@
     "display_cells_per_group": 156,
     "drug_conditions": {
       "Trametinib": 10048,
-      "Palbociclib": 10315,
+      "palbociclib": 10315,
       "Ixazomib citrate": 10023
-    },
-    "supplementary_model_condition_rows": 18
+    }
   },
   "tables": [
-    "comparison_metrics_by_draw.csv",
-    "fig7_cases_by_seed.csv",
-    "fig5_mechanism_by_seed.csv",
-    "fig5_run_times.csv",
-    "fig5e_model_comparison.csv",
-    "fig5e_model_draws.csv",
-    "state_st_96k.csv"
+    "Supplementary_Table_1_Tahoe100M_Full_Benchmark.csv"
   ]
 }

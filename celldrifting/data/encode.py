@@ -1,6 +1,7 @@
 """Encode the frozen Option-C perturbation cohort and three DMSO splits."""
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -26,7 +27,7 @@ from .raw_reader import RoleFileReader, build_token_map, load_gene_axis, rows_in
 
 VAE_DIR = Path('ProcessedData/tahoe_full_vae')
 TEST_VAE_DIR = Path('ProcessedData/tahoe_full_vae_test')
-CHECKPOINT = Path(os.environ.get('CELLDRIFTING_VAE_CKPT', 'Runs/vae/Dense2048_D512/best.pt'))
+CHECKPOINT = Path(os.environ.get('CELLDRIFTING_VAE_CKPT', 'Runs/pertrake_vae/seed42/best.pt'))
 _MODEL_LOCK = Lock()
 
 
@@ -39,6 +40,52 @@ def _training_module():
         finally:
             del sys.modules['fcntl']
     return import_module('celldrifting.vae.train_vae')
+
+
+def _file_sha256(path):
+    h = hashlib.sha256()
+    with Path(path).open('rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _vae_provenance(checkpoint, model, state):
+    cfg = state.get('config', {})
+    return dict(
+        checkpoint_name=Path(checkpoint).name,
+        checkpoint_sha256=_file_sha256(checkpoint),
+        seed=cfg.get('seed'),
+        arch=type(model).__name__,
+        n_params=int(sum(p.numel() for p in model.parameters())),
+        genes=int(model.genes),
+        pathways=int(model.pathways),
+        residual_dim=int(model.residual_dim),
+        encoder_first_rank=cfg.get('encoder_first_rank'),
+        encoder_hidden=list(cfg.get('encoder_hidden', [])),
+        residual_hidden=list(cfg.get('residual_hidden', [])),
+        mask_dir=cfg.get('mask_dir'),
+        mask_sha256=cfg.get('mask_sha256'),
+    )
+
+
+def _provenance_signature(prov):
+    keys = ('checkpoint_sha256', 'arch', 'n_params', 'genes', 'pathways', 'residual_dim',
+            'encoder_first_rank', 'encoder_hidden', 'residual_hidden', 'mask_sha256')
+    return {k: prov.get(k) for k in keys}
+
+
+def _verify_store_provenance(store_dir, provenance):
+    if provenance is None:
+        return
+    path = store_dir / 'vae_provenance.json'
+    if path.is_file():
+        existing = json.loads(path.read_text(encoding='utf-8'))
+        if _provenance_signature(existing) != _provenance_signature(provenance):
+            raise ValueError(
+                'Existing latent store was encoded by a different VAE configuration or mask; '
+                'use a fresh --store-dir'
+            )
 
 
 def load_vae(checkpoint, vae_dir, device):
@@ -55,6 +102,7 @@ def load_vae(checkpoint, vae_dir, device):
     if (model.pathways, model.residual_dim) != (PATHWAY_DIM, RESIDUAL_DIM):
         raise ValueError('Checkpoint does not have the Option-C latent dimensions')
     model.load_state_dict(state['model'], strict=True)
+    model._vae_provenance = _vae_provenance(checkpoint, model, state)
     return model.to(device).eval().requires_grad_(False)
 
 
@@ -123,8 +171,10 @@ def check_precision(model, vae_dir, store_dir, device, sample=None):
     return metrics
 
 
-def encode_dmso(model, cohort_dir, vae_dir, test_dir, store_dir, device, batch_size):
+def encode_dmso(model, cohort_dir, vae_dir, test_dir, store_dir, device, batch_size, splits=DMSO_SPLITS):
     """Write split-local DMSO pools in pool ID, shard, and source row order."""
+    provenance = getattr(model, '_vae_provenance', None)
+    _verify_store_provenance(store_dir, provenance)
     pools = dmso_index(pd.read_parquet(cohort_dir / 'dmso_pools.parquet'))
     starts = pools.split_start_row.to_numpy()
     stops = pools.split_stop_row.to_numpy()
@@ -132,7 +182,7 @@ def encode_dmso(model, cohort_dir, vae_dir, test_dir, store_dir, device, batch_s
     by_key = pools.set_index(['ls', 'line', 'plate']).dmso_pool_id
     store_dir.mkdir(parents=True, exist_ok=True)
     with ExitStack() as stack:
-        for split in DMSO_SPLITS:
+        for split in splits:
             directory = test_dir if split == 'test' else vae_dir
             strata = pd.read_csv(directory / 'strata.csv').query('ls == @split').set_index('stratum')
             keys = pd.MultiIndex.from_frame(strata[['ls', 'line', 'plate']])
@@ -159,21 +209,24 @@ def encode_dmso(model, cohort_dir, vae_dir, test_dir, store_dir, device, batch_s
                             raise ValueError(f'DMSO count exceeds dmso_pools for pool {pool_id}')
                         output[start:stop] = selected
                         cursor[pool_id] = stop
-        mismatch = np.flatnonzero(cursor != stops)
+        mismatch = np.flatnonzero((cursor != stops) & pools.ls.isin(splits).to_numpy())
         if len(mismatch):
             raise ValueError(f'DMSO count differs from dmso_pools for pool {pools.dmso_pool_id.iloc[mismatch[0]]}')
         (store_dir / 'encode.complete.json').unlink(missing_ok=True)
         (store_dir / 'train_latent_stats.npz').unlink(missing_ok=True)
     write_parquet(store_dir / 'dmso_index.parquet', pools)
+    write_json(store_dir / 'dmso_splits.json', dict(encoded_splits=list(splits)))
+    if provenance is not None:
+        write_json(store_dir / 'vae_provenance.json', provenance)
 
 
 def _done_path(store_dir, file_id):
     return store_dir / 'chunks_done' / f'{file_id:05d}.done'
 
 
-def _checked_index(cohort_dir, store_dir):
+def _checked_index(cohort_dir, store_dir, roles=OPTION_C_PERT_ROLES):
     index = pd.read_parquet(store_dir / 'latent_index.parquet')
-    expected = _perturbation_index(pd.read_parquet(cohort_dir / 'conditions.parquet'))
+    expected = _perturbation_index(pd.read_parquet(cohort_dir / 'conditions.parquet'), roles)
     if not index.equals(expected):
         raise ValueError('latent_index does not match the Option-C cohort')
     return index
@@ -210,9 +263,14 @@ def _prefetch_files(reader, file_ids, batch_size, workers):
             stream.close()
 
 
-def encode_perturbations(model, cohort_dir, vae_dir, store_dir, device, batch_size, workers, shard_id, num_shards):
+def encode_perturbations(model, cohort_dir, vae_dir, store_dir, device, batch_size, workers, shard_id, num_shards,
+                         roles=OPTION_C_PERT_ROLES):
     """Encode assigned files and publish a marker after each file has flushed."""
-    index = _checked_index(cohort_dir, store_dir)
+    provenance = getattr(model, '_vae_provenance', None)
+    _verify_store_provenance(store_dir, provenance)
+    if provenance is not None and not (store_dir / 'vae_provenance.json').is_file():
+        write_json(store_dir / 'vae_provenance.json', provenance)
+    index = _checked_index(cohort_dir, store_dir, roles)
     store = LatentStore(store_dir)
     outputs = {role: store.open_role_memmap(role, mode='r+') for role in index.role.unique()}
     reader = RoleFileReader(cohort_dir, tuple(outputs))
@@ -242,9 +300,9 @@ def encode_perturbations(model, cohort_dir, vae_dir, store_dir, device, batch_si
         counts[file_id] += len(dest)
 
 
-def finalize(cohort_dir, store_dir):
+def finalize(cohort_dir, store_dir, roles=OPTION_C_PERT_ROLES, dmso_splits=DMSO_SPLITS):
     """Require every Option-C file marker, then publish training moments."""
-    index = _checked_index(cohort_dir, store_dir)
+    index = _checked_index(cohort_dir, store_dir, roles)
     ranges = list(index.groupby('role').agg(start=('start_row', 'min'), stop=('stop_row', 'max'))
                   .itertuples(index=False, name=None))
     offsets = np.load(cohort_dir / 'file_offsets.npy', mmap_mode='r')
@@ -261,7 +319,7 @@ def finalize(cohort_dir, store_dir):
             files_done += 1
     pools = pd.read_parquet(store_dir / 'dmso_index.parquet')
     stats = write_train_stats(store_dir)
-    result = dict(perturbation_cells=int(index.n_cells.sum()), dmso_cells=int(pools.dmso_n.sum()),
+    result = dict(perturbation_cells=int(index.n_cells.sum()), dmso_cells=int(pools.loc[pools.ls.isin(dmso_splits), 'dmso_n'].sum()),
                   files_done=files_done, pert_train_cells=stats['pert_count'], dmso_train_cells=stats['dmso_count'])
     write_json(store_dir / 'encode.complete.json', result)
     print(json.dumps(result), flush=True)
@@ -284,6 +342,8 @@ def main(argv=None):
     parser.add_argument('--init-pert', action='store_true')
     parser.add_argument('--shard-id', type=int)
     parser.add_argument('--num-shards', type=int)
+    parser.add_argument('--dmso-splits', nargs='+', choices=DMSO_SPLITS, default=list(DMSO_SPLITS))
+    parser.add_argument('--roles', nargs='+', choices=OPTION_C_PERT_ROLES, default=list(OPTION_C_PERT_ROLES))
     parser.add_argument('--finalize', action='store_true')
     parser.add_argument('--all', action='store_true', help='Run every stage as a single shard')
     args = parser.parse_args(argv)
@@ -305,6 +365,8 @@ def main(argv=None):
     cohort_dir = args.cohort_dir or root / GEN_DIR / 'cohort'
     vae_dir = args.vae_dir or root / VAE_DIR
     store_dir = args.store_dir or root / GEN_DIR / STORE_NAME
+    dmso_splits = tuple(args.dmso_splits)
+    roles = tuple(args.roles)
     if args.check_precision or args.encode_dmso or args.shard_id is not None:
         device = torch.device('cpu' if args.gpu == 'cpu' else f'cuda:{int(args.gpu)}')
         model = load_vae(args.checkpoint or root / CHECKPOINT, vae_dir, device)
@@ -312,14 +374,14 @@ def main(argv=None):
         sample = np.load(args.precision_sample) if args.precision_sample else None
         check_precision(model, vae_dir, store_dir, device, sample)
     if args.encode_dmso:
-        encode_dmso(model, cohort_dir, vae_dir, root / TEST_VAE_DIR, store_dir, device, args.batch_size)
+        encode_dmso(model, cohort_dir, vae_dir, root / TEST_VAE_DIR, store_dir, device, args.batch_size, splits=dmso_splits)
     if args.init_pert:
-        initialize_perturbations(store_dir, pd.read_parquet(cohort_dir / 'conditions.parquet'), OPTION_C_PERT_ROLES)
+        initialize_perturbations(store_dir, pd.read_parquet(cohort_dir / 'conditions.parquet'), roles)
     if args.shard_id is not None:
         encode_perturbations(model, cohort_dir, vae_dir, store_dir, device, args.batch_size,
-                             args.workers, args.shard_id, args.num_shards)
+                             args.workers, args.shard_id, args.num_shards, roles=roles)
     if args.finalize:
-        finalize(cohort_dir, store_dir)
+        finalize(cohort_dir, store_dir, roles=roles, dmso_splits=dmso_splits)
 
 
 if __name__ == '__main__':

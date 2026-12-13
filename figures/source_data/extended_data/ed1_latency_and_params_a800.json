@@ -1,0 +1,159 @@
+{
+  "gpu": "NVIDIA A800 80GB PCIe",
+  "params": {
+    "vae_total": 7400671,
+    "vae_encoder": 5425664,
+    "vae_encoder_trunk": 4375040,
+    "vae_posterior_heads": 1050624,
+    "vae_encoder_mean_infer_active": 4900352,
+    "vae_decoder_and_dispersion": 1975007,
+    "anchor_stored": 14958292,
+    "anchor_aux_latent_head": 1611264,
+    "anchor_infer_active": 13347028,
+    "total_stored": 22358963,
+    "total_infer_active": 20747699,
+    "total_infer_active_mean_only_vae": 20222387,
+    "readout_learnable": 0
+  },
+  "anchor_only": {
+    "median_ms": 1.476,
+    "q25_ms": 1.219,
+    "q75_ms": 2.955,
+    "mean_ms": 1.902
+  },
+  "cached_q0": {
+    "median_ms": 2.562,
+    "q25_ms": 2.55,
+    "q75_ms": 4.056,
+    "mean_ms": 3.052
+  },
+  "cold_256_e2e": {
+    "median_ms": 3.463,
+    "q25_ms": 3.371,
+    "q75_ms": 5.663,
+    "mean_ms": 4.384
+  },
+  "cold_1000_e2e": {
+    "median_ms": 4.183,
+    "q25_ms": 4.141,
+    "q75_ms": 6.255,
+    "mean_ms": 5.254
+  },
+  "comparators": {
+    "pytorch_baselines": {
+      "gpu": "NVIDIA A800 80GB PCIe",
+      "n_warmup": 16,
+      "n_timed": 32,
+      "n_cells_per_cond": 256,
+      "models": {
+        "PRnet": {
+          "total_inference_params": 10988000,
+          "meta_reported_params": 10988000,
+          "train_gpu_hours": 5.337025719881058,
+          "native_bs": {
+            "ms_per_cond_median": 24.080732095171697,
+            "ms_per_cond_mean": 23.81422812565385,
+            "ms_per_cond_sd": 0.5181279171959826,
+            "peak_vram_mb": 2022.4609375,
+            "batch_size": 16
+          },
+          "bs1": {
+            "ms_per_cond_median": 10.751013000117382,
+            "ms_per_cond_mean": 10.788240155913323,
+            "ms_per_cond_sd": 0.07481886929278805,
+            "peak_vram_mb": 178.50244140625,
+            "batch_size": 1
+          }
+        },
+        "chemCPA": {
+          "total_inference_params": 11496037,
+          "meta_reported_params": 11425725,
+          "train_gpu_hours": 7.551953138642841,
+          "native_bs": {
+            "ms_per_cond_median": 27.720045000023674,
+            "ms_per_cond_mean": 27.460541468220374,
+            "ms_per_cond_sd": 0.5600766933744179,
+            "peak_vram_mb": 2067.71728515625,
+            "batch_size": 16
+          },
+          "bs1": {
+            "ms_per_cond_median": 10.024377188528888,
+            "ms_per_cond_mean": 11.551315824666139,
+            "ms_per_cond_sd": 3.0821546872611254,
+            "peak_vram_mb": 223.4072265625,
+            "batch_size": 1
+          }
+        },
+        "PerturbNet-Morgan": {
+          "total_inference_params": 12817888,
+          "meta_reported_params": 12817888,
+          "train_gpu_hours": 6.777575971616639,
+          "native_bs": {
+            "ms_per_cond_median": 13.2598842792504,
+            "ms_per_cond_mean": 13.816764477572482,
+            "ms_per_cond_sd": 1.0639722671947611,
+            "peak_vram_mb": 233.03271484375,
+            "batch_size": 16
+          },
+          "bs1": {
+            "ms_per_cond_median": 12.18665199849056,
+            "ms_per_cond_mean": 14.2875978842009,
+            "ms_per_cond_sd": 5.8206945308875255,
+            "peak_vram_mb": 202.65283203125,
+            "batch_size": 1
+          }
+        },
+        "STATE-ST (6k)": {
+          "total_inference_params": 45683888,
+          "meta_reported_params": 29299888,
+          "train_gpu_hours": 0.39745492617289224,
+          "native_bs": {
+            "ms_per_cond_median": 21.256489406368928,
+            "ms_per_cond_mean": 21.31986328216347,
+            "ms_per_cond_sd": 0.961945386910917,
+            "peak_vram_mb": 559.6455078125,
+            "batch_size": 4
+          },
+          "bs1": {
+            "ms_per_cond_median": 11.041604593629017,
+            "ms_per_cond_mean": 11.120194155713156,
+            "ms_per_cond_sd": 0.1466978166201831,
+            "peak_vram_mb": 299.87646484375,
+            "batch_size": 1
+          }
+        }
+      }
+    },
+    "cellflow": {
+      "model": "CellFlow",
+      "total_inference_params": 35351728,
+      "meta": {
+        "stage": "full",
+        "preset": "E_gene_w1024_ema",
+        "config": "{'pca_dim': 0, 'hidden_dims': [1024, 1024, 1024], 'decoder_dims': [1024, 1024, 1024], 'condition_dims': [512, 256], 'con",
+        "seed": "42",
+        "step": "96000",
+        "total_steps": "96000",
+        "smoke": "False",
+        "n_params": "35351728",
+        "source_draws": "48849354",
+        "distinct_conditions": "29726",
+        "basis_file": "None",
+        "stage_a_solver": "heun8",
+        "upstream": "03bff12e71326742ad53a0909a4a8fee36958794"
+      },
+      "bs4": {
+        "ms_per_cond_median": 48.823664659721544,
+        "ms_per_cond_mean": 51.369488980223345,
+        "ms_per_cond_sd": 6.383664224328558,
+        "batch_size": 4
+      },
+      "bs1": {
+        "ms_per_cond_median": 63.629171872889856,
+        "ms_per_cond_mean": 57.58979228994576,
+        "ms_per_cond_sd": 11.069279597543494,
+        "batch_size": 1
+      }
+    }
+  }
+}

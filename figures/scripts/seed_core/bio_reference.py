@@ -63,14 +63,14 @@ def _read_worker(args):
     return dict(out_x), dict(out_l)
 
 
-def load_real_cells_for_conds(selected_df):
-    """Stream real raw count matrices from cohort files for selected new_line cond_ids."""
+def load_real_cells_for_conds(selected_df, *, role="test_new_line"):
+    """Stream raw counts from one cohort role for the selected condition IDs."""
     from concurrent.futures import ProcessPoolExecutor
     from scipy import sparse
 
     t0 = time.time()
     cond_ids = selected_df["cond_id"].to_numpy(dtype=np.int64)
-    reader = RoleFileReader(COHORT, roles=("test_new_line",))
+    reader = RoleFileReader(COHORT, roles=(role,))
     cond_meta = reader.conditions.loc[cond_ids]
     starts_u = cond_meta["start_row"].to_numpy(dtype=np.int64)
     stops_u = cond_meta["stop_row"].to_numpy(dtype=np.int64)

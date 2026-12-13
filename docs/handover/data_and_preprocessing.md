@@ -28,7 +28,7 @@
 1. 先用 48 条入选细胞系的检出信息建立 36,446 个共同检出基因候选。之后的 HVG 和 DEG 排名在训练表达上拟合。
 2. 从训练 DMSO 按同系同板抽样，取得 462,203 个细胞。按板做 Seurat v3 方差标准化，以跨板中位名次为主取前 10,000 个 HVG。
 3. 在 29,726 个训练条件上对扰动与同系同板 DMSO 做 Wilcoxon 与 BH 校正。每组最多 500 个扰动细胞和等量 DMSO；扰动抽样总数为 14,251,725。排除已入选 HVG 后，按共同响应与药物特异响应两榜交替取各 2,000 个基因。最终按 `gene_index` 固定 14,000 列，每列对应 Ensembl ID 和 Tahoe token。[基因筛选明细](../../Runs/Tahoe_full_features_20261121/基因轴筛选记录.md) · [冻结列顺序](../../Runs/Tahoe_full_features_20261121/gene_axis_14000.csv)
-4. 从 Reactome 的 2,855 条人类通路筛出覆盖率 ≥50%、匹配基因数 ≥5 的 937 条，按投影后的成员集合去重得到 881 条。用全部训练 DMSO 计算成员平均 log1p CP10k 的活性，以细胞系等权、系内板等权计方差，按方差排名。VAE 最终使用前 768 条。[冻结通路排名](../../Runs/Tahoe_full_features_20261121/pathway_rank.csv)
+4. **PertRake 终版解码掩码（`Runs/pertrake_mask_768/`）**：在 14,000 基因轴上合并人类 Reactome 通路（匹配基因数 5–400、覆盖率 ≥20%）与 MSigDB C3 转录因子靶点集（5–400 基因），按 Szymkiewicz–Simpson 重叠度（交集 / 较小集合大小）贪心选取低冗余的 768 个模块（78 条 Reactome + 690 条 MSigDB C3，共 107,855 条非零连接，覆盖 9,002 个基因；参见 `scripts/build_pertrake_mask.py`）。早期的纯 Reactome 方差排序掩码（`Runs/Tahoe_full_features_20261121/pathway_rank.csv` 与 `P768/`）保留作为 Stage-0 历史对照。
 
 这里的 4,000 个额外 DEG 属于模型输入基因的筛选结果。生成模型正式评分另按每个评价条件选择前 50 个合格 DEG，定义见[评测交接](modeling_and_evaluation.md)。
 
@@ -39,6 +39,6 @@
 | `RawData/Tahoe/full_expression/`、`RawData/Tahoe/metadata/` | 表达 Parquet 和官方 metadata；表达中的 `genes` 和 `expressions` 为每行对齐的 token 与计数 |
 | `audits/dose_coverage/`、`audits/full_axis_split/`、`audits/gene_intersection/` | 板级计数与覆盖、冻结的划分、共同检出和词表映射 |
 | `features/v1/` 与 `features/v1/pathways/` | 已完成的特征统计、筛选结果和通路排名。通路脚本使用该目录中的 Reactome GMT |
-| `ProcessedData/tahoe_full_vae/`、`ProcessedData/tahoe_full_vae_test/` | 三套 DMSO CSR 分片。每份 `NNN.npz` 和同名 `.parquet` 的行顺序一致。训练包的 `P768/` 有定版所需的掩码与通路资产 |
+| `ProcessedData/tahoe_full_vae/`、`ProcessedData/tahoe_full_vae_test/` | 三套 DMSO CSR 分片。每份 `NNN.npz` 和同名 `.parquet` 的行顺序一致；PertRake 终版 768 模块稀疏掩码随仓发布于 `Runs/pertrake_mask_768/`（历史 `P768/` 掩码仅作归档参考） |
 
 VAE 包保存原始计数和 14,000 基因轴内的 log1p CP10k，`library_size` 是这 14,000 列的计数和。读取 NPZ 的 CSR 示例见[数据包格式](../../ProcessedData/tahoe_full_vae/README.md)。特征筛选阶段所用 CP10k 分母记录在[基因轴筛选记录](../../Runs/Tahoe_full_features_20261121/基因轴筛选记录.md)，生成评分沿用冻结的 14,000 基因轴内归一化。

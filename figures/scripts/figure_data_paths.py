@@ -8,9 +8,9 @@ DATA = Path(
     os.environ.get(
         "PERTRAKE_FIGURE_DATA",
         (
-            FIG / "data"
-            if (FIG / "data" / "cluster_bootstrap_pertrake.json").is_file()
-            else FIG / "source_data"
+            FIG / "source_data"
+            if (FIG / "source_data" / "cluster_bootstrap_pertrake.json").is_file()
+            else FIG / "data"
         ),
     )
 )

@@ -10,61 +10,59 @@
 !/README.md
 !/pyproject.toml
 
-# Unified CellDrifting Python package
+# Unified CellDrifting / PertRake Python package
 !/celldrifting/**
 celldrifting/**/__pycache__/
 celldrifting/**/*.py[cod]
 celldrifting/**/*.so
 
-# Portable CLI & evaluation scripts
+# Portable CLI, training, validation, scaling, and external-benchmark scripts
 !/scripts/**
+scripts/**/__pycache__/
+scripts/**/*.py[cod]
 
-# Unified unit & anti-leakage test suite
+# Unified unit, parameter-count, checkpoint-portability & anti-leakage test suite
 !/tests/**
 tests/**/__pycache__/
 tests/**/*.py[cod]
 
-# Rebranded documentation & interactive HTML guides
-!/docs/**
+# Active Markdown documentation (legacy v1 HTML pages stay local)
+!/docs/*.md
+!/docs/handover/**
 
-# Manuscript plan & figure status markdown (heavy .pptx/.png binaries stay local)
-!/figures/*.md
-
-# Manuscript seed revision: source, compact plotting inputs and supplementary tables.
+# Manuscript figure reproduction guides, compact source data, and verified plotting scripts
+# (heavy .pptx/.png binaries stay local)
 !/figures/reproduction/**
 !/figures/source_data/**
-!/figures/supplementary/*.csv
-!/figures/supplementary/fig5e_model_comparison.html
+!/figures/supplementary/Supplementary_Table_1_Tahoe100M_Full_Benchmark.csv
 !/figures/scripts/seed_core/*.py
 !/figures/scripts/seed_core/configs.json
 !/figures/scripts/figure_data_paths.py
 !/figures/scripts/reproduce_seed_suite.sh
 !/figures/scripts/seed_revision_*.py
 !/figures/scripts/aggregate_seed_revision.py
-!/figures/scripts/seed_publication.py
-!/figures/scripts/stage_figure_sources.py
-!/figures/scripts/render_seed_figures.py
+!/figures/scripts/build_fig1_pertrake_pptx.py
+!/figures/scripts/build_fig1_pertrake_v30_pptx.py
 !/figures/scripts/build_fig2_pertrake_pptx.py
-!/figures/scripts/build_fig3_pertrake_pptx.py
+!/figures/scripts/build_fig3_pertrake_v12_pptx.py
 !/figures/scripts/build_fig4_pertrake_v10_pptx.py
-!/figures/scripts/build_fig5_raking_v5_pptx.py
-!/figures/scripts/build_fig5e_supplement.py
 !/figures/scripts/build_fig6_bio_v12_pptx.py
 !/figures/scripts/build_fig6_pertrake_pptx.py
+!/figures/scripts/render_fig5_and_ed_figs.py
+!/figures/scripts/render_main_fig1_2_3_4_6_7.py
+!/figures/scripts/render_all_figures.py
 figures/**/__pycache__/
 figures/**/*.pyc
 
-# Legacy v1 CellDrifting archive README & verified benchmark score tables (heavy v1 figures stay local)
-!/archive_v1_celldrifting_drifting_7view/ARCHIVE_README.md
-!/archive_v1_celldrifting_drifting_7view/scores/**
-
-# Frozen Full-Tahoe benchmark manifests & dataset READMEs
+# Frozen Full-Tahoe benchmark manifests, exact 768-module PertRake mask & dataset READMEs
 !/RawData/README.md
 !/ProcessedData/README.md
 !/ProcessedData/tahoe_full_vae/README.md
 !/ProcessedData/tahoe_full_vae/complete.json
 !/ProcessedData/tahoe_full_vae/shards.csv
 !/ProcessedData/tahoe_full_vae/strata.csv
+!/Runs/pertrake_mask_768/**
+!/Reference/ReactomePathways.gmt
 !/Runs/Tahoe_full_axis_split_20261121/*.csv
 !/Runs/Tahoe_full_axis_split_20261121/*.md
 !/Runs/Tahoe_full_drug_identity_20261121/*.csv

@@ -252,7 +252,7 @@ def select_internal_fingerprint_nn(root=DEFAULT_ROOT, *, out_dir=None, seed=42):
 
 
 def eval_official_fingerprint_nn(root=DEFAULT_ROOT, *, preset, out_dir=None,
-                                 split='validation', out_native=None):
+                                 split='validation', out_native=None, raw_out=None):
     """Run one locked official 3-seed eval for the Stage A winning Fingerprint-NN preset."""
     if preset not in FINGERPRINT_NN_PRESETS:
         raise ValueError(f'Unknown Fingerprint-NN preset {preset!r}')
@@ -282,7 +282,7 @@ def eval_official_fingerprint_nn(root=DEFAULT_ROOT, *, preset, out_dir=None,
             raise ValueError('Requested cond_id missing from evaluation manifest')
         return predictor_obj.predict_manifest(manifest.iloc[rows], seed)
 
-    report = evaluate_predictions(ref, _predict_fn, scale='cp10k', batch_size=32)
+    report = evaluate_predictions(ref, _predict_fn, scale='cp10k', batch_size=32, raw_out=raw_out)
     wall = time.time() - t0
     report['model_meta'] = dict(
         model='Fingerprint-NN', split=spec['ref_name'], preset=preset, config=cfg,
@@ -314,6 +314,7 @@ def main(argv=None):
     ev.add_argument('--preset', required=True, choices=tuple(FINGERPRINT_NN_PRESETS))
     ev.add_argument('--out-dir', type=Path)
     ev.add_argument('--out-native', type=Path)
+    ev.add_argument('--raw-out', type=Path)
     ev.add_argument('--split', choices=('validation', 'test_locked'), default='validation')
 
     args = parser.parse_args(argv)
@@ -321,7 +322,7 @@ def main(argv=None):
         select_internal_fingerprint_nn(root=args.root, out_dir=args.out_dir, seed=args.seed)
     else:
         eval_official_fingerprint_nn(root=args.root, preset=args.preset, out_dir=args.out_dir,
-                                     split=args.split, out_native=args.out_native)
+                                     split=args.split, out_native=args.out_native, raw_out=args.raw_out)
 
 
 if __name__ == '__main__':

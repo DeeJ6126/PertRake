@@ -8,7 +8,7 @@
 | shards.csv | 分片编号、角色、行数及非零计数 |
 | train/NNN.npz、validation/NNN.npz | 共用一套 CSR 行指针 indptr 与列索引 indices；counts 是整数原始计数，log1p_cp10k 为按本细胞的 14,000 基因总计数归一化后的 float32 输入，library_size 为归一化分母 |
 | 同编号 .parquet | 与 NPZ 行顺序一致，记录 plate、BARCODE_SUB_LIB_ID、stratum |
-| P512/、P768/ | 各自含二值 mask.npz、成员等权 score_weights.npz、按活性方差排序的 pathways.csv |
+| P512/、P768/ | 历史 Stage-0 纯 Reactome 掩码目录；PertRake 终版使用的 768 模块 Reactome + MSigDB C3 稀疏掩码（107,855 连接）位于 `Runs/pertrake_mask_768/` |
 | complete.json | 实际细胞数、分片数、基因数和两组潜空间配置 |
 
 在包根目录读取一个训练分片：
@@ -20,7 +20,7 @@ with np.load("train/000.npz") as shard:
     shape = (len(shard["indptr"]) - 1, 14000)
     x = csr_matrix((shard["log1p_cp10k"], shard["indices"], shard["indptr"]), shape=shape)
     counts = csr_matrix((shard["counts"], shard["indices"], shard["indptr"]), shape=shape)
-mask = load_npz("P768/mask.npz")
+mask = load_npz("../../Runs/pertrake_mask_768/mask.npz")
 ```
 
-初始 VAE 消融 A 为 512 通路＋512 残差，B 为 768 通路＋256 残差。两款定版候选均用 P768 掩码，后验均值为 768 通路＋256 残差。测试 DMSO 已用于两款定版模型的重建评分，结果见 [VAE 定版](../../docs/vae_specification.md)。服务器测试包的 `shards.csv`、`strata.csv` 和 `complete.json` 记录测试分片和角色。
+PertRake 终版采用 7.40M 稀疏控制态 VAE（`Runs/pertrake_mask_768`，768 通路/调控模块 + 256 残差潜变量），完整架构与 16 模型消融结果见 [VAE 定版](../../docs/vae_specification.md)。服务器测试包的 `shards.csv`、`strata.csv` 和 `complete.json` 记录测试分片和角色。

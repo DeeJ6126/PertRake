@@ -1,0 +1,189 @@
+drug_name,ood_short,is_ood,smiles,smiles_source,dropped,drug_idx
+(+)-JQ1,,False,CC1=C(SC2=C1C(=NC(C3=NN=C(N32)C)CC(=O)OC(C)(C)C)C4=CC=C(C=C4)Cl)C,pubchem:(+)-JQ1,False,0
+2-Methoxyestradiol (2-MeOE2),,False,CC12CCC3C(C1CCC2O)CCC4=CC(=C(C=C34)OC)O,pubchem:2-Methoxyestradiol (2-MeOE2),False,1
+A-366,,False,COC1=C(C=C2C(=C1)C3(CCC3)C(=N2)N)OCCCN4CCCC4,pubchem:A-366,False,2
+ABT-737,,False,CN(C)CCC(CSC1=CC=CC=C1)NC2=C(C=C(C=C2)S(=O)(=O)NC(=O)C3=CC=C(C=C3)N4CCN(CC4)CC5=CC=CC=C5C6=CC=C(C=C6)Cl)[N+](=O)[O-],pubchem:ABT-737,False,3
+AC480 (BMS-599626),,False,CC1=C2C(=NC=NN2C=C1NC(=O)OCC3COCCN3)NC4=CC5=C(C=C4)N(N=C5)CC6=CC(=CC=C6)F,pubchem:AC480 (BMS-599626),False,4
+AG-14361,,False,CN(C)CC1=CC=C(C=C1)C2=NC3=CC=CC4=C3N2CCNC4=O,pubchem:AG-14361,False,5
+AG-490 (Tyrphostin B42),,False,C1=CC=C(C=C1)CNC(=O)C(=CC2=CC(=C(C=C2)O)O)C#N,pubchem:AG-490 (Tyrphostin B42),False,6
+AICAR (Acadesine),,False,C1=NC(=C(N1C2C(C(C(O2)CO)O)O)N)C(=O)N,pubchem:AICAR (Acadesine),False,7
+AMG-900,,False,CC1=CSC(=C1)C2=NN=C(C3=CC=CC=C32)NC4=CC=C(C=C4)OC5=C(C=CC=N5)C6=NC(=NC=C6)N,pubchem:AMG-900,False,8
+AR-42,,False,CC(C)C(C1=CC=CC=C1)C(=O)NC2=CC=C(C=C2)C(=O)NO,pubchem:AR-42,False,9
+AT9283,,False,C1CC1NC(=O)NC2=C(NN=C2)C3=NC4=C(N3)C=C(C=C4)CN5CCOCC5,pubchem:AT9283,False,10
+AZ 960,,False,CC1=CC(=NN1)NC2=C(C=C(C(=N2)NC(C)C3=CC=C(C=C3)F)C#N)F,pubchem:AZ 960,False,11
+AZD1480,,False,CC1=CC(=NN1)NC2=NC(=NC=C2Cl)NC(C)C3=NC=C(C=N3)F,pubchem:AZD1480,False,12
+Abexinostat (PCI-24781),,False,CN(C)CC1=C(OC2=CC=CC=C21)C(=O)NCCOC3=CC=C(C=C3)C(=O)NO,pubchem:Abexinostat (PCI-24781),False,13
+Alendronate sodium trihydrate,,False,C(CC(O)(P(=O)(O)O)P(=O)(O)[O-])CN.O.O.O.[Na+],pubchem:Alendronate sodium trihydrate,False,14
+Alisertib (MLN8237),,False,COC1=C(C(=CC=C1)F)C2=NCC3=CN=C(N=C3C4=C2C=C(C=C4)Cl)NC5=CC(=C(C=C5)C(=O)O)OC,pubchem:Alisertib (MLN8237),False,15
+Altretamine,,False,CN(C)c1nc(N(C)C)nc(N(C)C)n1,tahoe_match:Altretamine,False,16
+Alvespimycin (17-DMAG) HCl,Alvespimycin,True,CC1CC(C(C(C=C(C(C(C=CC=C(C(=O)NC2=CC(=O)C(=C(C1)C2=O)NCCN(C)C)C)OC)OC(=O)N)C)C)O)OC.Cl,pubchem:Alvespimycin (17-DMAG) HCl,False,17
+Aminoglutethimide,,False,CCC1(CCC(=O)NC1=O)C2=CC=C(C=C2)N,pubchem:Aminoglutethimide,False,18
+Amisulpride,,False,CCN1CCCC1CNC(=O)C2=CC(=C(C=C2OC)N)S(=O)(=O)CC,pubchem:Amisulpride,False,19
+Anacardic Acid,,False,CCCCCCCCCCCCCCCC1=C(C(=CC=C1)O)C(=O)O,pubchem:Anacardic Acid,False,20
+Andarine,,False,CC(=O)NC1=CC=C(C=C1)OCC(C)(C(=O)NC2=CC(=C(C=C2)[N+](=O)[O-])C(F)(F)F)O,pubchem:Andarine,False,21
+Aurora A Inhibitor I,,False,CCN1CCN(CC1)C(=O)CC2=CC=C(C=C2)NC3=NC=C(C(=N3)NC4=CC=C(C=C4)C(=O)NC5=CC=CC=C5Cl)F,pubchem:Aurora A Inhibitor I,False,22
+Avagacestat (BMS-708163),,False,C1=CC(=CC=C1S(=O)(=O)N(CC2=C(C=C(C=C2)C3=NOC=N3)F)C(CCC(F)(F)F)C(=O)N)Cl,pubchem:Avagacestat (BMS-708163),False,23
+Azacitidine,,False,C1=NC(=NC(=O)N1C2C(C(C(O2)CO)O)O)N,pubchem:Azacitidine,False,24
+BMS-265246,,False,CCCCOC1=C(C=NC2=NNC=C12)C(=O)C3=C(C=C(C=C3F)C)F,pubchem:BMS-265246,False,25
+BMS-536924,,False,CC1=CC(=CC2=C1N=C(N2)C3=C(C=CNC3=O)NCC(C4=CC(=CC=C4)Cl)O)N5CCOCC5,pubchem:BMS-536924,False,26
+BMS-754807,,False,CC1(CCCN1C2=NN3C=CC=C3C(=N2)NC4=NNC(=C4)C5CC5)C(=O)NC6=CN=C(C=C6)F,pubchem:BMS-754807,False,27
+BMS-911543,,False,CCN1C(=CC2=C3C(=C(N=C21)NC4=NN(C(=C4)C)C)N=CN3C)C(=O)N(C5CC5)C6CC6,pubchem:BMS-911543,False,28
+BRD4770,,False,COC(=O)C1=CC2=C(C=C1)N(C(=N2)NC(=O)C3=CC=CC=C3)CCCC4=CC=CC=C4,pubchem:BRD4770,False,29
+Barasertib (AZD1152-HQPA),,False,CCN(CCCOC1=CC2=C(C=C1)C(=NC=N2)NC3=NNC(=C3)CC(=O)NC4=CC(=CC=C4)F)CCO,pubchem:Barasertib (AZD1152-HQPA),False,30
+"Baricitinib (LY3009104, INCB028050)",,False,CCS(=O)(=O)N1CC(C1)(CC#N)N2C=C(C=N2)C3=C4C=CNC4=NC=N3,"pubchem:Baricitinib (LY3009104, INCB028050)",False,31
+Belinostat (PXD101),Belinostat,True,O=S(=O)(Nc1ccccc1)c1cccc(/C=C/C(O)=NO)c1,tahoe_match:Belinostat,False,32
+Bisindolylmaleimide IX (Ro 31-8220 Mesylate),,False,CN1C=C(C2=CC=CC=C21)C3=C(C(=O)NC3=O)C4=CN(C5=CC=CC=C54)CCCSC(=N)N,pubchem:Bisindolylmaleimide IX,False,33
+Bosutinib (SKI-606),,False,CN1CCN(CC1)CCCOC2=C(C=C3C(=C2)N=CC(=C3NC4=CC(=C(C=C4Cl)Cl)OC)C#N)OC,pubchem:Bosutinib (SKI-606),False,34
+Busulfan,,False,CS(=O)(=O)OCCCCOS(C)(=O)=O,tahoe_match:Busulfan,False,35
+CEP-33779,,False,CN1CCN(CC1)C2=CC=CC(=C2)NC3=NN4C=CC=C(C4=N3)C5=CC=C(C=C5)S(=O)(=O)C,pubchem:CEP-33779,False,36
+CUDC-101,,False,COC1=C(C=C2C(=C1)N=CN=C2NC3=CC=CC(=C3)C#C)OCCCCCCC(=O)NO,pubchem:CUDC-101,False,37
+CUDC-907,,False,CN(CC1=CC2=C(S1)C(=NC(=N2)C3=CN=C(C=C3)OC)N4CCOCC4)C5=NC=C(C=N5)C(=O)NO,pubchem:CUDC-907,False,38
+CYC116,,False,CC1=C(SC(=N1)N)C2=NC(=NC=C2)NC3=CC=C(C=C3)N4CCOCC4,pubchem:CYC116,False,39
+Capecitabine,,False,CCCCCOC(=O)NC1=NC(=O)N(C=C1F)C2C(C(C(O2)C)O)O,pubchem:Capecitabine,False,40
+Carmofur,,False,CCCCCCNC(=O)N1C=C(C(=O)NC1=O)F,pubchem:Carmofur,False,41
+Cediranib (AZD2171),,False,CC1=CC2=C(N1)C=CC(=C2F)OC3=NC=NC4=CC(=C(C=C43)OC)OCCCN5CCCC5,pubchem:Cediranib (AZD2171),False,42
+Celecoxib,,False,Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1,tahoe_match:Celecoxib,False,43
+"Cerdulatinib (PRT062070, PRT2070)",,False,CCS(=O)(=O)N1CCN(CC1)C2=CC=C(C=C2)NC3=NC=C(C(=N3)NC4CC4)C(=O)N,pubchem:Cerdulatinib,False,44
+Cimetidine,,False,CC1=C(N=CN1)CSCCNC(=NC)NC#N,pubchem:Cimetidine,False,45
+Clevudine,,False,CC1=CN(C(=O)NC1=O)C2C(C(C(O2)CO)O)F,pubchem:Clevudine,False,46
+Costunolide,,False,CC1=CCCC(=CC2C(CC1)C(=C)C(=O)O2)C,pubchem:Costunolide,False,47
+Crizotinib (PF-02341066),,False,C[C@@H](Oc1cc(-c2cnn(C3CCNCC3)c2)cnc1N)c1c(Cl)ccc(F)c1Cl,tahoe_match:Crizotinib,False,48
+Curcumin,,False,COC1=C(C=CC(=C1)C=CC(=O)CC(=O)C=CC2=CC(=C(C=C2)O)OC)O,pubchem:Curcumin,False,49
+Cyclocytidine HCl,,False,C1=CN2C3C(C(C(O3)CO)O)OC2=NC1=N.Cl,pubchem:Cyclocytidine HCl,False,50
+Dacinostat (LAQ824),Dacinostat,True,C1=CC=C2C(=C1)C(=CN2)CCN(CCO)CC3=CC=C(C=C3)C=CC(=O)NO,pubchem:Dacinostat (LAQ824),False,51
+Danusertib (PHA-739358),,False,CN1CCN(CC1)C2=CC=C(C=C2)C(=O)NC3=NNC4=C3CN(C4)C(=O)C(C5=CC=CC=C5)OC,pubchem:Danusertib (PHA-739358),False,52
+Daphnetin,,False,C1=CC(=C(C2=C1C=CC(=O)O2)O)O,pubchem:Daphnetin,False,53
+Dasatinib,,False,CC1=C(C(=CC=C1)Cl)NC(=O)C2=CN=C(S2)NC3=CC(=NC(=N3)C)N4CCN(CC4)CCO,pubchem:Dasatinib,False,54
+Decitabine,,False,N=c1ncn([C@H]2C[C@H](O)[C@@H](CO)O2)c(O)n1,tahoe_match:Decitabine,False,55
+Disulfiram,,False,CCN(CC)C(=S)SSC(=S)N(CC)CC,pubchem:Disulfiram,False,56
+Divalproex Sodium,,False,CCCC(CCC)C(=O)O.CCCC(CCC)C(=O)[O-].[Na+],pubchem:Divalproex Sodium,False,57
+Droxinostat,,False,CC1=C(C=CC(=C1)Cl)OCCCC(=O)NO,pubchem:Droxinostat,False,58
+EED226,,False,CS(=O)(=O)C1=CC=C(C=C1)C2=CN=C(N3C2=NN=C3)NCC4=CC=CO4,pubchem:EED226,False,59
+ENMD-2076,,False,CC1=CC(=NN1)NC2=CC(=NC(=N2)C=CC3=CC=CC=C3)N4CCN(CC4)C,pubchem:ENMD-2076,False,60
+ENMD-2076 L-(+)-Tartaric acid,,False,CC1=CC(=NN1)NC2=CC(=NC(=N2)C=CC3=CC=CC=C3)N4CCN(CC4)C.C(C(C(=O)O)O)(C(=O)O)O,pubchem:ENMD-2076 L-(+)-Tartaric acid,False,61
+Ellagic acid,,False,C1=C2C3=C(C(=C1O)O)OC(=O)C4=CC(=C(C(=C43)OC2=O)O)O,pubchem:Ellagic acid,False,62
+Entacapone,,False,CCN(CC)C(=O)C(=CC1=CC(=C(C(=C1)O)O)[N+](=O)[O-])C#N,pubchem:Entacapone,False,63
+Entinostat (MS-275),,False,C1=CC=C(C(=C1)N)NC(=O)C2=CC=C(C=C2)CNC(=O)OCC3=CN=CC=C3,pubchem:Entinostat (MS-275),False,64
+Enzastaurin (LY317615),,False,CN1C=C(C2=CC=CC=C21)C3=C(C(=O)NC3=O)C4=CN(C5=CC=CC=C54)C6CCN(CC6)CC7=CC=CC=N7,pubchem:Enzastaurin (LY317615),False,65
+Epothilone A,,False,CC1CCCC2C(O2)CC(OC(=O)CC(C(C(=O)C(C1O)C)(C)C)O)C(=CC3=CSC(=N3)C)C,pubchem:Epothilone A,False,66
+FLLL32,,False,COC1=C(C=C(C=C1)C=CC(=O)C2(CCCCC2)C(=O)C=CC3=CC(=C(C=C3)OC)OC)OC,pubchem:FLLL32,False,67
+Fasudil (HA-1077) HCl,,False,C1CNCCN(C1)S(=O)(=O)C2=CC=CC3=C2C=CN=C3.Cl,pubchem:Fasudil (HA-1077) HCl,False,68
+"Fedratinib (SAR302503, TG101348)",,False,Cc1cnc(Nc2ccc(OCCN3CCCC3)cc2)[nH]c1=Nc1cccc(S(=O)(=O)NC(C)(C)C)c1,tahoe_match:Fedratinib,False,69
+Filgotinib (GLPG0634),,False,O=C(N=c1nc2cccc(-c3ccc(CN4CCS(=O)(=O)CC4)cc3)n2[nH]1)C1CC1,tahoe_match:Filgotinib,False,70
+Flavopiridol HCl,Flavopiridol,True,CN1CCC(C(C1)O)C2=C(C=C(C3=C2OC(=CC3=O)C4=CC=CC=C4Cl)O)O.Cl,pubchem:Flavopiridol HCl,False,71
+"Fluorouracil (5-Fluoracil, 5-FU)",,False,C1=C(C(=O)NC(=O)N1)F,"pubchem:Fluorouracil (5-Fluoracil, 5-FU)",False,72
+Fulvestrant,,False,C[C@]12CC[C@@H]3c4ccc(O)cc4C[C@@H](CCCCCCCCC[S+]([O-])CCCC(F)(F)C(F)(F)F)[C@H]3[C@@H]1CC[C@@H]2O,tahoe_match:Fulvestrant,False,73
+G007-LK,,False,CS(=O)(=O)C1=CN=C(C=C1)C2=NN=C(N2C3=CC=CC=C3Cl)C=CC4=NN=C(O4)C5=CC=C(C=C5)C#N,pubchem:G007-LK,False,74
+GSK J1,,False,C1CN(CCC2=CC=CC=C21)C3=NC(=NC(=C3)NCCC(=O)O)C4=CC=CC=N4,pubchem:GSK J1,False,75
+GSK-LSD1 2HCl,,False,C1CNCCC1NC2CC2C3=CC=CC=C3.Cl.Cl,pubchem:GSK-LSD1 2HCl,False,76
+GSK1070916,,False,CCN1C=C(C(=N1)C2=CC=C(C=C2)NC(=O)N(C)C)C3=C4C=C(NC4=NC=C3)C5=CC=CC(=C5)CN(C)C,pubchem:GSK1070916,False,77
+Gandotinib (LY2784544),,False,CC1=CC(=NN1)NC2=NN3C(=C(N=C3C(=C2)CN4CCOCC4)C)CC5=C(C=C(C=C5)Cl)F,pubchem:Gandotinib (LY2784544),False,78
+Givinostat (ITF2357),Givinostat,True,CCN(CC)CC1=CC2=C(C=C1)C=C(C=C2)COC(=O)NC3=CC=C(C=C3)C(=O)NO.O.Cl,pubchem:Givinostat (ITF2357),False,79
+Hesperadin,Hesperadin,True,CCS(=O)(=O)NC1=CC2=C(C=C1)NC(=C2C(=NC3=CC=C(C=C3)CN4CCCCC4)C5=CC=CC=C5)O,pubchem:Hesperadin,False,80
+INO-1001 (3-Aminobenzamide),,False,CS(=O)(=O)O.C1COCCN1CCCNS(=O)(=O)C2=CC3=C(C=C2)C4=C(C3)C5=CC=CC=C5C(=O)N4,pubchem:INO-1001,False,81
+IOX2,,False,C1=CC=C(C=C1)CN2C3=CC=CC=C3C(=C(C2=O)C(=O)NCC(=O)O)O,pubchem:IOX2,False,82
+ITSA-1 (ITSA1),,False,C1=CC=C2C(=C1)N=NN2C(=O)C3=C(C=C(C=C3)Cl)Cl,pubchem:ITSA-1 (ITSA1),False,83
+Iniparib (BSI-201),,False,C1=CC(=C(C=C1C(=O)N)[N+](=O)[O-])I,pubchem:Iniparib (BSI-201),False,84
+Ivosidenib (AG-120),,False,C1CC(=O)N(C1C(=O)N(C2=CC(=CN=C2)F)C(C3=CC=CC=C3Cl)C(=O)NC4CC(C4)(F)F)C5=NC=CC(=C5)C#N,pubchem:Ivosidenib,False,85
+JNJ-26854165 (Serdemetan),,False,C1=CC=C2C(=C1)C(=CN2)CCNC3=CC=C(C=C3)NC4=CC=NC=C4,pubchem:JNJ-26854165 (Serdemetan),False,86
+JNJ-7706621,,False,C1=CC(=C(C(=C1)F)C(=O)N2C(=NC(=N2)NC3=CC=C(C=C3)S(=O)(=O)N)N)F,pubchem:JNJ-7706621,False,87
+KW-2449,,False,C1CN(CCN1)C(=O)C2=CC=C(C=C2)C=CC3=NNC4=CC=CC=C43,pubchem:KW-2449,False,88
+Ki16425,,False,CC1=NOC(=C1NC(=O)OC(C)C2=CC=CC=C2Cl)C3=CC=C(C=C3)CSCCC(=O)O,pubchem:Ki16425,False,89
+Ki8751,,False,COC1=CC2=C(C=CN=C2C=C1OC)OC3=CC(=C(C=C3)NC(=O)NC4=C(C=C(C=C4)F)F)F,pubchem:Ki8751,False,90
+Lapatinib (GW-572016) Ditosylate,,False,CS(=O)(=O)CCNCc1ccc(-c2ccc3ncnc(Nc4ccc(OCc5cccc(F)c5)c(Cl)c4)c3c2)o1,tahoe_match:Lapatinib Ditosylate,False,91
+Lenalidomide (CC-5013),,False,Nc1cccc2c1CN(C1CCC(O)=NC1=O)C2=O,tahoe_match:Lenalidomide,False,92
+Linifanib (ABT-869),,False,CC1=CC(=C(C=C1)F)NC(=O)NC2=CC=C(C=C2)C3=C4C(=CC=C3)NN=C4N,pubchem:Linifanib (ABT-869),False,93
+Lomustine,,False,C1CCC(CC1)NC(=O)N(CCCl)N=O,pubchem:Lomustine,False,94
+"Luminespib (AUY-922, NVP-AUY922)",,False,CCNC(=O)C1=NOC(=C1C2=CC=C(C=C2)CN3CCOCC3)C4=CC(=C(C=C4O)O)C(C)C,"pubchem:Luminespib (AUY-922, NVP-AUY922)",False,95
+M344,,False,CN(C)C1=CC=C(C=C1)C(=O)NCCCCCCC(=O)NO,pubchem:M344,False,96
+MC1568,,False,CN1C=C(C=C1C=CC(=O)NO)C=CC(=O)C2=CC(=CC=C2)F,pubchem:MC1568,False,97
+MK-0752,,False,C1CC(CCC1CCC(=O)O)(C2=C(C=CC(=C2)F)F)S(=O)(=O)C3=CC=C(C=C3)Cl,pubchem:MK-0752,False,98
+MK-5108 (VX-689),,False,C1CC(CCC1OC2=C(C(=CC=C2)Cl)F)(CC3=NC(=CC=C3)NC4=NC=CS4)C(=O)O,pubchem:MK-5108 (VX-689),False,99
+MLN8054,,False,C1C2=CN=C(N=C2C3=C(C=C(C=C3)Cl)C(=N1)C4=C(C=CC=C4F)F)NC5=CC=C(C=C5)C(=O)O,pubchem:MLN8054,False,100
+Maraviroc,,False,CC1=NN=C(N1C2CC3CCC(C2)N3CCC(C4=CC=CC=C4)NC(=O)C5CCC(CC5)(F)F)C(C)C,pubchem:Maraviroc,False,101
+Meprednisone,,False,CC1CC2C3CCC4=CC(=O)C=CC4(C3C(=O)CC2(C1(C(=O)CO)O)C)C,pubchem:Meprednisone,False,102
+Mercaptopurine (6-MP),,False,C1=NC2=C(N1)C(=S)N=CN2,pubchem:Mercaptopurine (6-MP),False,103
+Mesna,,False,C(CS(=O)(=O)[O-])S.[Na+],pubchem:Mesna,False,104
+Mocetinostat (MGCD0103),,False,C1=CC=C(C(=C1)N)NC(=O)C2=CC=C(C=C2)CNC3=NC=CC(=N3)C4=CN=CC=C4,pubchem:Mocetinostat (MGCD0103),False,105
+Momelotinib (CYT387),,False,C1COCCN1C2=CC=C(C=C2)NC3=NC=CC(=N3)C4=CC=C(C=C4)C(=O)NCC#N,pubchem:Momelotinib (CYT387),False,106
+Motesanib Diphosphate (AMG-706),,False,CC1(CNC2=C1C=CC(=C2)NC(=O)C3=C(N=CC=C3)NCC4=CC=NC=C4)C.OP(=O)(O)O.OP(=O)(O)O,pubchem:Motesanib Diphosphate (AMG-706),False,107
+NVP-BSK805 2HCl,,False,C1CNCCC1N2C=C(C=N2)C3=NC4=C(C=CC=C4N=C3)C5=CC(=C(C(=C5)F)CN6CCOCC6)F.Cl.Cl,pubchem:NVP-BSK805 2HCl,False,108
+Navitoclax (ABT-263),,False,CC1(CCC(=C(C1)CN2CCN(CC2)C3=CC=C(C=C3)C(=O)NS(=O)(=O)C4=CC(=C(C=C4)NC(CCN5CCOCC5)CSC6=CC=CC=C6)S(=O)(=O)C(F)(F)F)C7=CC=C(C=C7)Cl)C,pubchem:Navitoclax (ABT-263),False,109
+Nilotinib (AMN-107),,False,CC1=C(C=C(C=C1)C(=O)NC2=CC(=CC(=C2)C(F)(F)F)N3C=C(N=C3)C)NC4=NC=CC(=N4)C5=CN=CC=C5,pubchem:Nilotinib (AMN-107),False,110
+Nintedanib (BIBF 1120),,False,CN1CCN(CC1)CC(=O)N(C)C2=CC=C(C=C2)N=C(C3=CC=CC=C3)C4=C(NC5=C4C=CC(=C5)C(=O)OC)O,pubchem:Nintedanib (BIBF 1120),False,111
+Obatoclax Mesylate (GX15-070),,False,CC1=CC(=C(N1)C=C2C(=CC(=C3C=C4C=CC=CC4=N3)N2)OC)C.CS(=O)(=O)O,pubchem:Obatoclax Mesylate (GX15-070),False,112
+Ofloxacin,,False,CC1COC2=C3N1C=C(C(=O)C3=CC(=C2N4CCN(CC4)C)F)C(=O)O,pubchem:Ofloxacin,False,113
+PCI-34051,,False,COC1=CC=C(C=C1)CN2C=CC3=C2C=C(C=C3)C(=O)NO,pubchem:PCI-34051,False,114
+PD173074,,False,CCN(CC)CCCCNC1=NC2=NC(=C(C=C2C=N1)C3=CC(=CC(=C3)OC)OC)NC(=O)NC(C)(C)C,pubchem:PD173074,False,115
+PD98059,,False,COC1=CC=CC(=C1N)C2=CC(=O)C3=CC=CC=C3O2,pubchem:PD98059,False,116
+PF-3845,,False,C1CN(CCC1CC2=CC(=CC=C2)OC3=NC=C(C=C3)C(F)(F)F)C(=O)NC4=CN=CC=C4,pubchem:PF-3845,False,117
+PF-573228,,False,CS(=O)(=O)C1=CC=CC(=C1)CNC2=NC(=NC=C2C(F)(F)F)NC3=CC4=C(C=C3)NC(=O)CC4,pubchem:PF-573228,False,118
+PFI-1 (PF-6405761),,False,CN1CC2=C(C=CC(=C2)NS(=O)(=O)C3=CC=CC=C3OC)NC1=O,pubchem:PFI-1 (PF-6405761),False,119
+PHA-680632,,False,CCC1=C(C(=CC=C1)CC)NC(=O)N2CC3=C(C2)NN=C3NC(=O)C4=CC=C(C=C4)N5CCN(CC5)C,pubchem:PHA-680632,False,120
+PJ34,,False,CN(C)CC(=O)NC1=CC2=C(C=C1)NC(=O)C3=CC=CC=C32,pubchem:PJ34,False,121
+Panobinostat (LBH589),,False,Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(O)=NO)cc1,tahoe_match:Panobinostat,False,122
+"Patupilone (EPO906, Epothilone B)",,False,CC1CCCC2(C(O2)CC(OC(=O)CC(C(C(=O)C(C1O)C)(C)C)O)C(=CC3=CSC(=N3)C)C)C,pubchem:Patupilone,False,123
+Pelitinib (EKB-569),,False,CCOC1=C(C=C2C(=C1)N=CC(=C2NC3=CC(=C(C=C3)F)Cl)C#N)NC(=O)C=CCN(C)C,pubchem:Pelitinib (EKB-569),False,124
+Pirarubicin,,False,CC1C(C(CC(O1)OC2CC(CC3=C2C(=C4C(=C3O)C(=O)C5=C(C4=O)C(=CC=C5)OC)O)(C(=O)CO)O)N)OC6CCCCO6,pubchem:Pirarubicin,False,125
+Pracinostat (SB939),,False,CCCCC1=NC2=C(N1CCN(CC)CC)C=CC(=C2)C=CC(=O)NO,pubchem:Pracinostat (SB939),False,126
+Prednisone,,False,CC12CC(=O)C3C(C1CCC2(C(=O)CO)O)CCC4=CC(=O)C=CC34C,pubchem:Prednisone,False,127
+Quercetin,,False,C1=CC(=C(C=C1C2=C(C(=O)C3=C(C=C(C=C3O2)O)O)O)O)O,pubchem:Quercetin,False,128
+Quisinostat (JNJ-26481585) 2HCl,Quisinostat,True,CN1C=C(C2=CC=CC=C21)CNCC3CCN(CC3)C4=NC=C(C=N4)C(=O)NO.Cl.Cl,pubchem:Quisinostat (JNJ-26481585) 2HCl,False,129
+RG108,,False,C1=CC=C2C(=C1)C(=O)N(C2=O)C(CC3=CNC4=CC=CC=C43)C(=O)O,pubchem:RG108,False,130
+Raltitrexed,,False,Cc1nc(O)c2cc(CN(C)c3ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)s3)ccc2n1,tahoe_match:Raltitrexed,False,131
+Ramelteon,,False,CCC(=O)NCCC1CCC2=C1C3=C(C=C2)OCC3,pubchem:Ramelteon,False,132
+Regorafenib (BAY 73-4506),,False,CNC(=O)c1cc(Oc2ccc(NC(O)=Nc3ccc(Cl)c(C(F)(F)F)c3)c(F)c2)ccn1,tahoe_match:Regorafenib,False,133
+Resminostat,,False,CN(C)CC1=CC=C(C=C1)S(=O)(=O)N2C=CC(=C2)C=CC(=O)NO,pubchem:Resminostat,False,134
+Resveratrol,,False,Oc1ccc(/C=C/c2cc(O)cc(O)c2)cc1,tahoe_match:Resveratrol,False,135
+Rigosertib (ON-01910),,False,COC1=C(C=C(C=C1)CS(=O)(=O)C=CC2=C(C=C(C=C2OC)OC)OC)NCC(=O)[O-].[Na+],pubchem:Rigosertib (ON-01910),False,136
+"Roscovitine (Seliciclib,CYC202)",,False,CCC(CO)NC1=NC(=C2C(=N1)N(C=N2)C(C)C)NCC3=CC=CC=C3,"pubchem:Roscovitine (Seliciclib,CYC202)",False,137
+Roxadustat (FG-4592),,False,Cc1nc(C(=O)NCC(=O)O)c(O)c2ccc(Oc3ccccc3)cc12,tahoe_match:Roxadustat,False,138
+"Rucaparib (AG-014699,PF-01367338) phosphate",,False,CNCc1ccc(-c2[nH]c3cc(F)cc4c3c2CCNC4=O)cc1,tahoe_match:Rucaparib,False,139
+Ruxolitinib (INCB018424),,False,C1CCC(C1)C(CC#N)N2C=C(C=N2)C3=C4C=CNC4=NC=N3,pubchem:Ruxolitinib (INCB018424),False,140
+S-Ruxolitinib (INCB018424),,False,C1CCC(C1)C(CC#N)N2C=C(C=N2)C3=C4C=CNC4=NC=N3,pubchem:S-Ruxolitinib (INCB018424),False,141
+S3I-201,,False,CC1=CC=C(C=C1)S(=O)(=O)OCC(=O)NC2=CC(=C(C=C2)C(=O)O)O,pubchem:S3I-201,False,142
+SB431542,,False,C1OC2=C(O1)C=C(C=C2)C3=C(NC(=N3)C4=CC=C(C=C4)C(=O)N)C5=CC=CC=N5,pubchem:SB431542,False,143
+SGI-1776 free base,,False,CN1CCC(CC1)CNC2=NN3C(=NC=C3C4=CC(=CC=C4)OC(F)(F)F)C=C2,pubchem:SGI-1776 free base,False,144
+SL-327,,False,C1=CC=C(C(=C1)C(=C(N)SC2=CC=C(C=C2)N)C#N)C(F)(F)F,pubchem:SL-327,False,145
+SNS-314,,False,C1=CC(=CC(=C1)Cl)NC(=O)NC2=NC=C(S2)CCNC3=NC=NC4=C3SC=C4,pubchem:SNS-314,False,146
+SRT1720 HCl,,False,C1CN(CCN1)CC2=CSC3=NC(=CN23)C4=CC=CC=C4NC(=O)C5=NC6=CC=CC=C6N=C5.Cl,pubchem:SRT1720 HCl,False,147
+SRT2104 (GSK2245840),,False,CC1=C(SC(=N1)C2=CN=CC=C2)C(=O)NC3=CC=CC=C3C4=CN5C(=CSC5=N4)CN6CCOCC6,pubchem:SRT2104 (GSK2245840),False,148
+SRT3025 HCl,,False,COCCCC1=C(N=C(S1)C2=CC=CC=C2)C(=O)NC3=CC=CC=C3C4=NC5=C(S4)N=CC(=C5)CN6CCCC6.Cl,pubchem:SRT3025 HCl,False,149
+Selisistat (EX 527),,False,C1CC(C2=C(C1)C3=C(N2)C=CC(=C3)Cl)C(=O)N,pubchem:Selisistat (EX 527),False,150
+Sirtinol,,False,CC(C1=CC=CC=C1)NC(=O)C2=CC=CC=C2N=CC3=C(C=CC4=CC=CC=C43)O,pubchem:Sirtinol,False,151
+Sodium Phenylbutyrate,,False,C1=CC=C(C=C1)CCCC(=O)[O-].[Na+],pubchem:Sodium Phenylbutyrate,False,152
+Sorafenib Tosylate,,False,CC1=CC=C(C=C1)S(=O)(=O)O.CNC(=O)C1=NC=CC(=C1)OC2=CC=C(C=C2)NC(=O)NC3=CC(=C(C=C3)Cl)C(F)(F)F,pubchem:Sorafenib Tosylate,False,153
+Streptozotocin (STZ),,False,CN(C(=O)NC1C(C(C(OC1O)CO)O)O)N=O,pubchem:Streptozotocin (STZ),False,154
+TAK-901,TAK-901,True,CCS(=O)(=O)c1cccc(-c2cc(C(O)=NC3CCN(C)CC3)c(C)c3[nH]c4ncc(C)cc4c23)c1,tahoe_match:TAK-901,False,155
+TG101209,,False,CC1=CN=C(N=C1NC2=CC(=CC=C2)S(=O)(=O)NC(C)(C)C)NC3=CC=C(C=C3)N4CCN(CC4)C,pubchem:TG101209,False,156
+TGX-221,,False,CC1=CN2C(=O)C=C(N=C2C(=C1)C(C)NC3=CC=CC=C3)N4CCOCC4,pubchem:TGX-221,False,157
+TMP195,,False,CC(C)(CNC(=O)C1=CC=CC(=C1)C2=NOC(=N2)C(F)(F)F)C3=COC(=N3)C4=CC=CC=C4,pubchem:TMP195,False,158
+Tacedinaline (CI994),,False,CC(=O)NC1=CC=C(C=C1)C(=O)NC2=CC=CC=C2N,pubchem:Tacedinaline (CI994),False,159
+Tanespimycin (17-AAG),Tanespimycin,True,CC1CC(C(C(C=C(C(C(C=CC=C(C(=O)NC2=CC(=O)C(=C(C1)C2=O)NCC=C)C)OC)OC(=O)N)C)C)O)OC,pubchem:Tanespimycin (17-AAG),False,160
+Tazemetostat (EPZ-6438),,False,CCN(C1CCOCC1)C2=CC(=CC(=C2C)C(=O)NCC3=C(C=C(NC3=O)C)C)C4=CC=C(C=C4)CN5CCOCC5,pubchem:Tazemetostat (EPZ-6438),False,161
+"Temsirolimus (CCI-779, NSC 683864)",,False,CO[C@H]1C[C@@H]2CC[C@@H](C)[C@@](O)(O2)C(=O)C(=O)N2CCCC[C@H]2C(=O)O[C@H]([C@H](C)C[C@@H]2CC[C@@H](OC(=O)C(C)(CO)CO)[C@H](OC)C2)CC(=O)[C@H](C)/C=C(\C)[C@@H](O)[C@@H](OC)C(=O)[C@H](C)C[C@H](C)/C=C/C=C/C=C/1C,tahoe_match:Temsirolimus,False,162
+Thalidomide,,False,C1CC(=O)NC(=O)C1N2C(=O)C3=CC=CC=C3C2=O,pubchem:Thalidomide,False,163
+Thiotepa,,False,C1CN1P(=S)(N2CC2)N3CC3,pubchem:Thiotepa,False,164
+Tie2 kinase inhibitor,,False,COC1=CC2=C(C=C1)C=C(C=C2)C3=C(NC(=N3)C4=CC=C(C=C4)S(=O)C)C5=CC=NC=C5,pubchem:Tie2 kinase inhibitor,False,165
+Tofacitinib (CP-690550) Citrate,,False,C[C@@H]1CCN(C(=O)CC#N)C[C@@H]1N(C)c1ncnc2[nH]ccc12,tahoe_match:Tofacitinib,False,166
+Toremifene Citrate,,False,CN(C)CCOC1=CC=C(C=C1)C(=C(CCCl)C2=CC=CC=C2)C3=CC=CC=C3.C(C(=O)O)C(CC(=O)O)(C(=O)O)O,pubchem:Toremifene Citrate,False,167
+"Tozasertib (VX-680, MK-0457)",,False,CC1=CC(=NN1)NC2=CC(=NC(=N2)SC3=CC=C(C=C3)NC(=O)C4CC4)N5CCN(CC5)C,"pubchem:Tozasertib (VX-680, MK-0457)",False,168
+Trametinib (GSK1120212),,False,CC(O)=Nc1cccc(-n2c(=O)n(C3CC3)c(=O)c3c(Nc4ccc(I)cc4F)n(C)c(=O)c(C)c32)c1,tahoe_match:Trametinib,False,169
+Tranylcypromine (2-PCPA) HCl,,False,C1C(C1N)C2=CC=CC=C2.Cl,pubchem:Tranylcypromine (2-PCPA) HCl,False,170
+Triamcinolone Acetonide,,False,CC1(OC2CC3C4CCC5=CC(=O)C=CC5(C4(C(CC3(C2(O1)C(=O)CO)C)O)F)C)C,pubchem:Triamcinolone Acetonide,False,171
+Trichostatin A (TSA),,False,CC(C=C(C)C=CC(=O)NO)C(=O)C1=CC=C(C=C1)N(C)C,pubchem:Trichostatin A (TSA),False,172
+Tubastatin A HCl,,False,CN1CCC2=C(C1)C3=CC=CC=C3N2CC4=CC=C(C=C4)C(=O)NO.Cl,pubchem:Tubastatin A HCl,False,173
+Tucidinostat (Chidamide),,False,Nc1cc(F)ccc1NC(=O)c1ccc(CN=C(O)/C=C/c2cccnc2)cc1,tahoe_match:Tucidinostat,False,174
+UNC0379,,False,COC1=C(C=C2C(=C1)C(=NC(=N2)N3CCCC3)NCCCCCN4CCCC4)OC,pubchem:UNC0379,False,175
+UNC0631,,False,CC(C)N1CCCN(CC1)C2=NC3=CC(=C(C=C3C(=N2)NC4CCN(CC4)CC5CCCCC5)OC)OCCCN6CCCCC6,pubchem:UNC0631,False,176
+UNC1999,,False,CCCC1=C(C(=O)NC(=C1)C)CNC(=O)C2=C3C=NN(C3=CC(=C2)C4=CN=C(C=C4)N5CCN(CC5)C(C)C)C(C)C,pubchem:UNC1999,False,177
+Valproic acid sodium salt (Sodium valproate),,False,CCCC(CCC)C(=O)[O-].[Na+],pubchem:Valproic acid sodium salt (Sodium valproate),False,178
+Vandetanib (ZD6474),,False,COc1cc2c(Nc3ccc(Br)cc3F)ncnc2cc1OCC1CCN(C)CC1,tahoe_match:Vandetanib,False,179
+Veliparib (ABT-888),,False,CC1(CCCN1)C2=NC3=C(C=CC=C3N2)C(=O)N,pubchem:Veliparib (ABT-888),False,180
+WHI-P154,,False,COC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC(=C(C=C3)O)Br)OC,pubchem:WHI-P154,False,181
+WP1066,,False,CC(C1=CC=CC=C1)NC(=O)C(=CC2=NC(=CC=C2)Br)C#N,pubchem:WP1066,False,182
+XAV-939,,False,C1CSCC2=C1N=C(NC2=O)C3=CC=C(C=C3)C(F)(F)F,pubchem:XAV-939,False,183
+YM155 (Sepantronium Bromide),,False,CC1=[N+](C2=C(N1CCOC)C(=O)C3=CC=CC=C3C2=O)CC4=NC=CN=C4.[Br-],pubchem:YM155 (Sepantronium Bromide),False,184
+ZM 447439,,False,COC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC=C(C=C3)NC(=O)C4=CC=CC=C4)OCCCN5CCOCC5,pubchem:ZM 447439,False,185
+Zileuton,,False,CC(c1cc2ccccc2s1)N(O)C(=N)O,tahoe_match:Zileuton,False,186
+control,,False,CS(C)=O,control_dmso,False,187

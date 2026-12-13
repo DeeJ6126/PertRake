@@ -1,0 +1,1531 @@
+{
+  "split": "test_locked",
+  "n_conditions": 13630,
+  "train_seeds": [
+    42,
+    43,
+    44
+  ],
+  "triplets_3seed_mean": {
+    "same_line": {
+      "n_triplets": 3912,
+      "normal_mae_mean": 0.016366750622789066,
+      "normal_mae_sd": 9.905338624091912e-05,
+      "lock_mid_mae_mean": 0.01829175588985284,
+      "lock_mid_mae_sd": 0.00037405625651898693,
+      "rel_reduction_pct_mean": 10.502803574005762,
+      "rel_reduction_pct_sd": 1.612492333752765,
+      "n_pathways_improved_per_seed": [
+        50,
+        50,
+        50
+      ],
+      "n_pathways_improved_in_all_seeds": 50
+    },
+    "same_plate": {
+      "n_triplets": 298,
+      "normal_mae_mean": 0.012858208579321703,
+      "normal_mae_sd": 0.0007382646294933036,
+      "lock_mid_mae_mean": 0.014502462620536486,
+      "lock_mid_mae_sd": 0.000390251407940195,
+      "rel_reduction_pct_mean": 11.385001242160797,
+      "rel_reduction_pct_sd": 2.715493059225023,
+      "n_pathways_improved_per_seed": [
+        49,
+        45,
+        48
+      ],
+      "n_pathways_improved_in_all_seeds": null
+    }
+  },
+  "cases_3seed_mean": {
+    "ixazomib citrate|new_line": {
+      "0.05": {
+        "observed": 0.0010809022933244705,
+        "normal_mean": 0.007299559578920404,
+        "normal_sd": 0.0037415885355917018,
+        "lock_mid_mean": 0.053382907062768936,
+        "lock_mid_sd": 0.012058821906011492
+      },
+      "0.5": {
+        "observed": 0.04632244631648064,
+        "normal_mean": 0.072284035384655,
+        "normal_sd": 0.002354162310708702,
+        "lock_mid_mean": 0.072284035384655,
+        "lock_mid_sd": 0.002354162310708702
+      },
+      "5.0": {
+        "observed": 0.0842035636305809,
+        "normal_mean": 0.10925786197185516,
+        "normal_sd": 0.002150598161770925,
+        "lock_mid_mean": 0.08534508943557739,
+        "lock_mid_sd": 0.0024155005935364675
+      }
+    },
+    "ixazomib citrate|all_tasks": {
+      "0.05": {
+        "observed": 0.0010809022933244705,
+        "normal_mean": 0.007299559578920404,
+        "normal_sd": 0.0037415885355917018,
+        "lock_mid_mean": 0.053382907062768936,
+        "lock_mid_sd": 0.012058821906011492
+      },
+      "0.5": {
+        "observed": 0.04632244631648064,
+        "normal_mean": 0.072284035384655,
+        "normal_sd": 0.002354162310708702,
+        "lock_mid_mean": 0.072284035384655,
+        "lock_mid_sd": 0.002354162310708702
+      },
+      "5.0": {
+        "observed": 0.0842035636305809,
+        "normal_mean": 0.10925786197185516,
+        "normal_sd": 0.002150598161770925,
+        "lock_mid_mean": 0.08534508943557739,
+        "lock_mid_sd": 0.0024155005935364675
+      }
+    },
+    "palbociclib|new_line": {
+      "0.05": {
+        "observed": -0.0016493861330673099,
+        "normal_mean": -0.013511361399044594,
+        "normal_sd": 0.006267671220363941,
+        "lock_mid_mean": -0.03170173428952694,
+        "lock_mid_sd": 0.016180335721170634
+      },
+      "0.5": {
+        "observed": -0.08201180398464203,
+        "normal_mean": -0.06614278877774875,
+        "normal_sd": 0.008154868186673261,
+        "lock_mid_mean": -0.06614278877774875,
+        "lock_mid_sd": 0.008154868186673261
+      },
+      "5.0": {
+        "observed": -0.1157367005944252,
+        "normal_mean": -0.10160654783248901,
+        "normal_sd": 0.005344657142847059,
+        "lock_mid_mean": -0.09072726964950562,
+        "lock_mid_sd": 0.021399800343289477
+      }
+    },
+    "palbociclib|all_tasks": {
+      "0.05": {
+        "observed": -0.007184175308793783,
+        "normal_mean": -0.011040779917190472,
+        "normal_sd": 0.0062579332972492515,
+        "lock_mid_mean": -0.030486281340320904,
+        "lock_mid_sd": 0.01513284597951593
+      },
+      "0.5": {
+        "observed": -0.09192745387554169,
+        "normal_mean": -0.06608253717422485,
+        "normal_sd": 0.007690161665875025,
+        "lock_mid_mean": -0.06608253717422485,
+        "lock_mid_sd": 0.007690161665875025
+      },
+      "5.0": {
+        "observed": -0.14214879274368286,
+        "normal_mean": -0.10841455062230428,
+        "normal_sd": 0.0034345999471014172,
+        "lock_mid_mean": -0.09535685181617737,
+        "lock_mid_sd": 0.017990800939087923
+      }
+    },
+    "trametinib|new_line": {
+      "0.05": {
+        "observed": -0.037096574902534485,
+        "normal_mean": -0.05543975532054901,
+        "normal_sd": 0.005038049462099965,
+        "lock_mid_mean": -0.062231761713822685,
+        "lock_mid_sd": 0.004866965249015098
+      },
+      "0.5": {
+        "observed": -0.03779354318976402,
+        "normal_mean": -0.054085354010264076,
+        "normal_sd": 0.0017691196023622343,
+        "lock_mid_mean": -0.054085354010264076,
+        "lock_mid_sd": 0.0017691196023622343
+      },
+      "5.0": {
+        "observed": -0.06496452540159225,
+        "normal_mean": -0.08331400156021118,
+        "normal_sd": 0.0032348105365366574,
+        "lock_mid_mean": -0.07467831671237946,
+        "lock_mid_sd": 0.0054745309597345375
+      }
+    },
+    "trametinib|all_tasks": {
+      "0.05": {
+        "observed": -0.03314836323261261,
+        "normal_mean": -0.049403020491202675,
+        "normal_sd": 0.004821216253588648,
+        "lock_mid_mean": -0.05507040644685427,
+        "lock_mid_sd": 0.004302931209707924
+      },
+      "0.5": {
+        "observed": -0.03532305732369423,
+        "normal_mean": -0.04822943111260732,
+        "normal_sd": 0.0018085721077271703,
+        "lock_mid_mean": -0.04822943111260732,
+        "lock_mid_sd": 0.0018085721077271703
+      },
+      "5.0": {
+        "observed": -0.05895431712269783,
+        "normal_mean": -0.0763972798983256,
+        "normal_sd": 0.002763154420932867,
+        "lock_mid_mean": -0.06787723551193874,
+        "lock_mid_sd": 0.0048168617155769314
+      }
+    }
+  },
+  "pathways_3seed_mean": {
+    "HALLMARK_ADIPOGENESIS": {
+      "normal_mean": 0.012592890299856663,
+      "normal_sd": 9.342072885380614e-05,
+      "lock_mid_mean": 0.014889333707590898,
+      "lock_mid_sd": 0.00044769923295594633,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_ALLOGRAFT_REJECTION": {
+      "normal_mean": 0.010170204875369867,
+      "normal_sd": 0.00011770806089618641,
+      "lock_mid_mean": 0.011560082746048769,
+      "lock_mid_sd": 0.0005136940420837653,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_ANDROGEN_RESPONSE": {
+      "normal_mean": 0.012976304317514101,
+      "normal_sd": 0.00034389244061658943,
+      "lock_mid_mean": 0.014605669304728508,
+      "lock_mid_sd": 0.00033536828119398976,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_ANGIOGENESIS": {
+      "normal_mean": 0.016376798351605732,
+      "normal_sd": 6.574623874362616e-05,
+      "lock_mid_mean": 0.01737084612250328,
+      "lock_mid_sd": 9.798909985076036e-05,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_APICAL_JUNCTION": {
+      "normal_mean": 0.010786966731150946,
+      "normal_sd": 0.00020697680391059195,
+      "lock_mid_mean": 0.011663037973145643,
+      "lock_mid_sd": 0.0002670041893964708,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_APICAL_SURFACE": {
+      "normal_mean": 0.012582676795621714,
+      "normal_sd": 8.567866545270737e-05,
+      "lock_mid_mean": 0.013196813563505808,
+      "lock_mid_sd": 0.00037492156355967707,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_APOPTOSIS": {
+      "normal_mean": 0.016385802999138832,
+      "normal_sd": 0.00015890621162058764,
+      "lock_mid_mean": 0.018916631117463112,
+      "lock_mid_sd": 0.0007820844196282324,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_BILE_ACID_METABOLISM": {
+      "normal_mean": 0.008562631905078888,
+      "normal_sd": 1.9220744478389837e-05,
+      "lock_mid_mean": 0.00929375427464644,
+      "lock_mid_sd": 7.529722713444207e-05,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_CHOLESTEROL_HOMEOSTASIS": {
+      "normal_mean": 0.02008248120546341,
+      "normal_sd": 0.00034887765436203113,
+      "lock_mid_mean": 0.02262236177921295,
+      "lock_mid_sd": 0.0006734169978204506,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_COAGULATION": {
+      "normal_mean": 0.01261063696195682,
+      "normal_sd": 9.077300468129159e-05,
+      "lock_mid_mean": 0.013792240992188454,
+      "lock_mid_sd": 0.00013118320778962445,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_COMPLEMENT": {
+      "normal_mean": 0.011075842504700026,
+      "normal_sd": 0.00014795356638312764,
+      "lock_mid_mean": 0.012230428246160349,
+      "lock_mid_sd": 0.00030392500266838567,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_DNA_REPAIR": {
+      "normal_mean": 0.018703140939275425,
+      "normal_sd": 0.0001366382330435847,
+      "lock_mid_mean": 0.020825959742069244,
+      "lock_mid_sd": 0.00025335663597890045,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_E2F_TARGETS": {
+      "normal_mean": 0.026676252484321594,
+      "normal_sd": 0.00012031580336856082,
+      "lock_mid_mean": 0.028766779849926632,
+      "lock_mid_sd": 0.0003074995585017723,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION": {
+      "normal_mean": 0.014778244930009047,
+      "normal_sd": 0.0002586167117197627,
+      "lock_mid_mean": 0.016739432389537495,
+      "lock_mid_sd": 0.00019583044793336542,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_ESTROGEN_RESPONSE_EARLY": {
+      "normal_mean": 0.010259818285703659,
+      "normal_sd": 0.00018276602474716697,
+      "lock_mid_mean": 0.011483839402596155,
+      "lock_mid_sd": 0.0002562838001697742,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_ESTROGEN_RESPONSE_LATE": {
+      "normal_mean": 0.011036079687376818,
+      "normal_sd": 0.00011727571579871214,
+      "lock_mid_mean": 0.012060813916226229,
+      "lock_mid_sd": 0.0003992652336095554,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_FATTY_ACID_METABOLISM": {
+      "normal_mean": 0.014345313732822737,
+      "normal_sd": 0.0001386405189908382,
+      "lock_mid_mean": 0.016551433131098747,
+      "lock_mid_sd": 0.0005797003998801995,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_G2M_CHECKPOINT": {
+      "normal_mean": 0.02234380878508091,
+      "normal_sd": 3.92228645452122e-05,
+      "lock_mid_mean": 0.023884303246935207,
+      "lock_mid_sd": 4.7775074441161e-05,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_GLYCOLYSIS": {
+      "normal_mean": 0.014442714241643747,
+      "normal_sd": 0.00022037419335410526,
+      "lock_mid_mean": 0.018419076999028523,
+      "lock_mid_sd": 0.0005886100762103449,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_HEDGEHOG_SIGNALING": {
+      "normal_mean": 0.016722843671838444,
+      "normal_sd": 0.00012712413886929586,
+      "lock_mid_mean": 0.018127971639235813,
+      "lock_mid_sd": 0.00019357862176676266,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_HEME_METABOLISM": {
+      "normal_mean": 0.010195587761700153,
+      "normal_sd": 7.104015289588356e-05,
+      "lock_mid_mean": 0.011127125471830368,
+      "lock_mid_sd": 0.00012995542928539191,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_HYPOXIA": {
+      "normal_mean": 0.019931296507517498,
+      "normal_sd": 0.0001759456232042411,
+      "lock_mid_mean": 0.025926977396011353,
+      "lock_mid_sd": 0.000624553461478746,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_IL2_STAT5_SIGNALING": {
+      "normal_mean": 0.009188192586104075,
+      "normal_sd": 0.000118473432433635,
+      "lock_mid_mean": 0.01063778686026732,
+      "lock_mid_sd": 0.00039271830080371285,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_IL6_JAK_STAT3_SIGNALING": {
+      "normal_mean": 0.011616089070836702,
+      "normal_sd": 8.65387670376211e-05,
+      "lock_mid_mean": 0.012319359928369522,
+      "lock_mid_sd": 0.00012144343761730814,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_INFLAMMATORY_RESPONSE": {
+      "normal_mean": 0.011668932624161243,
+      "normal_sd": 6.439965504536501e-05,
+      "lock_mid_mean": 0.01296098188807567,
+      "lock_mid_sd": 9.780540623783257e-05,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_INTERFERON_ALPHA_RESPONSE": {
+      "normal_mean": 0.029328492780526478,
+      "normal_sd": 0.0002705356510516994,
+      "lock_mid_mean": 0.03138434886932373,
+      "lock_mid_sd": 0.000858464648566575,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_INTERFERON_GAMMA_RESPONSE": {
+      "normal_mean": 0.02032519814868768,
+      "normal_sd": 0.0001485328389814229,
+      "lock_mid_mean": 0.021879822636644047,
+      "lock_mid_sd": 0.0005070476767525011,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_KRAS_SIGNALING_DN": {
+      "normal_mean": 0.007447617283711831,
+      "normal_sd": 2.2034347449867982e-05,
+      "lock_mid_mean": 0.00797656923532486,
+      "lock_mid_sd": 4.889551879790368e-05,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_KRAS_SIGNALING_UP": {
+      "normal_mean": 0.009572851161162058,
+      "normal_sd": 6.378054457813073e-05,
+      "lock_mid_mean": 0.01042371770987908,
+      "lock_mid_sd": 2.312352094333628e-05,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_MITOTIC_SPINDLE": {
+      "normal_mean": 0.01727229667206605,
+      "normal_sd": 0.00010008385204372545,
+      "lock_mid_mean": 0.018441040068864822,
+      "lock_mid_sd": 0.0002190049439646203,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_MTORC1_SIGNALING": {
+      "normal_mean": 0.018765275677045185,
+      "normal_sd": 0.00033199883341411047,
+      "lock_mid_mean": 0.021840741237004597,
+      "lock_mid_sd": 0.000934752727026897,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_MYC_TARGETS_V1": {
+      "normal_mean": 0.035588941226402916,
+      "normal_sd": 0.0003247224047750567,
+      "lock_mid_mean": 0.04095994681119919,
+      "lock_mid_sd": 0.0016616781195983852,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_MYC_TARGETS_V2": {
+      "normal_mean": 0.024556137000521023,
+      "normal_sd": 0.00031282479139380223,
+      "lock_mid_mean": 0.026924417664607365,
+      "lock_mid_sd": 0.0005942086921764756,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_MYOGENESIS": {
+      "normal_mean": 0.010039451842506727,
+      "normal_sd": 0.0001370287311032441,
+      "lock_mid_mean": 0.01114701914290587,
+      "lock_mid_sd": 0.00021079796276164285,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_NOTCH_SIGNALING": {
+      "normal_mean": 0.023216182986895244,
+      "normal_sd": 0.00015455891935412438,
+      "lock_mid_mean": 0.02447003684937954,
+      "lock_mid_sd": 0.0005321771269701133,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_OXIDATIVE_PHOSPHORYLATION": {
+      "normal_mean": 0.03757199396689733,
+      "normal_sd": 0.0004428761093070066,
+      "lock_mid_mean": 0.04359142482280731,
+      "lock_mid_sd": 0.0022180403498083283,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_P53_PATHWAY": {
+      "normal_mean": 0.0158489973594745,
+      "normal_sd": 0.00014144025267269107,
+      "lock_mid_mean": 0.018965335562825203,
+      "lock_mid_sd": 0.0006646892454747398,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_PANCREAS_BETA_CELLS": {
+      "normal_mean": 0.012254714034497738,
+      "normal_sd": 5.2636668201821215e-05,
+      "lock_mid_mean": 0.012528221433361372,
+      "lock_mid_sd": 6.555963605137295e-05,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_PEROXISOME": {
+      "normal_mean": 0.01386612125982841,
+      "normal_sd": 5.6866769151160196e-05,
+      "lock_mid_mean": 0.015067764557898045,
+      "lock_mid_sd": 0.0002024515837845138,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_PI3K_AKT_MTOR_SIGNALING": {
+      "normal_mean": 0.011084677651524544,
+      "normal_sd": 0.00011520573354193328,
+      "lock_mid_mean": 0.012777343081931273,
+      "lock_mid_sd": 0.00046240333455819567,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_PROTEIN_SECRETION": {
+      "normal_mean": 0.01490509882569313,
+      "normal_sd": 0.00017138601869593587,
+      "lock_mid_mean": 0.01645502820611,
+      "lock_mid_sd": 0.0005244881914177343,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY": {
+      "normal_mean": 0.028351154799262684,
+      "normal_sd": 0.00017216068541049277,
+      "lock_mid_mean": 0.0316243227571249,
+      "lock_mid_sd": 0.0014007664149937762,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_SPERMATOGENESIS": {
+      "normal_mean": 0.01189493015408516,
+      "normal_sd": 5.166442099017636e-05,
+      "lock_mid_mean": 0.012748089618980885,
+      "lock_mid_sd": 8.170495114313246e-05,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_TGF_BETA_SIGNALING": {
+      "normal_mean": 0.019102325042088825,
+      "normal_sd": 0.00013826472197485856,
+      "lock_mid_mean": 0.02162968988219897,
+      "lock_mid_sd": 0.0002692921767548511,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_TNFA_SIGNALING_VIA_NFKB": {
+      "normal_mean": 0.021330934017896652,
+      "normal_sd": 0.00016511189577708937,
+      "lock_mid_mean": 0.024433396756649017,
+      "lock_mid_sd": 0.0003032561243987061,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_UNFOLDED_PROTEIN_RESPONSE": {
+      "normal_mean": 0.02497693585852782,
+      "normal_sd": 0.0002268529292132353,
+      "lock_mid_mean": 0.028193997219204903,
+      "lock_mid_sd": 0.0013309414188810856,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_UV_RESPONSE_DN": {
+      "normal_mean": 0.013579823076725006,
+      "normal_sd": 0.00010575213331675595,
+      "lock_mid_mean": 0.015405356884002686,
+      "lock_mid_sd": 0.00023263985297905325,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_UV_RESPONSE_UP": {
+      "normal_mean": 0.01563454729815324,
+      "normal_sd": 0.00010438661320320216,
+      "lock_mid_mean": 0.01823054440319538,
+      "lock_mid_sd": 0.0005228364040285422,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_WNT_BETA_CATENIN_SIGNALING": {
+      "normal_mean": 0.01659298563996951,
+      "normal_sd": 0.00016129189769183735,
+      "lock_mid_mean": 0.017526302486658096,
+      "lock_mid_sd": 9.314143038815915e-05,
+      "improved_all_seeds": true
+    },
+    "HALLMARK_XENOBIOTIC_METABOLISM": {
+      "normal_mean": 0.009118387786050638,
+      "normal_sd": 0.00011263136518071158,
+      "lock_mid_mean": 0.009990226477384567,
+      "lock_mid_sd": 0.00014099414296565516,
+      "improved_all_seeds": true
+    }
+  },
+  "per_seed": {
+    "42": {
+      "cases": {
+        "ixazomib citrate|new_line": {
+          "0.05": {
+            "observed": 0.0010809022933244705,
+            "normal": 0.008472752757370472,
+            "lock_mid": 0.05380140617489815
+          },
+          "0.5": {
+            "observed": 0.04632244631648064,
+            "normal": 0.07038247585296631,
+            "lock_mid": 0.07038247585296631
+          },
+          "5.0": {
+            "observed": 0.0842035636305809,
+            "normal": 0.11156505346298218,
+            "lock_mid": 0.08812078088521957
+          }
+        },
+        "ixazomib citrate|all_tasks": {
+          "0.05": {
+            "observed": 0.0010809022933244705,
+            "normal": 0.008472752757370472,
+            "lock_mid": 0.05380140617489815
+          },
+          "0.5": {
+            "observed": 0.04632244631648064,
+            "normal": 0.07038247585296631,
+            "lock_mid": 0.07038247585296631
+          },
+          "5.0": {
+            "observed": 0.0842035636305809,
+            "normal": 0.11156505346298218,
+            "lock_mid": 0.08812078088521957
+          }
+        },
+        "palbociclib|new_line": {
+          "0.05": {
+            "observed": -0.0016493861330673099,
+            "normal": -0.006600985769182444,
+            "lock_mid": -0.020588507875800133
+          },
+          "0.5": {
+            "observed": -0.08201180398464203,
+            "normal": -0.06419353932142258,
+            "lock_mid": -0.06419353932142258
+          },
+          "5.0": {
+            "observed": -0.1157367005944252,
+            "normal": -0.09564796090126038,
+            "lock_mid": -0.08120740950107574
+          }
+        },
+        "palbociclib|all_tasks": {
+          "0.05": {
+            "observed": -0.007184175308793783,
+            "normal": -0.0039719766937196255,
+            "lock_mid": -0.019314059987664223
+          },
+          "0.5": {
+            "observed": -0.09192745387554169,
+            "normal": -0.06343815475702286,
+            "lock_mid": -0.06343815475702286
+          },
+          "5.0": {
+            "observed": -0.14214879274368286,
+            "normal": -0.10447489470243454,
+            "lock_mid": -0.08788508921861649
+          }
+        },
+        "trametinib|new_line": {
+          "0.05": {
+            "observed": -0.037096574902534485,
+            "normal": -0.06093372777104378,
+            "lock_mid": -0.06556010246276855
+          },
+          "0.5": {
+            "observed": -0.03779354318976402,
+            "normal": -0.05606059730052948,
+            "lock_mid": -0.05606059730052948
+          },
+          "5.0": {
+            "observed": -0.06496452540159225,
+            "normal": -0.08667726069688797,
+            "lock_mid": -0.08098983019590378
+          }
+        },
+        "trametinib|all_tasks": {
+          "0.05": {
+            "observed": -0.03314836323261261,
+            "normal": -0.05451658368110657,
+            "lock_mid": -0.05742119252681732
+          },
+          "0.5": {
+            "observed": -0.03532305732369423,
+            "normal": -0.05004749447107315,
+            "lock_mid": -0.05004749447107315
+          },
+          "5.0": {
+            "observed": -0.05895431712269783,
+            "normal": -0.07932557165622711,
+            "lock_mid": -0.07343778014183044
+          }
+        }
+      },
+      "triplets": {
+        "same_line": {
+          "n_triplets": 3912,
+          "normal_mae": 0.01632077991962433,
+          "lock_mid_mae": 0.017866572365164757,
+          "rel_reduction_pct": 8.651868999004364,
+          "n_pathways_improved": 50,
+          "n_pathways_total": 50
+        },
+        "same_plate": {
+          "n_triplets": 298,
+          "normal_mae": 0.012256361544132233,
+          "lock_mid_mae": 0.014143652282655239,
+          "rel_reduction_pct": 13.343729078769684,
+          "n_pathways_improved": 49,
+          "n_pathways_total": 50
+        }
+      },
+      "pathways": {
+        "HALLMARK_ADIPOGENESIS": {
+          "normal": 0.012537114322185516,
+          "lock_mid": 0.01438409648835659
+        },
+        "HALLMARK_ALLOGRAFT_REJECTION": {
+          "normal": 0.01014308724552393,
+          "lock_mid": 0.011084241792559624
+        },
+        "HALLMARK_ANDROGEN_RESPONSE": {
+          "normal": 0.012851081788539886,
+          "lock_mid": 0.014310881495475769
+        },
+        "HALLMARK_ANGIOGENESIS": {
+          "normal": 0.01641462743282318,
+          "lock_mid": 0.017292222008109093
+        },
+        "HALLMARK_APICAL_JUNCTION": {
+          "normal": 0.010627355426549911,
+          "lock_mid": 0.011448875069618225
+        },
+        "HALLMARK_APICAL_SURFACE": {
+          "normal": 0.01257775817066431,
+          "lock_mid": 0.012975199148058891
+        },
+        "HALLMARK_APOPTOSIS": {
+          "normal": 0.016289979219436646,
+          "lock_mid": 0.01802397333085537
+        },
+        "HALLMARK_BILE_ACID_METABOLISM": {
+          "normal": 0.008584239520132542,
+          "lock_mid": 0.009208175353705883
+        },
+        "HALLMARK_CHOLESTEROL_HOMEOSTASIS": {
+          "normal": 0.019823050126433372,
+          "lock_mid": 0.021880842745304108
+        },
+        "HALLMARK_COAGULATION": {
+          "normal": 0.012690779753029346,
+          "lock_mid": 0.013673017732799053
+        },
+        "HALLMARK_COMPLEMENT": {
+          "normal": 0.011060861870646477,
+          "lock_mid": 0.011930586770176888
+        },
+        "HALLMARK_DNA_REPAIR": {
+          "normal": 0.018764596432447433,
+          "lock_mid": 0.020560599863529205
+        },
+        "HALLMARK_E2F_TARGETS": {
+          "normal": 0.026813820004463196,
+          "lock_mid": 0.028412489220499992
+        },
+        "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION": {
+          "normal": 0.01479449775069952,
+          "lock_mid": 0.016516391187906265
+        },
+        "HALLMARK_ESTROGEN_RESPONSE_EARLY": {
+          "normal": 0.010080788284540176,
+          "lock_mid": 0.011210630647838116
+        },
+        "HALLMARK_ESTROGEN_RESPONSE_LATE": {
+          "normal": 0.010991076938807964,
+          "lock_mid": 0.011612622067332268
+        },
+        "HALLMARK_FATTY_ACID_METABOLISM": {
+          "normal": 0.014254078269004822,
+          "lock_mid": 0.015961259603500366
+        },
+        "HALLMARK_G2M_CHECKPOINT": {
+          "normal": 0.022300394251942635,
+          "lock_mid": 0.023901138454675674
+        },
+        "HALLMARK_GLYCOLYSIS": {
+          "normal": 0.014203021302819252,
+          "lock_mid": 0.01774689368903637
+        },
+        "HALLMARK_HEDGEHOG_SIGNALING": {
+          "normal": 0.016581861302256584,
+          "lock_mid": 0.017958901822566986
+        },
+        "HALLMARK_HEME_METABOLISM": {
+          "normal": 0.01014670915901661,
+          "lock_mid": 0.010978064499795437
+        },
+        "HALLMARK_HYPOXIA": {
+          "normal": 0.019833384081721306,
+          "lock_mid": 0.025213858112692833
+        },
+        "HALLMARK_IL2_STAT5_SIGNALING": {
+          "normal": 0.00926453247666359,
+          "lock_mid": 0.010254323482513428
+        },
+        "HALLMARK_IL6_JAK_STAT3_SIGNALING": {
+          "normal": 0.01161197479814291,
+          "lock_mid": 0.012326794676482677
+        },
+        "HALLMARK_INFLAMMATORY_RESPONSE": {
+          "normal": 0.011619571596384048,
+          "lock_mid": 0.012858248315751553
+        },
+        "HALLMARK_INTERFERON_ALPHA_RESPONSE": {
+          "normal": 0.029039889574050903,
+          "lock_mid": 0.030575178563594818
+        },
+        "HALLMARK_INTERFERON_GAMMA_RESPONSE": {
+          "normal": 0.020175328478217125,
+          "lock_mid": 0.021399011835455894
+        },
+        "HALLMARK_KRAS_SIGNALING_DN": {
+          "normal": 0.00746234692633152,
+          "lock_mid": 0.008032572455704212
+        },
+        "HALLMARK_KRAS_SIGNALING_UP": {
+          "normal": 0.009566059336066246,
+          "lock_mid": 0.010424554347991943
+        },
+        "HALLMARK_MITOTIC_SPINDLE": {
+          "normal": 0.017162928357720375,
+          "lock_mid": 0.018540408462285995
+        },
+        "HALLMARK_MTORC1_SIGNALING": {
+          "normal": 0.01849631406366825,
+          "lock_mid": 0.02077566459774971
+        },
+        "HALLMARK_MYC_TARGETS_V1": {
+          "normal": 0.03567063435912132,
+          "lock_mid": 0.03905714675784111
+        },
+        "HALLMARK_MYC_TARGETS_V2": {
+          "normal": 0.024527952075004578,
+          "lock_mid": 0.026250366121530533
+        },
+        "HALLMARK_MYOGENESIS": {
+          "normal": 0.010013878345489502,
+          "lock_mid": 0.010983217507600784
+        },
+        "HALLMARK_NOTCH_SIGNALING": {
+          "normal": 0.02333819307386875,
+          "lock_mid": 0.025082627311348915
+        },
+        "HALLMARK_OXIDATIVE_PHOSPHORYLATION": {
+          "normal": 0.037353478372097015,
+          "lock_mid": 0.041272349655628204
+        },
+        "HALLMARK_P53_PATHWAY": {
+          "normal": 0.015948336571455002,
+          "lock_mid": 0.018198907375335693
+        },
+        "HALLMARK_PANCREAS_BETA_CELLS": {
+          "normal": 0.01222565583884716,
+          "lock_mid": 0.012542995624244213
+        },
+        "HALLMARK_PEROXISOME": {
+          "normal": 0.013924481347203255,
+          "lock_mid": 0.014834935776889324
+        },
+        "HALLMARK_PI3K_AKT_MTOR_SIGNALING": {
+          "normal": 0.0109527837485075,
+          "lock_mid": 0.012255825102329254
+        },
+        "HALLMARK_PROTEIN_SECRETION": {
+          "normal": 0.014725537970662117,
+          "lock_mid": 0.015863647684454918
+        },
+        "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY": {
+          "normal": 0.02818392775952816,
+          "lock_mid": 0.030007781460881233
+        },
+        "HALLMARK_SPERMATOGENESIS": {
+          "normal": 0.011858489364385605,
+          "lock_mid": 0.012681927531957626
+        },
+        "HALLMARK_TGF_BETA_SIGNALING": {
+          "normal": 0.019001303240656853,
+          "lock_mid": 0.021318811923265457
+        },
+        "HALLMARK_TNFA_SIGNALING_VIA_NFKB": {
+          "normal": 0.021461786702275276,
+          "lock_mid": 0.024142704904079437
+        },
+        "HALLMARK_UNFOLDED_PROTEIN_RESPONSE": {
+          "normal": 0.025161774829030037,
+          "lock_mid": 0.027100464329123497
+        },
+        "HALLMARK_UV_RESPONSE_DN": {
+          "normal": 0.01369415782392025,
+          "lock_mid": 0.015228286385536194
+        },
+        "HALLMARK_UV_RESPONSE_UP": {
+          "normal": 0.015707122161984444,
+          "lock_mid": 0.017712188884615898
+        },
+        "HALLMARK_WNT_BETA_CATENIN_SIGNALING": {
+          "normal": 0.016407007351517677,
+          "lock_mid": 0.01749255880713463
+        },
+        "HALLMARK_XENOBIOTIC_METABOLISM": {
+          "normal": 0.009119510650634766,
+          "lock_mid": 0.009830049239099026
+        }
+      }
+    },
+    "43": {
+      "cases": {
+        "ixazomib citrate|new_line": {
+          "0.05": {
+            "observed": 0.0010809022933244705,
+            "normal": 0.0031119633931666613,
+            "lock_mid": 0.04112028330564499
+          },
+          "0.5": {
+            "observed": 0.04632244631648064,
+            "normal": 0.07155251502990723,
+            "lock_mid": 0.07155251502990723
+          },
+          "5.0": {
+            "observed": 0.0842035636305809,
+            "normal": 0.10730882734060287,
+            "lock_mid": 0.08419451117515564
+          }
+        },
+        "ixazomib citrate|all_tasks": {
+          "0.05": {
+            "observed": 0.0010809022933244705,
+            "normal": 0.0031119633931666613,
+            "lock_mid": 0.04112028330564499
+          },
+          "0.5": {
+            "observed": 0.04632244631648064,
+            "normal": 0.07155251502990723,
+            "lock_mid": 0.07155251502990723
+          },
+          "5.0": {
+            "observed": 0.0842035636305809,
+            "normal": 0.10730882734060287,
+            "lock_mid": 0.08419451117515564
+          }
+        },
+        "palbociclib|new_line": {
+          "0.05": {
+            "observed": -0.0016493861330673099,
+            "normal": -0.015104095451533794,
+            "lock_mid": -0.024251602590084076
+          },
+          "0.5": {
+            "observed": -0.08201180398464203,
+            "normal": -0.059139180928468704,
+            "lock_mid": -0.059139180928468704
+          },
+          "5.0": {
+            "observed": -0.1157367005944252,
+            "normal": -0.10597752779722214,
+            "lock_mid": -0.07573927193880081
+          }
+        },
+        "palbociclib|all_tasks": {
+          "0.05": {
+            "observed": -0.007184175308793783,
+            "normal": -0.01327681913971901,
+            "lock_mid": -0.02443670853972435
+          },
+          "0.5": {
+            "observed": -0.09192745387554169,
+            "normal": -0.060063473880290985,
+            "lock_mid": -0.060063473880290985
+          },
+          "5.0": {
+            "observed": -0.14214879274368286,
+            "normal": -0.11077910661697388,
+            "lock_mid": -0.08230587840080261
+          }
+        },
+        "trametinib|new_line": {
+          "0.05": {
+            "observed": -0.037096574902534485,
+            "normal": -0.05434931442141533,
+            "lock_mid": -0.056645989418029785
+          },
+          "0.5": {
+            "observed": -0.03779354318976402,
+            "normal": -0.052646517753601074,
+            "lock_mid": -0.052646517753601074
+          },
+          "5.0": {
+            "observed": -0.06496452540159225,
+            "normal": -0.08022511750459671,
+            "lock_mid": -0.07121582329273224
+          }
+        },
+        "trametinib|all_tasks": {
+          "0.05": {
+            "observed": -0.03314836323261261,
+            "normal": -0.04875221103429794,
+            "lock_mid": -0.050104159861803055
+          },
+          "0.5": {
+            "observed": -0.03532305732369423,
+            "normal": -0.04643050208687782,
+            "lock_mid": -0.04643050208687782
+          },
+          "5.0": {
+            "observed": -0.05895431712269783,
+            "normal": -0.07383593171834946,
+            "lock_mid": -0.06520838290452957
+          }
+        }
+      },
+      "triplets": {
+        "same_line": {
+          "n_triplets": 3912,
+          "normal_mae": 0.016299035400152206,
+          "lock_mid_mae": 0.01843852736055851,
+          "rel_reduction_pct": 11.603377759456635,
+          "n_pathways_improved": 50,
+          "n_pathways_total": 50
+        },
+        "same_plate": {
+          "n_triplets": 298,
+          "normal_mae": 0.013681979849934578,
+          "lock_mid_mae": 0.014917955733835697,
+          "rel_reduction_pct": 8.285155892372131,
+          "n_pathways_improved": 45,
+          "n_pathways_total": 50
+        }
+      },
+      "pathways": {
+        "HALLMARK_ADIPOGENESIS": {
+          "normal": 0.012540814466774464,
+          "lock_mid": 0.015047157183289528
+        },
+        "HALLMARK_ALLOGRAFT_REJECTION": {
+          "normal": 0.010068422183394432,
+          "lock_mid": 0.011491306126117706
+        },
+        "HALLMARK_ANDROGEN_RESPONSE": {
+          "normal": 0.012712569907307625,
+          "lock_mid": 0.01453558448702097
+        },
+        "HALLMARK_ANGIOGENESIS": {
+          "normal": 0.016414886340498924,
+          "lock_mid": 0.017480624839663506
+        },
+        "HALLMARK_APICAL_JUNCTION": {
+          "normal": 0.010712718591094017,
+          "lock_mid": 0.011578046716749668
+        },
+        "HALLMARK_APICAL_SURFACE": {
+          "normal": 0.01249956339597702,
+          "lock_mid": 0.012985547073185444
+        },
+        "HALLMARK_APOPTOSIS": {
+          "normal": 0.0162981990724802,
+          "lock_mid": 0.019244521856307983
+        },
+        "HALLMARK_BILE_ACID_METABOLISM": {
+          "normal": 0.008547438308596611,
+          "lock_mid": 0.009349842555820942
+        },
+        "HALLMARK_CHOLESTEROL_HOMEOSTASIS": {
+          "normal": 0.01994529366493225,
+          "lock_mid": 0.02279038354754448
+        },
+        "HALLMARK_COAGULATION": {
+          "normal": 0.012512062676250935,
+          "lock_mid": 0.013932774774730206
+        },
+        "HALLMARK_COMPLEMENT": {
+          "normal": 0.01093594916164875,
+          "lock_mid": 0.012222419492900372
+        },
+        "HALLMARK_DNA_REPAIR": {
+          "normal": 0.018546566367149353,
+          "lock_mid": 0.020851973444223404
+        },
+        "HALLMARK_E2F_TARGETS": {
+          "normal": 0.02659066766500473,
+          "lock_mid": 0.028964286670088768
+        },
+        "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION": {
+          "normal": 0.01451188512146473,
+          "lock_mid": 0.016883186995983124
+        },
+        "HALLMARK_ESTROGEN_RESPONSE_EARLY": {
+          "normal": 0.01025256235152483,
+          "lock_mid": 0.0115219596773386
+        },
+        "HALLMARK_ESTROGEN_RESPONSE_LATE": {
+          "normal": 0.010947970673441887,
+          "lock_mid": 0.012191337533295155
+        },
+        "HALLMARK_FATTY_ACID_METABOLISM": {
+          "normal": 0.014277009293437004,
+          "lock_mid": 0.01657298021018505
+        },
+        "HALLMARK_G2M_CHECKPOINT": {
+          "normal": 0.02235434390604496,
+          "lock_mid": 0.023921381682157516
+        },
+        "HALLMARK_GLYCOLYSIS": {
+          "normal": 0.014488565735518932,
+          "lock_mid": 0.018668053671717644
+        },
+        "HALLMARK_HEDGEHOG_SIGNALING": {
+          "normal": 0.01675792969763279,
+          "lock_mid": 0.01808588020503521
+        },
+        "HALLMARK_HEME_METABOLISM": {
+          "normal": 0.010162975639104843,
+          "lock_mid": 0.011186688207089901
+        },
+        "HALLMARK_HYPOXIA": {
+          "normal": 0.019826088100671768,
+          "lock_mid": 0.026190463453531265
+        },
+        "HALLMARK_IL2_STAT5_SIGNALING": {
+          "normal": 0.009051711298525333,
+          "lock_mid": 0.01061988901346922
+        },
+        "HALLMARK_IL6_JAK_STAT3_SIGNALING": {
+          "normal": 0.011531680822372437,
+          "lock_mid": 0.012194369919598103
+        },
+        "HALLMARK_INFLAMMATORY_RESPONSE": {
+          "normal": 0.011645447462797165,
+          "lock_mid": 0.012971725314855576
+        },
+        "HALLMARK_INTERFERON_ALPHA_RESPONSE": {
+          "normal": 0.029369253665208817,
+          "lock_mid": 0.03129305690526962
+        },
+        "HALLMARK_INTERFERON_GAMMA_RESPONSE": {
+          "normal": 0.020327908918261528,
+          "lock_mid": 0.02183089591562748
+        },
+        "HALLMARK_KRAS_SIGNALING_DN": {
+          "normal": 0.007422286085784435,
+          "lock_mid": 0.007942362688481808
+        },
+        "HALLMARK_KRAS_SIGNALING_UP": {
+          "normal": 0.009512738324701786,
+          "lock_mid": 0.010400187224149704
+        },
+        "HALLMARK_MITOTIC_SPINDLE": {
+          "normal": 0.017294643446803093,
+          "lock_mid": 0.018189966678619385
+        },
+        "HALLMARK_MTORC1_SIGNALING": {
+          "normal": 0.018663180992007256,
+          "lock_mid": 0.022524842992424965
+        },
+        "HALLMARK_MYC_TARGETS_V1": {
+          "normal": 0.035231173038482666,
+          "lock_mid": 0.042125094681978226
+        },
+        "HALLMARK_MYC_TARGETS_V2": {
+          "normal": 0.024258358404040337,
+          "lock_mid": 0.027372460812330246
+        },
+        "HALLMARK_MYOGENESIS": {
+          "normal": 0.009917011484503746,
+          "lock_mid": 0.011072995141148567
+        },
+        "HALLMARK_NOTCH_SIGNALING": {
+          "normal": 0.023267976939678192,
+          "lock_mid": 0.02420572005212307
+        },
+        "HALLMARK_OXIDATIVE_PHOSPHORYLATION": {
+          "normal": 0.037280842661857605,
+          "lock_mid": 0.04380962252616882
+        },
+        "HALLMARK_P53_PATHWAY": {
+          "normal": 0.015687059611082077,
+          "lock_mid": 0.019313156604766846
+        },
+        "HALLMARK_PANCREAS_BETA_CELLS": {
+          "normal": 0.012223011814057827,
+          "lock_mid": 0.01245653536170721
+        },
+        "HALLMARK_PEROXISOME": {
+          "normal": 0.013810875825583935,
+          "lock_mid": 0.015166020952165127
+        },
+        "HALLMARK_PI3K_AKT_MTOR_SIGNALING": {
+          "normal": 0.011165636591613293,
+          "lock_mid": 0.012938950210809708
+        },
+        "HALLMARK_PROTEIN_SECRETION": {
+          "normal": 0.015066931955516338,
+          "lock_mid": 0.016863809898495674
+        },
+        "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY": {
+          "normal": 0.02852785773575306,
+          "lock_mid": 0.032385241240262985
+        },
+        "HALLMARK_SPERMATOGENESIS": {
+          "normal": 0.011872244998812675,
+          "lock_mid": 0.0127229243516922
+        },
+        "HALLMARK_TGF_BETA_SIGNALING": {
+          "normal": 0.019045770168304443,
+          "lock_mid": 0.0217792596668005
+        },
+        "HALLMARK_TNFA_SIGNALING_VIA_NFKB": {
+          "normal": 0.021145423874258995,
+          "lock_mid": 0.0247478224337101
+        },
+        "HALLMARK_UNFOLDED_PROTEIN_RESPONSE": {
+          "normal": 0.025045258924365044,
+          "lock_mid": 0.029675934463739395
+        },
+        "HALLMARK_UV_RESPONSE_DN": {
+          "normal": 0.013485518284142017,
+          "lock_mid": 0.015318946912884712
+        },
+        "HALLMARK_UV_RESPONSE_UP": {
+          "normal": 0.015514915809035301,
+          "lock_mid": 0.01875774934887886
+        },
+        "HALLMARK_WNT_BETA_CATENIN_SIGNALING": {
+          "normal": 0.016677364706993103,
+          "lock_mid": 0.017454735934734344
+        },
+        "HALLMARK_XENOBIOTIC_METABOLISM": {
+          "normal": 0.009005199186503887,
+          "lock_mid": 0.010095549747347832
+        }
+      }
+    },
+    "44": {
+      "cases": {
+        "ixazomib citrate|new_line": {
+          "0.05": {
+            "observed": 0.0010809022933244705,
+            "normal": 0.010313962586224079,
+            "lock_mid": 0.06522703170776367
+          },
+          "0.5": {
+            "observed": 0.04632244631648064,
+            "normal": 0.07491711527109146,
+            "lock_mid": 0.07491711527109146
+          },
+          "5.0": {
+            "observed": 0.0842035636305809,
+            "normal": 0.10889970511198044,
+            "lock_mid": 0.08371997624635696
+          }
+        },
+        "ixazomib citrate|all_tasks": {
+          "0.05": {
+            "observed": 0.0010809022933244705,
+            "normal": 0.010313962586224079,
+            "lock_mid": 0.06522703170776367
+          },
+          "0.5": {
+            "observed": 0.04632244631648064,
+            "normal": 0.07491711527109146,
+            "lock_mid": 0.07491711527109146
+          },
+          "5.0": {
+            "observed": 0.0842035636305809,
+            "normal": 0.10889970511198044,
+            "lock_mid": 0.08371997624635696
+          }
+        },
+        "palbociclib|new_line": {
+          "0.05": {
+            "observed": -0.0016493861330673099,
+            "normal": -0.01882900297641754,
+            "lock_mid": -0.05026509240269661
+          },
+          "0.5": {
+            "observed": -0.08201180398464203,
+            "normal": -0.07509564608335495,
+            "lock_mid": -0.07509564608335495
+          },
+          "5.0": {
+            "observed": -0.1157367005944252,
+            "normal": -0.10319415479898453,
+            "lock_mid": -0.11523512750864029
+          }
+        },
+        "palbociclib|all_tasks": {
+          "0.05": {
+            "observed": -0.007184175308793783,
+            "normal": -0.015873543918132782,
+            "lock_mid": -0.04770807549357414
+          },
+          "0.5": {
+            "observed": -0.09192745387554169,
+            "normal": -0.07474598288536072,
+            "lock_mid": -0.07474598288536072
+          },
+          "5.0": {
+            "observed": -0.14214879274368286,
+            "normal": -0.10998965054750443,
+            "lock_mid": -0.115879587829113
+          }
+        },
+        "trametinib|new_line": {
+          "0.05": {
+            "observed": -0.037096574902534485,
+            "normal": -0.05103622376918793,
+            "lock_mid": -0.06448919326066971
+          },
+          "0.5": {
+            "observed": -0.03779354318976402,
+            "normal": -0.05354894697666168,
+            "lock_mid": -0.05354894697666168
+          },
+          "5.0": {
+            "observed": -0.06496452540159225,
+            "normal": -0.08303962647914886,
+            "lock_mid": -0.07182929664850235
+          }
+        },
+        "trametinib|all_tasks": {
+          "0.05": {
+            "observed": -0.03314836323261261,
+            "normal": -0.044940266758203506,
+            "lock_mid": -0.057685866951942444
+          },
+          "0.5": {
+            "observed": -0.03532305732369423,
+            "normal": -0.04821029677987099,
+            "lock_mid": -0.04821029677987099
+          },
+          "5.0": {
+            "observed": -0.05895431712269783,
+            "normal": -0.07603033632040024,
+            "lock_mid": -0.06498554348945618
+          }
+        }
+      },
+      "triplets": {
+        "same_line": {
+          "n_triplets": 3912,
+          "normal_mae": 0.01648043654859066,
+          "lock_mid_mae": 0.01857016794383526,
+          "rel_reduction_pct": 11.25316396355629,
+          "n_pathways_improved": 50,
+          "n_pathways_total": 50
+        },
+        "same_plate": {
+          "n_triplets": 298,
+          "normal_mae": 0.012636284343898296,
+          "lock_mid_mae": 0.014445779845118523,
+          "rel_reduction_pct": 12.526118755340576,
+          "n_pathways_improved": 48,
+          "n_pathways_total": 50
+        }
+      },
+      "pathways": {
+        "HALLMARK_ADIPOGENESIS": {
+          "normal": 0.012700742110610008,
+          "lock_mid": 0.015236747451126575
+        },
+        "HALLMARK_ALLOGRAFT_REJECTION": {
+          "normal": 0.010299105197191238,
+          "lock_mid": 0.012104700319468975
+        },
+        "HALLMARK_ANDROGEN_RESPONSE": {
+          "normal": 0.013365261256694794,
+          "lock_mid": 0.014970541931688786
+        },
+        "HALLMARK_ANGIOGENESIS": {
+          "normal": 0.016300881281495094,
+          "lock_mid": 0.017339691519737244
+        },
+        "HALLMARK_APICAL_JUNCTION": {
+          "normal": 0.011020826175808907,
+          "lock_mid": 0.011962192133069038
+        },
+        "HALLMARK_APICAL_SURFACE": {
+          "normal": 0.012670708820223808,
+          "lock_mid": 0.01362969446927309
+        },
+        "HALLMARK_APOPTOSIS": {
+          "normal": 0.01656923070549965,
+          "lock_mid": 0.019481398165225983
+        },
+        "HALLMARK_BILE_ACID_METABOLISM": {
+          "normal": 0.008556217886507511,
+          "lock_mid": 0.009323244914412498
+        },
+        "HALLMARK_CHOLESTEROL_HOMEOSTASIS": {
+          "normal": 0.020479099825024605,
+          "lock_mid": 0.023195859044790268
+        },
+        "HALLMARK_COAGULATION": {
+          "normal": 0.012629068456590176,
+          "lock_mid": 0.013770930469036102
+        },
+        "HALLMARK_COMPLEMENT": {
+          "normal": 0.011230716481804848,
+          "lock_mid": 0.012538278475403786
+        },
+        "HALLMARK_DNA_REPAIR": {
+          "normal": 0.018798260018229485,
+          "lock_mid": 0.021065305918455124
+        },
+        "HALLMARK_E2F_TARGETS": {
+          "normal": 0.026624269783496857,
+          "lock_mid": 0.02892356365919113
+        },
+        "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION": {
+          "normal": 0.015028351917862892,
+          "lock_mid": 0.01681871898472309
+        },
+        "HALLMARK_ESTROGEN_RESPONSE_EARLY": {
+          "normal": 0.010446104221045971,
+          "lock_mid": 0.011718927882611752
+        },
+        "HALLMARK_ESTROGEN_RESPONSE_LATE": {
+          "normal": 0.0111691914498806,
+          "lock_mid": 0.012378482148051262
+        },
+        "HALLMARK_FATTY_ACID_METABOLISM": {
+          "normal": 0.014504853636026382,
+          "lock_mid": 0.017120059579610825
+        },
+        "HALLMARK_G2M_CHECKPOINT": {
+          "normal": 0.022376688197255135,
+          "lock_mid": 0.023830389603972435
+        },
+        "HALLMARK_GLYCOLYSIS": {
+          "normal": 0.014636555686593056,
+          "lock_mid": 0.018842283636331558
+        },
+        "HALLMARK_HEDGEHOG_SIGNALING": {
+          "normal": 0.016828740015625954,
+          "lock_mid": 0.018339132890105247
+        },
+        "HALLMARK_HEME_METABOLISM": {
+          "normal": 0.010277078486979008,
+          "lock_mid": 0.011216623708605766
+        },
+        "HALLMARK_HYPOXIA": {
+          "normal": 0.020134417340159416,
+          "lock_mid": 0.02637661062180996
+        },
+        "HALLMARK_IL2_STAT5_SIGNALING": {
+          "normal": 0.009248333983123302,
+          "lock_mid": 0.011039148084819317
+        },
+        "HALLMARK_IL6_JAK_STAT3_SIGNALING": {
+          "normal": 0.011704611591994762,
+          "lock_mid": 0.012436915189027786
+        },
+        "HALLMARK_INFLAMMATORY_RESPONSE": {
+          "normal": 0.011741778813302517,
+          "lock_mid": 0.01305297203361988
+        },
+        "HALLMARK_INTERFERON_ALPHA_RESPONSE": {
+          "normal": 0.029576335102319717,
+          "lock_mid": 0.03228481113910675
+        },
+        "HALLMARK_INTERFERON_GAMMA_RESPONSE": {
+          "normal": 0.02047235704958439,
+          "lock_mid": 0.022409560158848763
+        },
+        "HALLMARK_KRAS_SIGNALING_DN": {
+          "normal": 0.007458218839019537,
+          "lock_mid": 0.007954772561788559
+        },
+        "HALLMARK_KRAS_SIGNALING_UP": {
+          "normal": 0.009639755822718143,
+          "lock_mid": 0.010446411557495594
+        },
+        "HALLMARK_MITOTIC_SPINDLE": {
+          "normal": 0.01735931821167469,
+          "lock_mid": 0.018592745065689087
+        },
+        "HALLMARK_MTORC1_SIGNALING": {
+          "normal": 0.019136331975460052,
+          "lock_mid": 0.02222171612083912
+        },
+        "HALLMARK_MYC_TARGETS_V1": {
+          "normal": 0.03586501628160477,
+          "lock_mid": 0.04169759899377823
+        },
+        "HALLMARK_MYC_TARGETS_V2": {
+          "normal": 0.024882100522518158,
+          "lock_mid": 0.02715042605996132
+        },
+        "HALLMARK_MYOGENESIS": {
+          "normal": 0.010187465697526932,
+          "lock_mid": 0.011384844779968262
+        },
+        "HALLMARK_NOTCH_SIGNALING": {
+          "normal": 0.023042378947138786,
+          "lock_mid": 0.024121763184666634
+        },
+        "HALLMARK_OXIDATIVE_PHOSPHORYLATION": {
+          "normal": 0.038081660866737366,
+          "lock_mid": 0.04569230228662491
+        },
+        "HALLMARK_P53_PATHWAY": {
+          "normal": 0.01591159589588642,
+          "lock_mid": 0.01938394270837307
+        },
+        "HALLMARK_PANCREAS_BETA_CELLS": {
+          "normal": 0.012315474450588226,
+          "lock_mid": 0.01258513331413269
+        },
+        "HALLMARK_PEROXISOME": {
+          "normal": 0.013863006606698036,
+          "lock_mid": 0.015202336944639683
+        },
+        "HALLMARK_PI3K_AKT_MTOR_SIGNALING": {
+          "normal": 0.011135612614452839,
+          "lock_mid": 0.013137253932654858
+        },
+        "HALLMARK_PROTEIN_SECRETION": {
+          "normal": 0.014922826550900936,
+          "lock_mid": 0.01663762703537941
+        },
+        "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY": {
+          "normal": 0.02834167890250683,
+          "lock_mid": 0.032479945570230484
+        },
+        "HALLMARK_SPERMATOGENESIS": {
+          "normal": 0.011954056099057198,
+          "lock_mid": 0.012839416973292828
+        },
+        "HALLMARK_TGF_BETA_SIGNALING": {
+          "normal": 0.019259901717305183,
+          "lock_mid": 0.021790998056530952
+        },
+        "HALLMARK_TNFA_SIGNALING_VIA_NFKB": {
+          "normal": 0.021385591477155685,
+          "lock_mid": 0.024409662932157516
+        },
+        "HALLMARK_UNFOLDED_PROTEIN_RESPONSE": {
+          "normal": 0.024723773822188377,
+          "lock_mid": 0.027805592864751816
+        },
+        "HALLMARK_UV_RESPONSE_DN": {
+          "normal": 0.013559793122112751,
+          "lock_mid": 0.01566883735358715
+        },
+        "HALLMARK_UV_RESPONSE_UP": {
+          "normal": 0.01568160392343998,
+          "lock_mid": 0.018221694976091385
+        },
+        "HALLMARK_WNT_BETA_CATENIN_SIGNALING": {
+          "normal": 0.016694584861397743,
+          "lock_mid": 0.017631612718105316
+        },
+        "HALLMARK_XENOBIOTIC_METABOLISM": {
+          "normal": 0.00923045352101326,
+          "lock_mid": 0.010045080445706844
+        }
+      }
+    }
+  },
+  "ensemble_avg_triplets": {
+    "same_line": {
+      "n_triplets": 3912,
+      "normal_mae": 0.01602783612906933,
+      "lock_mid_mae": 0.017862573266029358,
+      "rel_reduction_pct": 10.271404683589935,
+      "n_pathways_improved": 50,
+      "n_pathways_total": 50
+    },
+    "same_plate": {
+      "n_triplets": 298,
+      "normal_mae": 0.012439345940947533,
+      "lock_mid_mae": 0.014212509617209435,
+      "rel_reduction_pct": 12.476076930761337,
+      "n_pathways_improved": 49,
+      "n_pathways_total": 50
+    }
+  }
+}

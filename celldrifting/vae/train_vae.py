@@ -1,6 +1,5 @@
 """Formal DMSO VAE comparison on the frozen full-Tahoe gene and pathway axes."""
 import argparse
-import fcntl
 import json
 import math
 import os
@@ -20,7 +19,7 @@ sys.path.insert(0,str(ROOT))
 from .layers import objective,nb_nll
 from .base_common import alignment
 from .base_model import MergedPathwayVAE
-from .hardmask_model import HardMaskPathwayVAE
+from .hardmask_model import HardMaskPathwayVAE, UnmaskedDenseVAE, mask_edge_sha256
 
 DATA=ROOT/'ProcessedData/tahoe_full_vae'
 RUN=Path(os.environ.get('CELLDRIFTING_VAE_AB_RUN', ROOT/'Runs/vae/ab_20261121'))
@@ -69,11 +68,45 @@ class ScoreSkipVAE(HardMaskPathwayVAE):
         return torch.cat((pathway,mu[:,self.pathways:]),dim=1),lv
 
 def build_model(c):
-    directory=DATA/f"P{c['pathways']}"
-    reference=MergedPathwayVAE(sparse.load_npz(directory/'mask.npz').toarray(),c)
+    if str(c.get('arm', '')).lower() == 'dense' or c.get('unmasked_dense'):
+        return UnmaskedDenseVAE(c)
+    mask_dir = c.get('mask_dir')
+    directory = None
+    if mask_dir:
+        candidate = Path(mask_dir)
+        probes = [
+            candidate,
+            DATA / candidate,
+            DATA / candidate.name,
+            ROOT / 'Runs' / candidate.name,
+        ]
+        if candidate.name == 'pertrake_mask_768':
+            probes.extend([DATA / 'pertrake_mask_768', ROOT / 'Runs' / 'pertrake_mask_768'])
+        for probe in probes:
+            if (probe / 'mask.npz').exists():
+                directory = probe
+                break
+        if directory is None:
+            raise FileNotFoundError(
+                f"Configured VAE mask_dir {mask_dir!r} was not found (checked {DATA} and {ROOT / 'Runs'}). "
+                "Supply a matching mask directory via --vae-dir rather than falling back to a different mask."
+            )
+    else:
+        directory = DATA / f"P{c['pathways']}"
+    mask_arr = sparse.load_npz(directory / 'mask.npz').toarray()
+    reference = MergedPathwayVAE(mask_arr, c)
     if c.get('score_skip'):
-        return ScoreSkipVAE(reference,directory)
-    return HardMaskPathwayVAE(reference)
+        model = ScoreSkipVAE(reference, directory)
+    else:
+        model = HardMaskPathwayVAE(reference)
+    expected_sha = c.get('mask_sha256')
+    if expected_sha is not None:
+        actual_sha = mask_edge_sha256(model.member_indices)
+        if actual_sha != expected_sha:
+            raise ValueError(
+                f"Mask edge fingerprint mismatch for {directory}: expected {expected_sha[:12]}, got {actual_sha[:12]}"
+            )
+    return model
 
 class Dataset:
     def __init__(self,role,directory=DATA):
@@ -127,13 +160,15 @@ def validate(model,data):
     vals=(sums/torch.bincount(data.lines)).cpu().tolist()
     return float(np.mean(vals)),dict(zip(data.names,vals))
 
-def train(arm):
+def train(arm, *, output_dir=None, model_options=None):
+    import fcntl
     follow=arm in FOLLOW_ARMS
     width_trial=arm in WIDTH_ARMS or arm in DEPTH_ARMS or follow
     epochs=50 if width_trial else EPOCHS
     rank,decoder_width=WIDTH_ARMS.get(arm,(512,256))
     rank,first_width,decoder_hidden=DEPTH_ARMS.get(arm,(rank,2048,[decoder_width]))
-    run=(WIDTH_RUN if width_trial else RUN)/arm;run.mkdir(exist_ok=True,parents=True)
+    run=Path(output_dir) if output_dir is not None else (WIDTH_RUN if width_trial else RUN)/arm
+    run.mkdir(exist_ok=True,parents=True)
     lock=(run/'train.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     paths=512 if arm in ('A',WIDE_P512) else 768
     torch.manual_seed(SEED);torch.cuda.manual_seed_all(SEED);torch.set_num_threads(2)
@@ -148,6 +183,8 @@ def train(arm):
         c.update(parent_arm=parent,score_skip=arm=='P768_score_skip',
                  residual_dim=512 if arm=='P768_R512' else 256)
     beta_res=.004 if arm=='P768_K004' else .008
+    if model_options:
+        c.update(model_options)
     model=build_model(c).cuda()
     weights=torch.from_numpy(sparse.load_npz(DATA/f'P{paths}/score_weights.npz').toarray().astype('f4')).cuda().T
     opt=torch.optim.AdamW(model.parameters(),lr=.01,weight_decay=1e-5,fused=True)
