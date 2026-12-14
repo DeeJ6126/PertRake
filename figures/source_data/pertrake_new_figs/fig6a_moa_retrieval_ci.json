@@ -10,22 +10,42 @@
     "PertRake": {
       "macro_ap": 0.1399243112257021,
       "ci_lo": 0.10757214693149325,
-      "ci_hi": 0.17441266415746384
+      "ci_hi": 0.17441266415746384,
+      "training_seeds": [
+        42,
+        43,
+        44
+      ]
     },
     "CellFlow": {
       "macro_ap": 0.13091753790184818,
       "ci_lo": 0.10103441802886386,
-      "ci_hi": 0.16293341475476966
+      "ci_hi": 0.16293341475476966,
+      "training_seeds": [
+        42,
+        43,
+        44
+      ]
     },
     "PRnet": {
-      "macro_ap": 0.10638198622099378,
-      "ci_lo": 0.08133995159621761,
-      "ci_hi": 0.1319712706421497
+      "macro_ap": 0.08717578029212829,
+      "ci_lo": 0.06193083137509968,
+      "ci_hi": 0.10848704809567282,
+      "training_seeds": [
+        42,
+        43,
+        44
+      ]
     },
     "STATE-ST": {
-      "macro_ap": 0.08937298544811902,
-      "ci_lo": 0.05003826057685402,
-      "ci_hi": 0.13946439374912795
+      "macro_ap": 0.0916247746962582,
+      "ci_lo": 0.0519432590419208,
+      "ci_hi": 0.1414145451919946,
+      "training_seeds": [
+        42,
+        43,
+        44
+      ]
     },
     "Fingerprint-NN": {
       "macro_ap": 0.13451344974491683,
@@ -55,13 +75,17 @@
       "delta": 0.033542325004708315,
       "ci_lo": 0.003955958179103286,
       "ci_hi": 0.058192114430917326,
-      "sig_gt0": true
+      "sig_gt0": true,
+      "diff": 0.0527485309335738,
+      "note": "point difference updated to 3-seed baseline mean"
     },
     "PertRake_minus_STATE-ST": {
       "delta": 0.050551325777583075,
       "ci_lo": -0.010403508727511966,
       "ci_hi": 0.10724038416846444,
-      "sig_gt0": false
+      "sig_gt0": false,
+      "diff": 0.048299536529443896,
+      "note": "point difference updated to 3-seed baseline mean"
     },
     "PertRake_minus_Protocol_Baseline": {
       "delta": 0.09176531925547896,

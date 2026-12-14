@@ -24,19 +24,19 @@
           "n_queries_with_pos": 118,
           "n_moas_with_pos": 58,
           "query_mean_ap": 0.17083823862635647,
-          "moa_macro_ap": 0.13747612274932816
+          "moa_macro_ap": 0.13747612274932813
         },
         "PRnet": {
           "n_queries_with_pos": 118,
           "n_moas_with_pos": 58,
-          "query_mean_ap": 0.12297864917707897,
-          "moa_macro_ap": 0.10327351225218095
+          "query_mean_ap": 0.11540719044319506,
+          "moa_macro_ap": 0.09771373885833562
         },
         "STATE-ST": {
           "n_queries_with_pos": 118,
           "n_moas_with_pos": 58,
-          "query_mean_ap": 0.07066559562232153,
-          "moa_macro_ap": 0.08734205666856794
+          "query_mean_ap": 0.06978869836780575,
+          "moa_macro_ap": 0.07289010489313863
         },
         "Fingerprint-NN": {
           "n_queries_with_pos": 118,
@@ -86,14 +86,14 @@
         "PRnet": {
           "n_queries_with_pos": 105,
           "n_moas_with_pos": 53,
-          "query_mean_ap": 0.13001263539749672,
-          "moa_macro_ap": 0.10638198622099378
+          "query_mean_ap": 0.12201368748967867,
+          "moa_macro_ap": 0.1021149612398321
         },
         "STATE-ST": {
           "n_queries_with_pos": 105,
           "n_moas_with_pos": 53,
-          "query_mean_ap": 0.0718183575903318,
-          "moa_macro_ap": 0.089372985448119
+          "query_mean_ap": 0.07015633253703135,
+          "moa_macro_ap": 0.07188606735741254
         },
         "Fingerprint-NN": {
           "n_queries_with_pos": 105,
@@ -568,14 +568,14 @@
         "PRnet": {
           "n_queries_with_pos": 68,
           "n_moas_with_pos": 21,
-          "query_mean_ap": 0.16750581817351115,
-          "moa_macro_ap": 0.169196088406154
+          "query_mean_ap": 0.1612216130776194,
+          "moa_macro_ap": 0.16363881875619626
         },
         "STATE-ST": {
           "n_queries_with_pos": 68,
           "n_moas_with_pos": 21,
-          "query_mean_ap": 0.09614625525261228,
-          "moa_macro_ap": 0.10645038918249228
+          "query_mean_ap": 0.09933344617775625,
+          "moa_macro_ap": 0.11493736227463781
         },
         "Fingerprint-NN": {
           "n_queries_with_pos": 68,
@@ -596,5 +596,27 @@
       },
       "per_moa_cmp": {}
     }
+  },
+  "model_training_seeds": {
+    "PertRake": [
+      42,
+      43,
+      44
+    ],
+    "CellFlow": [
+      42,
+      43,
+      44
+    ],
+    "PRnet": [
+      42,
+      43,
+      44
+    ],
+    "STATE-ST": [
+      42,
+      43,
+      44
+    ]
   }
 }
