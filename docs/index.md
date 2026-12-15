@@ -8,7 +8,8 @@ PertRake predicts single-cell transcriptional responses to chemical perturbation
 
 | Topic | Document |
 |---|---|
-| Repository overview, benchmark tables & reproduction commands | [README.md](../README.md) |
+| Repository overview, installation & quickstart inference | [README.md](../README.md) |
+| Full Tahoe-100M end-to-end training & benchmark reproduction | [Reproduction Guide](reproduction.md) |
 | Architecture & module overview | [Project Overview](handover/project_overview.md) |
 | Dataset curation, dual-axis splits & 14,000-gene axis | [Data & Preprocessing](handover/data_and_preprocessing.md) |
 | PertRake VAE (`7.40M`) specification & 16-model ablation | [VAE Specification](vae_specification.md) · [Historical Width/Depth Ablation Table](vae_ablation_table.md) |

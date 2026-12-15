@@ -28,6 +28,7 @@ tests/**/*.py[cod]
 
 # Active Markdown documentation (legacy v1 HTML pages stay local)
 !/docs/*.md
+!/docs/assets/fig1_overview.png
 !/docs/handover/**
 
 # Manuscript figure reproduction guides, compact source data, and verified plotting scripts

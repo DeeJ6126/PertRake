@@ -20,6 +20,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+inference = [
+  "huggingface_hub>=0.23",
+  "rdkit>=2023.9",
+]
 chemistry = [
   "rdkit>=2023.9",
   "transformers>=4.40",
